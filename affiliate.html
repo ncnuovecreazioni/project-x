@@ -85,7 +85,7 @@
 
     <section class="metric-grid" id="summaryMetrics" aria-label="Riepilogo partnership">
       <div class="metric-card"><span>Programmi censiti</span><b id="programCount">—</b></div>
-      <div class="metric-card"><span>Programmi verificati</span><b id="verifiedCount">—</b></div>
+      <div class="metric-card"><span>Fonti ufficiali censite</span><b id="verifiedCount">—</b></div>
       <div class="metric-card"><span>Con informazioni censite</span><b id="scoredCount">—</b></div>
       <div class="metric-card"><span>Variabili referral previste</span><b id="activeCount">—</b></div>
     </section>
@@ -185,7 +185,7 @@
           '</div>'+
           '<div class="opportunity-score"><span class="score">'+score+(score==="ND"?"":"/100")+'</span><span class="score-label">ATTRATTIVITÀ COMMERCIALE<br>'+esc(statusLabel)+'</span></div>'+
           '<div class="coverage"><i style="width:'+coverage+'%"></i></div>'+
-          '<div class="missing-data"><b>Copertura dati: '+coverage+'%</b> · '+(isComplete?"Tutti i campi del modello sono alimentati.":missing.length?"Da raccogliere: "+esc(missing.join(", ")):"Nessun dato numerico sufficiente per valutare.")+'</div>'+
+          '<div class="missing-data"><b>Copertura dati: '+coverage+'%</b> · '+(isComplete?"Tutti i campi del modello sono alimentati.":missing.length?"Da raccogliere: "+esc(missing.join(", ")):"Nessun dato numerico sufficiente per valutare.")+'<br>Fonte ufficiale controllata: '+esc(registryItem.reviewedAt||"data non registrata")+'</div>'+
           '<div class="variable"><span>Variabile Vercel per il tuo referral</span><code>'+esc(registryItem.envKey||"Non configurata")+'</code></div>'+
           '<div class="program-links">'+
             (official?'<a class="primary-link" href="'+esc(official)+'" target="_blank" rel="noopener noreferrer">Apri programma partner ↗</a>':"")+
