@@ -5132,25 +5132,44 @@
 
         primaryBusinessScore:
           primaryTool
-            ? calculateBusinessScore(
-                primaryTool
-              )
+            ? calculateBusinessScore(primaryTool)
             : null,
 
+        /* Customer-fit order and commercial opportunity order are different. */
         ranked:
-          finalRanking.map(
-            function (tool) {
+          finalRanking.map(function(tool) {
+            return {
+              id:tool.id,
+              name:tool.name,
+              score:tool.businessScore
+            };
+          }),
 
-              return {
+        commercialOpportunities:
+          finalRanking.map(function(tool) {
+            const assessment = calculateBusinessScore(tool);
+            if (!assessment || assessment.total === null) return null;
+            return {
+              id:tool.id,
+              name:tool.name,
+              score:round(assessment.total, 1),
+              dataCoverage:assessment.dataCoverage,
+              status:assessment.status,
+              verifiedProgram:assessment.partnerProgram ? assessment.partnerProgram.verified : false,
+              commissionLabel:assessment.partnerProgram ? assessment.partnerProgram.commissionLabel : "",
+              recurring:assessment.partnerProgram ? assessment.partnerProgram.recurring : null,
+              durationLabel:assessment.partnerProgram ? assessment.partnerProgram.durationLabel : "",
+              cookieDays:assessment.partnerProgram ? assessment.partnerProgram.cookieDays : null,
+              sourceUrl:assessment.partnerProgram ? assessment.partnerProgram.sourceUrl : "",
+              missingComponents:assessment.missingComponents
+            };
+          }).filter(Boolean).sort(function(a,b) {
+            if (b.dataCoverage !== a.dataCoverage) return b.dataCoverage-a.dataCoverage;
+            return b.score-a.score;
+          }).slice(0,12),
 
-                name:
-                  tool.name,
-
-                score:
-                  tool.businessScore
-              };
-            }
-          )
+        commercialRule:
+          "La graduatoria commerciale è interna e separata dalla scelta per il cliente. Un punteggio parziale segnala dati da verificare, non una previsione di ricavi."
       }
     };
   }
