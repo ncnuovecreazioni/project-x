@@ -4968,10 +4968,16 @@
       Stack building may add complementary tools, but cannot replace
       the best-ranked primary with a preselected or commercial choice.
     */
-    const primaryTool =
+    const primaryCandidate =
       rankedTools[0] ||
       choosePrimary(rankedTools, dominantRole) ||
       null;
+
+    const diagnosisReady =
+      needInterpretation.id !== "generic-productivity" &&
+      Number(needInterpretation.confidence || 0) >= 55;
+
+    const primaryTool = diagnosisReady ? primaryCandidate : null;
 
     if (primaryTool) {
       stack = stack.filter(function(tool) {
@@ -4981,6 +4987,9 @@
       if (stack.length > CONFIG.MAX_STACK_TOOLS) {
         stack.length = CONFIG.MAX_STACK_TOOLS;
       }
+    } else {
+      /* A vague problem is not a license to invent a recommendation. */
+      stack = [];
     }
 
     stack.forEach(
