@@ -330,10 +330,19 @@
     if(guide) actionLinks+='<a class="button button-outline" href="'+escapeHtml(guide)+'">Apri la guida pratica <span>→</span></a>';
     if(pricing) actionLinks+='<a class="small-link" href="'+escapeHtml(pricing)+'" target="_blank" rel="noopener noreferrer">Controlla prezzi e piani</a>';
     var caution="";
+    var needId=result.needInterpretation && result.needInterpretation.id || "";
     if(tool.filterPassed===false || (result.filters && result.filters.fallbackUsed)){
       caution='<div class="confidence-note">Attenzione: nessuno strumento ha superato tutti i vincoli indicati. Questa è la proposta più vicina, ma prima di acquistare va verificato il vincolo che non combacia.</div>';
     }else if(score<55){
-      caution='<div class="confidence-note">La compatibilità è moderata. Usa questa proposta come pista da verificare, non come scelta definitiva.</div>';
+      caution='<div class="confidence-note">L’aderenza è moderata. Usa questa proposta come pista da verificare, non come scelta definitiva.</div>';
+    }else if(needId==="accounting"){
+      caution='<div class="confidence-note">Prima di adottare un gestionale contabile in Italia, verifica fatturazione elettronica, IVA, lingua, assistenza e requisiti fiscali applicabili con il fornitore e il tuo consulente. PROJECT-X non certifica la conformità fiscale del prodotto.</div>';
+    }else if(needId==="ecommerce"){
+      caution='<div class="confidence-note">Questa scelta riguarda la piattaforma del negozio. Email marketing, SMS e recupero carrelli sono strumenti complementari: aggiungili soltanto dopo aver validato catalogo, pagamenti, spedizioni e gestione ordini.</div>';
+    }else if(needId==="support"){
+      caution='<div class="confidence-note">Verifica che il piano scelto includa il flusso di ticket, gli SLA, l’assegnazione ai responsabili e i canali di assistenza che ti servono. Le funzioni possono cambiare tra i piani del fornitore.</div>';
+    }else if(needId==="social-content" && tool.id==="canva"){
+      caution='<div class="confidence-note">Canva copre creazione e organizzazione dei contenuti. Prima di considerarlo il tuo sistema social completo, verifica la programmazione diretta per ciascun canale e le funzioni di approvazione che ti servono.</div>';
     }
     $("decisionMount").innerHTML=
       '<article class="decision-card">'+
