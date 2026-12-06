@@ -146,6 +146,22 @@
     },
 
 
+    quotes: {
+      label: "Preventivi e offerte",
+      needs: {
+        quotes: 1,
+        sales: 0.6,
+        documents: 0.3,
+        automation: 0.2,
+        crm: 0.15
+      },
+      keywords: [
+        "preventivo","preventivi","offerta","offerte","quotazione","quotazioni",
+        "proposta commerciale","proposte commerciali","generare preventivi","inviare preventivi"
+      ]
+    },
+
+
     marketing: {
       label: "Marketing",
 
@@ -243,9 +259,10 @@
 
       needs: {
         documents: 1,
-        automation: 0.55,
-        email: 0.3,
-        ai: 0.25
+        automation: 0.15,
+        email: 0.12,
+        ai: 0.05,
+        excel: 0.05
       },
 
       keywords: [
@@ -410,7 +427,7 @@
       .toLowerCase()
       .normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "")
-      .replace(/[^\w\s€+.-]/g, " ")
+      .replace(/[^\w\s€+-]/g, " ")
       .replace(/\s+/g, " ")
       .trim();
   }
@@ -439,7 +456,7 @@
     { id:"documents", label:"Gestione documenti", summary:"Centralizzare documenti, contratti e archivi e trovare tutto più facilmente.", keywords:["documenti","documento","gestire documenti","archiviare documenti","contratti","contratto","firma","firme","archivio","archivi","pdf"], profile:{documents:94,automation:58}, preferredToolId:"microsoft-365" },
     { id:"marketing", label:"Marketing e acquisizione clienti", summary:"Organizzare campagne, newsletter e attività di acquisizione clienti in modo più efficace.", keywords:["marketing","campagna","campagne","campagne pubblicitarie","newsletter","ads","advertising","acquisizione","acquisire clienti","acquisizione clienti","email marketing","brand","contenuti","content"], profile:{marketing:100,email:58,automation:45}, preferredToolId:"" },
     { id:"seo", label:"SEO e posizionamento sui motori di ricerca", summary:"Migliorare la visibilità organica, analizzare parole chiave e monitorare i concorrenti.", keywords:["seo","posizionamento su google","parole chiave","keyword research","ottimizzazione seo","traffico organico","link building"], profile:{seo:100,marketing:42,excel:22}, preferredToolId:"" },
-    { id:"social-content", label:"Pianificazione di contenuti e social media", summary:"Creare, organizzare e programmare contenuti per i canali social.", keywords:["social","social media","gestire i social","pianificare post","contenuti social","post social"], profile:{social:100,marketing:48,documents:28}, preferredToolId:"" },
+    { id:"social-content", label:"Pianificazione di contenuti e social media", summary:"Creare, organizzare e programmare contenuti per i canali social.", keywords:["social","social media","gestire i social","pianificare post","programmare contenuti social","contenuti per i social","contenuti social","post social","programmare post"], profile:{social:100,marketing:48,documents:28}, preferredToolId:"" },
     { id:"accounting", label:"Contabilità, fatture e pagamenti", summary:"Gestire fatturazione, contabilità, incassi e scadenze amministrative con meno lavoro manuale.", keywords:["fattura","fatture","fatturazione","contabilità","contabilita","contabile","pagamenti","incassi","sollecito pagamento","solleciti","prima nota","gestionale contabile","billing"], profile:{accounting:100,quotes:72,documents:68,excel:55,automation:45}, preferredToolId:"" },
     { id:"support", label:"Assistenza e richieste dei clienti", summary:"Organizzare ticket, richieste di assistenza e risposte ai clienti senza perdere segnalazioni.", keywords:["assistenza","supporto","supporto clienti","assistenza clienti","ticket","help desk","helpdesk","customer support","richieste di supporto"], profile:{support:100,crm:64,email:56,followup:62,automation:50}, preferredToolId:"" },
     { id:"website", label:"Creazione di siti web e landing page", summary:"Creare o migliorare un sito, una pagina web o una landing page per presentare un'attività e acquisire contatti.", keywords:["sito web","sito internet","creare un sito","creare siti","realizzare un sito","landing page","pagina web","website","web design"], profile:{website:100,marketing:62,ecommerce:38,documents:12}, preferredToolId:"" },
@@ -2954,12 +2971,25 @@
 
 
     /* A specialist workflow should beat a general suite with many unrelated features. */
+    const category = normalizeText(tool.category || "");
+
     if (role.key === "automation") {
-      const category = normalizeText(tool.category);
       const isSpecialist = /automation|automazione|workflow|integration/.test(category);
       const isBroadBusinessSuite = /crm|enterprise|marketing/.test(category);
       if (isSpecialist) fit += 14;
       else if (isBroadBusinessSuite) fit -= 14;
+    } else if (role.key === "quotes") {
+      if (/documents|documenti|quotes|preventivi|signature|signatures/.test(category)) fit += 16;
+      else if (/crm|enterprise/.test(category)) fit -= 8;
+    } else if (role.key === "documents") {
+      if (/documents|documenti|storage|productivity|workspace|pdf/.test(category)) fit += 12;
+      else if (/automation/.test(category)) fit -= 10;
+    } else if (role.key === "seo") {
+      if (/seo/.test(category)) fit += 16;
+      else if (/email marketing|crm|e-commerce/.test(category)) fit -= 8;
+    } else if (role.key === "social") {
+      if (/design|social|content|creator/.test(category)) fit += 14;
+      else if (/email marketing|crm|seo/.test(category)) fit -= 10;
     }
 
     if (
