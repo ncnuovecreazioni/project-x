@@ -353,7 +353,7 @@
      ========================================================= */
 
   const NEED_INTENTS = [
-    { id:"file-organization", label:"Organizzazione dei file", summary:"Mettere ordine in file e cartelle e ridurre il lavoro manuale.", keywords:["file","files","cartella","cartelle","desktop","download","pdf","documenti","documento","ordinare","organizzare","ordine","spostare","sposta","rinominare","rinomina","archiviare","archivia","archivio","computer","pc"], profile:{documents:92,automation:88,excel:20}, preferredToolId:"power-automate" },
+    { id:"file-organization", label:"Organizzazione dei file", summary:"Mettere ordine in file e cartelle e ridurre il lavoro manuale.", keywords:["file","files","cartella","cartelle","desktop","download","pdf","documenti","documento","spostare","sposta","rinominare","rinomina","archiviare","archivia","archivio","computer","pc"], profile:{documents:92,automation:88,excel:20}, preferredToolId:"power-automate" },
     { id:"data-transfer-automation", label:"Automazione del passaggio dati", summary:"Collegare strumenti e spostare dati automaticamente senza copia-incolla.", keywords:["copiare dati","copiando dati","copia dati","trasferire dati","passare dati","da excel a","da excel nelle","tra excel e","tra excel ed","dati nelle email"], profile:{automation:100,excel:92,email:88,documents:42}, preferredToolId:"power-automate" },
     { id:"ocr-documents", label:"Digitalizzazione di documenti e scansioni", summary:"Trasformare documenti e scansioni in file utilizzabili e ricercabili senza ricopiare tutto a mano.", keywords:["ocr","scansioni","scansione","scansionato","scansionati","scanned","estrarre testo","riconoscimento testo"], profile:{documents:96,automation:72,ai:78}, preferredToolId:"adobe-acrobat" },
     { id:"access-management", label:"Controllo degli accessi", summary:"Gestire chi può accedere a sistemi e credenziali in modo più ordinato e sicuro.", keywords:["chi entra","chi accede","accesso ai sistemi","controllare gli accessi","permessi","autorizzazioni","privilegi","account aziendali"], profile:{documents:58,automation:50,ai:40}, preferredToolId:"1password" },
@@ -1472,26 +1472,6 @@
       profile.ai =
         Math.max(
           profile.ai,
-          45
-        );
-    }
-
-
-    if (
-      activity.includes(
-        "professionista"
-      )
-    ) {
-
-      profile.crm =
-        Math.max(
-          profile.crm,
-          45
-        );
-
-      profile.sales =
-        Math.max(
-          profile.sales,
           45
         );
     }
