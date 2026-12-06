@@ -4608,9 +4608,10 @@
     const selectedBudget = parseBudget(getAnswer(answers, ["budget", "monthlyBudget"], ""));
     const hasHardFilterMatch = rankedTools.some(function(tool) { return tool.filterPassed; });
     const noVerifiedFreeOption = !!(selectedBudget.label && selectedBudget.max === 0 && !hasHardFilterMatch);
+    const noHardMatch = rankedTools.length > 0 && !hasHardFilterMatch;
 
-    /* A paid or unpriced product must never be presented as the answer to a zero-budget request. */
-    const primaryTool = diagnosisReady && !noVerifiedFreeOption ? primaryCandidate : null;
+    /* Never present a product that violates a declared hard constraint as the winning decision. */
+    const primaryTool = diagnosisReady && !noHardMatch ? primaryCandidate : null;
 
     if (primaryTool) {
       stack = stack.filter(function(tool) {
@@ -4797,6 +4798,9 @@
 
         noVerifiedFreeOption:
           noVerifiedFreeOption,
+
+        noHardMatch:
+          noHardMatch,
 
         team:
           getAnswer(
