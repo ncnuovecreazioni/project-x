@@ -285,3 +285,175 @@ details.advanced summary{font-size:8px;letter-spacing:.12em}
   html{scroll-behavior:auto}
   *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* =========================================================
+   PROJECT-X — SIGNATURE EXPERIENCE / EDITION 2027
+   Confident, vivid, unmistakable. The decision engine is the hero.
+   ========================================================= */
+:root{
+  --x-ink:#0d1215;
+  --x-ink-2:#151d21;
+  --x-ink-3:#222d31;
+  --x-paper:#f5f2eb;
+  --x-paper-2:#eae5da;
+  --x-card:#fffefa;
+  --x-red:#f24e40;
+  --x-red-dark:#bd3026;
+  --x-red-soft:#fff0ec;
+  --x-shadow:0 28px 80px rgba(10,15,17,.17);
+}
+.hero{
+  background:
+    radial-gradient(ellipse at 78% 12%,rgba(242,78,64,.25),transparent 30%),
+    radial-gradient(ellipse at 5% 90%,rgba(104,157,127,.15),transparent 29%),
+    linear-gradient(132deg,#0b1013 0%,#151e22 55%,#202a2c 100%);
+}
+.hero:after{
+  opacity:.28;
+  background-size:48px 48px;
+  mask-image:linear-gradient(100deg,black 0%,rgba(0,0,0,.7) 56%,transparent 100%);
+}
+.hero h1 em{
+  background:linear-gradient(100deg,#ff796b 0%,#f24e40 58%,#ffb08a 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.hero-signature{color:#c1c9c3}
+.header-cta{
+  background:linear-gradient(120deg,#ff6656,#ed4034);
+  box-shadow:0 10px 28px rgba(242,78,64,.25),inset 0 1px 0 rgba(255,255,255,.2);
+}
+.header-cta:hover{background:linear-gradient(120deg,#ff7a69,#f04a3d)}
+.workbench{
+  border-color:rgba(255,255,255,.9);
+  border-top-color:#f24e40;
+  box-shadow:0 34px 100px rgba(0,0,0,.28),0 2px 0 rgba(255,255,255,.85) inset;
+}
+.button-primary{
+  box-shadow:0 9px 22px rgba(209,74,61,.18);
+}
+.button-primary:hover{box-shadow:0 13px 28px rgba(209,74,61,.28)}
+.decision-visual{
+  position:relative;
+  isolation:isolate;
+  max-width:665px;
+  margin-top:29px;
+  padding:17px 18px 13px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:19px;
+  background:
+    radial-gradient(ellipse at 93% 0%,rgba(242,78,64,.19),transparent 32%),
+    linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.025));
+  box-shadow:0 22px 65px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.08);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  animation:px-float 8s ease-in-out infinite;
+}
+.decision-visual:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:230px;height:230px;
+  right:-130px;top:-150px;
+  border:1px solid rgba(255,120,105,.24);
+  border-radius:50%;
+  box-shadow:0 0 0 18px rgba(255,120,105,.035),0 0 0 38px rgba(255,120,105,.025);
+}
+.decision-visual-top,.decision-visual-footer,.decision-output-kicker,.decision-output-meter>div{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.decision-visual-top{padding:1px 1px 14px;border-bottom:1px solid rgba(255,255,255,.1)}
+.decision-visual-brand,.decision-visual-mode{
+  color:#b6c1ba;font-size:7px;font-weight:900;letter-spacing:.15em
+}
+.decision-visual-brand{display:flex;align-items:center;gap:8px;color:#f4f3ed}
+.decision-visual-brand b{color:#ef776d}
+.decision-visual-brand i{
+  width:7px;height:7px;border-radius:50%;background:#a6d78e;
+  box-shadow:0 0 0 4px rgba(166,215,142,.12),0 0 14px rgba(166,215,142,.45)
+}
+.decision-visual-mode{color:#ef887d}
+.decision-visual-input{
+  display:grid;grid-template-columns:27px minmax(0,1fr) 28px;align-items:center;gap:12px;
+  margin-top:15px;padding:13px 13px;
+  border:1px solid rgba(255,255,255,.1);border-radius:11px;
+  background:linear-gradient(105deg,rgba(10,15,17,.56),rgba(10,15,17,.2));
+}
+.visual-index{
+  display:grid;place-items:center;width:26px;height:26px;border-radius:8px;
+  background:#f24e40;color:#fff;font-size:9px;font-weight:950;
+  box-shadow:0 5px 16px rgba(242,78,64,.27)
+}
+.visual-input-copy small,.decision-output-main small{
+  display:block;color:#a6b0a9;font-size:7px;font-weight:900;letter-spacing:.14em
+}
+.visual-input-copy strong{display:block;margin-top:4px;color:#fff;font-size:13px;letter-spacing:-.03em}
+.visual-input-copy p{margin:3px 0 0;color:#aeb8b1;font-size:8px;line-height:1.45}
+.visual-input-icon{
+  display:grid;place-items:center;width:27px;height:27px;border:1px solid rgba(255,255,255,.14);
+  border-radius:50%;color:#ff887b;font-size:14px
+}
+.decision-visual-bridge{display:flex;align-items:center;gap:10px;margin:12px 0;color:#9daaa2;font-size:7px;font-weight:900;letter-spacing:.15em}
+.decision-visual-bridge i{height:1px;flex:1;background:linear-gradient(90deg,rgba(255,255,255,.02),rgba(255,255,255,.2),rgba(255,255,255,.02))}
+.decision-visual-signals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.decision-visual-signals>div{
+  min-width:0;padding:10px 10px 9px;border:1px solid rgba(255,255,255,.085);
+  border-radius:9px;background:rgba(255,255,255,.035)
+}
+.decision-visual-signals small{display:block;color:#ef887d;font-size:6px;font-weight:900;letter-spacing:.12em}
+.decision-visual-signals b{display:block;margin-top:6px;color:#f4f4ef;font-size:10px;letter-spacing:-.02em}
+.decision-visual-signals span{display:block;margin-top:3px;color:#9da9a2;font-size:7px;line-height:1.35}
+.decision-visual-output{
+  margin-top:9px;padding:13px 14px 12px;border:1px solid rgba(255,116,102,.27);
+  border-radius:12px;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(242,78,64,.22),transparent 42%),
+    linear-gradient(130deg,rgba(255,255,255,.09),rgba(255,255,255,.025));
+  box-shadow:0 13px 32px rgba(0,0,0,.15),inset 0 1px 0 rgba(255,255,255,.08)
+}
+.decision-output-kicker{color:#ff978b;font-size:7px;font-weight:950;letter-spacing:.14em}
+.decision-output-badge{padding:5px 7px;border:1px solid rgba(164,211,145,.23);border-radius:99px;background:rgba(135,189,113,.09);color:#c0e0a9;font-size:6px}
+.decision-output-main{
+  display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:11px;margin-top:11px
+}
+.decision-output-mark{
+  display:grid;place-items:center;width:36px;height:36px;border-radius:10px;
+  background:linear-gradient(145deg,#fa6556,#b9342a);color:white;font-size:19px;font-weight:950;
+  box-shadow:0 7px 20px rgba(242,78,64,.25)
+}
+.decision-output-main strong{display:block;margin-top:4px;color:#fff;font-size:12px;letter-spacing:-.03em}
+.decision-output-main span{display:block;margin-top:3px;color:#abb5ae;font-size:7px}
+.decision-output-arrow{color:#ff8c80;font-size:17px}
+.decision-output-meter{margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.1)}
+.decision-output-meter>div{color:#b4beb7;font-size:6px;font-weight:900;letter-spacing:.1em}
+.decision-output-meter>div b{color:#c3dfab;font-size:6px}
+.decision-output-meter>i{display:block;height:4px;margin-top:8px;overflow:hidden;border-radius:9px;background:rgba(255,255,255,.11)}
+.decision-output-meter>i span{display:block;width:100%;height:100%;border-radius:9px;background:linear-gradient(90deg,#f24e40 0%,#fb9a74 54%,#b5df8d 100%);transform-origin:left;animation:px-signal 2.8s ease-in-out infinite alternate}
+.decision-visual-footer{margin-top:12px;color:#9da9a2;font-size:6px;font-weight:900;letter-spacing:.1em}
+.decision-visual-footer span:last-child{color:#bdcfb6}
+@keyframes px-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes px-signal{0%{transform:scaleX(.62);opacity:.7}100%{transform:scaleX(1);opacity:1}}
+/* Make the weighted logic visible instead of presenting it as a block of numbers. */
+.weight-list{display:grid;gap:11px;margin-top:14px}
+.weight-row{display:grid;gap:5px}
+.weight-row-head{display:flex;justify-content:space-between;gap:12px;color:#4e5852;font-size:9px}
+.weight-row-head b{font-weight:800}
+.weight-row-head strong{color:#a63d33;font-size:9px}
+.weight-track{height:6px;overflow:hidden;border-radius:99px;background:#e8e4dc}
+.weight-track>i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#c74438,#f47e68);box-shadow:0 0 10px rgba(209,74,61,.18)}
+@media(max-width:900px){
+  .decision-visual{max-width:100%}
+}
+@media(max-width:650px){
+  .decision-visual{display:none!important}
+  .hero{background:
+    radial-gradient(ellipse at 90% 0%,rgba(242,78,64,.19),transparent 34%),
+    linear-gradient(145deg,#0d1215 0%,#192125 100%)}
+  .hero h1 em{background:linear-gradient(100deg,#ff8376,#f24e40);-webkit-background-clip:text;background-clip:text}
+}
+@media(prefers-reduced-motion:reduce){
+  .decision-visual,.decision-output-meter>i span{animation:none!important}
+}
