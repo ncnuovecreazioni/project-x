@@ -119,6 +119,8 @@
         selectedTools:state.selectedTools,
         answers:collectAnswers()
       }));
+      /* Keep the established Report PRO and legacy pages in sync. */
+      localStorage.setItem("projectx_answers_v2", JSON.stringify(collectAnswers()));
     }catch(error){}
   }
   function restoreCase(){
@@ -404,6 +406,7 @@
     $("decisionMount").innerHTML="";
     $("executionMount").innerHTML="";
     $("detailMount").innerHTML="";
+    $("reportProLink").hidden = !tool;
     if(!tool){
       $("resultSummary").textContent="Non ho trovato una soluzione attendibile nel catalogo attuale.";
       $("clarifyMount").innerHTML='<section class="clarify-card"><span class="overline">DIAGNOSI INCOMPLETA</span><h2>Mi serve un dettaglio in più.</h2><p>Descrivi il passaggio concreto che vuoi migliorare, ad esempio cosa ricevi, cosa fai e quale risultato deve uscire.</p><button class="button button-primary" type="button" id="returnToCase">Modifica la descrizione →</button></section>';
