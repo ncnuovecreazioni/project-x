@@ -421,28 +421,6 @@
     });
 
     const profile = {};
-    matches.forEach(function(match) {
-      Object.keys(match.intent.profile || {}).forEach(function(need) {
-        profile[need] = Math.max(Number(profile[need] || 0), Number(match.intent.profile[need] || 0));
-      });
-    });");
-        const pattern = new RegExp("(^|\\\\s)" + escaped + "($|\\\\s)");
-        if (!pattern.test(text)) return;
-        matched.push(key);
-        const phraseBonus = key.indexOf(" ") >= 0 ? 2 : 0;
-        score += (key.length >= 12 ? 3 : key.length >= 7 ? 2 : 1) + phraseBonus;
-      });
-      if (matched.length && score >= 2) {
-        matches.push({ intent:intent, score:score, matchedKeywords:matched });
-      }
-    });
-
-    matches.sort(function(a,b) {
-      if (b.score !== a.score) return b.score-a.score;
-      return b.matchedKeywords.length-a.matchedKeywords.length;
-    });
-
-    const profile = {};
     matches.forEach(function(match,index) {
       const weight = index===0 ? 1 : index===1 ? 0.68 : 0.48;
       Object.keys(match.intent.profile || {}).forEach(function(need) {
