@@ -4764,14 +4764,13 @@
     }
     function publishedCommissionScore() {
       if (!program || !program.commissionLabel) return null;
-      const matches = String(program.commissionLabel).match(/\d+(?:[.,]\d+)?\s*%/g);
-      if (!matches || !matches.length) return null;
-      const values = matches.map(function(value) {
-        return Number(value.replace("%","").replace(",","."));
-      }).filter(function(value) {
-        return Number.isFinite(value) && value >= 0;
-      });
-      return values.length ? Math.min(100, Math.max.apply(null, values)) : null;
+      const label = String(program.commissionLabel);
+      /* An "up to" headline is not a base rate; do not score it optimistically. */
+      if (/fino\\s+a/i.test(label) && !/base/i.test(label)) return null;
+      const match = label.match(/\d+(?:[.,]\d+)?\s*%/);
+      if (!match) return null;
+      const value = Number(match[0].replace("%","").replace(",","."));
+      return Number.isFinite(value) && value >= 0 ? Math.min(100, value) : null;
     }
     function registryValue(key) {
       if (!program) return null;
@@ -4822,8 +4821,8 @@
         sourceUrl: program.sourceUrl || ""
       } : null,
       note: dataReady
-        ? "Punteggio commerciale calcolato sui sette indicatori del modello."
-        : "Punteggio commerciale non calcolato: i dati disponibili sono parziali. La copertura misura la completezza, non la redditività."
+        ? "Punteggio commerciale calcolato sui sette indicatori del modello. Il modello privilegia la ricorrenza come scelta strategica; i tassi percentuali usano la prima condizione base pubblicata, non il tier massimo."
+        : "Punteggio commerciale non calcolato: i dati disponibili sono parziali. La copertura misura la completezza, non la redditività. I tassi percentuali usano la prima condizione base pubblicata; importi fissi e massimali non vengono convertiti in percentuali."
     };
   }
 
