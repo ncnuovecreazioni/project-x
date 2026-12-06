@@ -9,11 +9,11 @@
 </head><body class="compare-page"><header class="subpage-header"><a href="/">PROJECT-<b>X</b></a><a href="/">Torna alla strategia ↗</a></header><main class="wrap"><section class="hero"><span class="tag">PROJECT-X · SMART COMPARISON</span><h1>Confronta due software.</h1><p>Seleziona due strumenti dal catalogo e guarda copertura, team, automazione, integrazioni e dati commerciali disponibili.</p></section>
 <section class="controls"><select id="a" class="control"></select><select id="b" class="control"></select><button id="go" class="btn">Confronta →</button></section><div id="compareTools" style="display:flex;gap:8px;flex-wrap:wrap;margin:-6px 0 14px"></div>
 <section id="out" class="grid"></section></main>
-<script src="/database.js"></script><script src="/engine.js"></script><script src="/affiliate-registry.js"></script>
+<script src="/database.js"></script><script src="/affiliate-registry.js"></script><script src="/engine.js"></script>
 <script>
 (function(){
 "use strict";
-var db=window.SOFTWARE_DATABASE||[], reg=window.PROJECTX_AFFILIATE_REGISTRY||{};
+var db=window.SOFTWARE_DATABASE||[], reg=window.ProjectXAffiliateRegistry||{};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]})}
 function toolId(t){return t&&t.id||''}
 function find(id){return db.find(function(t){return toolId(t)===id})}
