@@ -340,7 +340,7 @@
             '<h2>'+escapeHtml(toolName(tool))+'</h2>'+
             '<p class="decision-description">'+escapeHtml(toolDescription(tool))+'</p>'+
           '</div>'+
-          '<div class="fit-box"><div class="fit-number">'+score+'%</div><div class="fit-label">compatibilità<br>stimata</div></div>'+
+          '<div class="fit-box"><div class="fit-number">'+score+'%</div><div class="fit-label">aderenza<br>al bisogno</div></div>'+
         '</div>'+
         '<div class="decision-divider"></div>'+
         '<div class="decision-lower">'+
@@ -381,7 +381,7 @@
     var altHtml=alternatives.map(function(item){
       var compare=compareUrl(tool,item);
       var price=officialPricing(item);
-      return '<div class="tool-row"><div class="tool-row-main"><b>'+escapeHtml(toolName(item))+'</b><small>'+escapeHtml(item.category||"Software")+' · compatibilità '+scoreOf(item)+'%</small></div><div class="tool-row-actions">'+(compare?'<a class="small-link" href="'+escapeHtml(compare)+'">Confronta</a>':"")+(price?'<a class="small-link" href="'+escapeHtml(price)+'" target="_blank" rel="noopener noreferrer">Prezzi</a>':"")+'</div></div>';
+      return '<div class="tool-row"><div class="tool-row-main"><b>'+escapeHtml(toolName(item))+'</b><small>'+escapeHtml(item.category||"Software")+' · aderenza '+scoreOf(item)+'%</small></div><div class="tool-row-actions">'+(compare?'<a class="small-link" href="'+escapeHtml(compare)+'">Confronta</a>':"")+(price?'<a class="small-link" href="'+escapeHtml(price)+'" target="_blank" rel="noopener noreferrer">Prezzi</a>':"")+'</div></div>';
     }).join("");
     var stackHtml=stack.map(function(item){
       return '<div class="detail-row"><b>'+escapeHtml(toolName(item))+'</b><span>'+escapeHtml(item.category||"Complementare")+'</span></div>';
