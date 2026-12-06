@@ -40,6 +40,7 @@
   function toolDescription(tool){ return String(tool && tool.description || "Strumento compatibile con una parte delle esigenze indicate."); }
   function primaryOf(result){
     if (!result) return null;
+    if (result.filters && result.filters.noVerifiedFreeOption) return null;
     var need=result.needInterpretation||{};
     if (need.id==="generic-productivity" || Number(need.confidence||0)<55) return null;
     return result.primaryTool || result.primary || (result.rankedTools && result.rankedTools[0]) || null;
@@ -290,7 +291,8 @@
       if(Number(tool.existingToolBonus||0)>0) reasons.push("Tiene conto di uno strumento che utilizzi già: prima valorizziamo ciò che hai.");
       else reasons.push("La selezione ha considerato gli strumenti che utilizzi già e le integrazioni dichiarate.");
     }
-    if(answers.budget && tool.filterPassed!==false) reasons.push("Non risulta fuori dal budget mensile che hai indicato.");
+    if(answers.budget && tool.budgetPriceVerified===true) reasons.push("Il prezzo presente nel catalogo rispetta il limite mensile indicato.");
+    else if(answers.budget && tool.budgetPriceVerified===false) reasons.push("Il prezzo aggiornato non è verificato nel catalogo: va controllato sul sito ufficiale.");
     if(answers.teamSize && tool.filterPassed!==false) reasons.push("È compatibile con la dimensione del team dichiarata.");
     if(Number(tool.simplicityScore||0)>=75) reasons.push("Il livello di complessità è coerente con una partenza concreta, senza sovraccaricare il processo.");
     if(!reasons.length && tool.description) reasons.push("È tra gli strumenti con la migliore aderenza complessiva ai bisogni e ai vincoli inseriti.");
@@ -344,6 +346,10 @@
     }else if(needId==="social-content" && tool.id==="canva"){
       caution='<div class="confidence-note">Canva copre creazione e organizzazione dei contenuti. Prima di considerarlo il tuo sistema social completo, verifica la programmazione diretta per ciascun canale e le funzioni di approvazione che ti servono.</div>';
     }
+    var budgetCaution = answers.budget && tool.budgetPriceVerified === false
+      ? '<div class="confidence-note">Prezzo non verificato: il catalogo non contiene un costo aggiornato per questo prodotto. La compatibilità funzionale non significa che rientri nel budget; controlla il piano e i limiti sul sito ufficiale.</div>'
+      : "";
+
     $("decisionMount").innerHTML=
       '<article class="decision-card">'+
         '<div class="decision-head">'+
@@ -360,6 +366,7 @@
           '<div><h3>La prossima mossa</h3><p class="decision-description">Non configurare tutto. Parti dal processo che hai descritto, prova un solo flusso reale e verifica se il lavoro migliora.</p><div class="decision-actions">'+actionLinks+'</div>'+(commercial?'<p class="commercial-note">Trasparenza: questo collegamento può generare una commissione per PROJECT-X. La commissione non entra nel punteggio e non determina la scelta.</p>':"")+'</div>'+
         '</div>'+
         caution+
+        budgetCaution+
       '</article>';
   }
   function automationText(result){
@@ -439,8 +446,13 @@
       return;
     }
     if(!tool){
-      $("resultSummary").textContent="Non ho trovato una soluzione attendibile nel catalogo attuale.";
-      $("clarifyMount").innerHTML='<section class="clarify-card"><span class="overline">DIAGNOSI INCOMPLETA</span><h2>Mi serve un dettaglio in più.</h2><p>Descrivi il passaggio concreto che vuoi migliorare, ad esempio cosa ricevi, cosa fai e quale risultato deve uscire.</p><button class="button button-primary" type="button" id="returnToCase">Modifica la descrizione →</button></section>';
+      if(result.filters && result.filters.noVerifiedFreeOption){
+        $("resultSummary").textContent="Hai indicato un budget di 0 €. Non ti propongo un prodotto a pagamento o con prezzo sconosciuto come se fosse gratuito.";
+        $("clarifyMount").innerHTML='<section class="clarify-card"><span class="overline">VINCOLO DI BUDGET</span><h2>Nessun piano gratuito verificato nel catalogo.</h2><p>Per rispettare davvero il tuo limite, PROJECT-X non sceglie un marchio senza conoscere il prezzo. Puoi modificare il budget oppure riprendere l’analisi dopo aver verificato i piani gratuiti disponibili.</p><button class="button button-primary" type="button" id="returnToCase">Rivedi il budget →</button></section>';
+      }else{
+        $("resultSummary").textContent="Non ho trovato una soluzione attendibile nel catalogo attuale.";
+        $("clarifyMount").innerHTML='<section class="clarify-card"><span class="overline">DIAGNOSI INCOMPLETA</span><h2>Mi serve un dettaglio in più.</h2><p>Descrivi il passaggio concreto che vuoi migliorare, ad esempio cosa ricevi, cosa fai e quale risultato deve uscire.</p><button class="button button-primary" type="button" id="returnToCase">Modifica la descrizione →</button></section>';
+      }
       return;
     }
     var label=need.label ? "Ho letto il problema come: "+need.label.toLowerCase()+". " : "";
