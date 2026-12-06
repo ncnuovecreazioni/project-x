@@ -127,7 +127,7 @@ const SOFTWARE_DATABASE = [
         needs: {
             crm: 10, automation: 9, email: 8, followup: 9, sales: 9,
             quotes: 7, excel: 5, marketing: 9, projects: 5,
-            documents: 5, appointments: 8, ecommerce: 6, ai: 8
+            documents: 5, appointments: 8, ecommerce: 6, ai: 8, support: 8
         },
         team: ["2–5", "6–20", "21–50", "50+"],
         tech: ["Base", "Medio", "Avanzato"],
@@ -163,7 +163,7 @@ const SOFTWARE_DATABASE = [
         needs: {
             crm: 10, automation: 10, email: 8, followup: 10, sales: 10,
             quotes: 9, excel: 7, marketing: 9, projects: 5,
-            documents: 6, appointments: 7, ecommerce: 5, ai: 10
+            documents: 6, appointments: 7, ecommerce: 5, ai: 10, support: 8
         },
         team: ["6–20", "21–50", "50+"],
         tech: ["Medio", "Avanzato"],
@@ -181,7 +181,7 @@ const SOFTWARE_DATABASE = [
         needs: {
             crm: 10, automation: 9, email: 8, followup: 9, sales: 9,
             quotes: 8, excel: 7, marketing: 8, projects: 5,
-            documents: 6, appointments: 7, ecommerce: 4, ai: 8
+            documents: 6, appointments: 7, ecommerce: 4, ai: 8, support: 8
         },
         team: ["2–5", "6–20", "21–50", "50+"],
         tech: ["Medio", "Avanzato"],
@@ -199,7 +199,7 @@ const SOFTWARE_DATABASE = [
         needs: {
             crm: 9, automation: 8, email: 8, followup: 9, sales: 9,
             quotes: 6, excel: 5, marketing: 7, projects: 3,
-            documents: 4, appointments: 7, ecommerce: 3, ai: 8
+            documents: 4, appointments: 7, ecommerce: 3, ai: 8, support: 7
         },
         team: ["2–5", "6–20", "21–50", "50+"],
         tech: ["Base", "Medio", "Avanzato"],
@@ -217,7 +217,7 @@ const SOFTWARE_DATABASE = [
         needs: {
             crm: 10, automation: 8, email: 9, followup: 10, sales: 10,
             quotes: 5, excel: 4, marketing: 5, projects: 2,
-            documents: 3, appointments: 6, ecommerce: 2, ai: 7
+            documents: 3, appointments: 6, ecommerce: 2, ai: 7, support: 6
         },
         team: ["2–5", "6–20", "21–50"],
         tech: ["Medio", "Avanzato"],
@@ -656,7 +656,7 @@ const SOFTWARE_DATABASE = [
         needs: {
             crm: 5, automation: 6, email: 6, followup: 6, sales: 7,
             quotes: 4, excel: 3, marketing: 8, projects: 3,
-            documents: 3, appointments: 8, ecommerce: 8, ai: 8
+            documents: 3, appointments: 8, ecommerce: 8, ai: 8, website: 10
         },
         team: ["Solo io", "2–5", "6–20"],
         tech: ["Base", "Medio"],
@@ -674,7 +674,7 @@ const SOFTWARE_DATABASE = [
         needs: {
             crm: 3, automation: 5, email: 6, followup: 5, sales: 6,
             quotes: 2, excel: 2, marketing: 8, projects: 2,
-            documents: 2, appointments: 6, ecommerce: 8, ai: 6
+            documents: 2, appointments: 6, ecommerce: 8, ai: 6, website: 10
         },
         team: ["Solo io", "2–5", "6–20"],
         tech: ["Base", "Medio"],
@@ -974,7 +974,7 @@ const SOFTWARE_DATABASE = [
         needs: {
             crm: 5, automation: 7, email: 5, followup: 5, sales: 6,
             quotes: 8, excel: 8, marketing: 2, projects: 6,
-            documents: 7, appointments: 1, ecommerce: 5, ai: 6
+            documents: 7, appointments: 1, ecommerce: 5, ai: 6, accounting: 10
         },
         team: ["Solo io", "2–5", "6–20", "21–50", "50+"],
         tech: ["Base", "Medio", "Avanzato"],
@@ -992,7 +992,7 @@ const SOFTWARE_DATABASE = [
         needs: {
             crm: 8, automation: 8, email: 6, followup: 7, sales: 8,
             quotes: 10, excel: 7, marketing: 4, projects: 8,
-            documents: 9, appointments: 4, ecommerce: 5, ai: 6
+            documents: 9, appointments: 4, ecommerce: 5, ai: 6, accounting: 10
         },
         team: ["Solo io", "2–5", "6–20", "21–50"],
         tech: ["Base", "Medio"],
@@ -1051,7 +1051,7 @@ const SOFTWARE_DATABASE = [
         needs: {
             crm: 8, automation: 8, email: 6, followup: 7, sales: 8,
             quotes: 9, excel: 8, marketing: 6, projects: 10,
-            documents: 8, appointments: 5, ecommerce: 2, ai: 7
+            documents: 8, appointments: 5, ecommerce: 2, ai: 7, accounting: 8
         },
         team: ["6–20", "21–50", "50+"],
         tech: ["Medio", "Avanzato"],
