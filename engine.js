@@ -75,6 +75,7 @@
     "documents",
     "appointments",
     "ecommerce",
+    "commercePlatform",
     "accounting",
     "support",
     "website",
@@ -98,6 +99,7 @@
     documents: "Documenti",
     appointments: "Appuntamenti",
     ecommerce: "E-commerce",
+    commercePlatform: "Piattaforma e-commerce",
     accounting: "Contabilità e fatture",
     support: "Assistenza clienti",
     website: "Siti web",
@@ -303,7 +305,7 @@
         followup: 0.5,
         automation: 0.35
       },
-      keywords: ["assistenza","supporto clienti","ticket","help desk","helpdesk","customer support"]
+      keywords: ["assistenza","supporto","supporto clienti","richieste di supporto","ticket","richieste di assistenza","help desk","helpdesk","customer support"]
     },
 
     website: {
@@ -321,11 +323,10 @@
       label: "E-commerce",
 
       needs: {
-        ecommerce: 1,
-        sales: 0.3,
-        automation: 0.2,
-        marketing: 0.1,
-        email: 0.05
+        commercePlatform: 1,
+        ecommerce: 0.55,
+        sales: 0.2,
+        automation: 0.1
       },
 
       keywords: [
@@ -433,7 +434,7 @@
     { id:"email-management", label:"Gestione operativa delle email", summary:"Smistare, classificare e gestire le email in ingresso e automatizzare le risposte operative.", keywords:["email","e-mail","mail","posta","inbox","casella","smistare le email","smistare email","filtrare le email","classificare le email","gestire le email","rispondere alle email","posta elettronica","posta in arrivo","risposte automatiche","programmare le risposte"], profile:{emailOps:100,automation:82,email:35,followup:35}, preferredToolId:"" },
     { id:"repetitive-automation", label:"Automazione del lavoro ripetitivo", summary:"Eliminare passaggi manuali che vengono ripetuti spesso.", keywords:["ripetitivo","ripetitive","ripetutamente","manuale","manualmente","copia","incolla","copio","incollo","ogni giorno","ogni settimana","perdo tempo","perdo ore","sempre le stesse"], profile:{automation:98,ai:60}, preferredToolId:"power-automate" },
     { id:"excel-data", label:"Lavoro con Excel e dati", summary:"Semplificare attività, dati, report e passaggi ripetitivi in Excel.", keywords:["excel","foglio","fogli","tabella","tabelle","celle","report","dashboard","dati","numeri","csv"], profile:{excel:96,automation:72,ai:42}, preferredToolId:"power-automate" },
-    { id:"clients-sales", label:"Gestione di clienti e vendite", summary:"Tenere sotto controllo clienti, lead, richieste e follow-up.", keywords:["cliente","clienti","contatto","contatti","lead","commerciale","vendite","vendita","pipeline","follow up","follow-up","richiamare","ricontattare"], profile:{crm:96,sales:88,followup:86,automation:62}, preferredToolId:"hubspot" },
+    { id:"clients-sales", label:"Gestione di clienti e vendite", summary:"Tenere sotto controllo clienti, lead, richieste e follow-up.", keywords:["contatto","contatti","contatti dei clienti","contatti commerciali","anagrafica clienti","gestire clienti","lead","commerciale","vendite","vendita","trattative commerciali","pipeline","follow up","follow-up","richiamare","ricontattare"], profile:{crm:96,sales:88,followup:86,automation:62}, preferredToolId:"hubspot" },
     { id:"quotes", label:"Preventivi e offerte", summary:"Ridurre il lavoro necessario per creare e seguire preventivi e offerte.", keywords:["preventivo","preventivi","offerta","offerte","quotazione","quotazioni"], profile:{quotes:98,sales:72,automation:58}, preferredToolId:"hubspot" },
     { id:"projects", label:"Organizzazione di attività e progetti", summary:"Tenere sotto controllo attività, scadenze e lavori senza perdersi passaggi.", keywords:["progetto","progetti","task","commessa","commesse","lavori","workflow","team","scadenze progetto","scadenze dei progetti"], profile:{projects:94,automation:60,documents:46}, preferredToolId:"" },
     { id:"documents", label:"Gestione documenti", summary:"Centralizzare documenti, contratti e archivi e trovare tutto più facilmente.", keywords:["documenti","documento","contratti","contratto","firma","firme","archivio","archivi","pdf"], profile:{documents:94,automation:58}, preferredToolId:"microsoft-365" },
