@@ -447,7 +447,7 @@
     { id:"form-collection", label:"Raccolta dati con moduli", summary:"Raccogliere richieste e dati in modo ordinato invece di copiarli manualmente.", keywords:["modulo","moduli","form","forms","questionario","iscrizioni","raccolta dati","formulario"], profile:{documents:54,automation:72,excel:64}, preferredToolId:"jotform" },
     { id:"esignature", label:"Firma elettronica", summary:"Inviare, firmare e tracciare documenti senza passaggi cartacei.", keywords:["firmare","firma elettronica","firma digitale","firmare documenti","firme","sign"], profile:{documents:96,automation:58}, preferredToolId:"docusign" },
     { id:"scheduling", label:"Prenotazioni e agenda", summary:"Lasciare che le persone prenotino in autonomia scegliendo gli orari disponibili.", keywords:["appuntamento online","appuntamenti online","prenotazione","prenotazioni","prenotare","prenota","agenda","disponibilita","calendario condiviso","booking","scheduling"], profile:{appointments:100,automation:70,email:35}, preferredToolId:"" },
-    { id:"email-management", label:"Gestione operativa delle email", summary:"Smistare, classificare e gestire le email in ingresso e automatizzare le risposte operative.", keywords:["email","e-mail","mail","posta","inbox","casella","molte email","email in ingresso","smistare le email","smistare email","smistarle","filtrare le email","classificare le email","gestire le email","gestire email","rispondere alle email","posta elettronica","posta in arrivo","risposte automatiche","programmare le risposte"], profile:{emailOps:100,automation:82,email:35,followup:35}, preferredToolId:"" },
+    { id:"email-management", label:"Gestione operativa delle email", summary:"Smistare, classificare e gestire le email in ingresso e automatizzare le risposte operative.", keywords:["email","e-mail","mail","posta","inbox","casella","molte email","email in ingresso","richieste via email","richieste email","smistare le email","smistare email","smistarle","filtrare le email","classificare le email","gestire le email","gestire email","rispondere alle email","posta elettronica","posta in arrivo","risposte automatiche","programmare le risposte"], profile:{emailOps:100,automation:82,email:35,followup:35}, preferredToolId:"" },
     { id:"repetitive-automation", label:"Automazione del lavoro ripetitivo", summary:"Eliminare passaggi manuali che vengono ripetuti spesso.", keywords:["automatizzare","automazione","automazioni","automatizzare attivita","automatizzare le attivita","ripetitivo","ripetitive","ripetutamente","manuale","manualmente","copia","incolla","copio","incollo","ogni giorno","ogni settimana","perdo tempo","perdo ore","sempre le stesse"], profile:{automation:98,ai:60}, preferredToolId:"power-automate" },
     { id:"excel-data", label:"Lavoro con Excel e dati", summary:"Semplificare attività, dati, report e passaggi ripetitivi in Excel.", keywords:["excel","foglio","fogli","tabella","tabelle","celle","report","dashboard","dati","numeri","csv"], profile:{excel:96,automation:72,ai:42}, preferredToolId:"power-automate" },
     { id:"clients-sales", label:"Gestione di clienti e vendite", summary:"Tenere sotto controllo clienti, lead, richieste e follow-up.", keywords:["contatto","contatti","contatti dei clienti","contatti commerciali","anagrafica clienti","gestire clienti","aumentare vendite","aumentare le vendite","lead","commerciale","vendite","vendita","trattative commerciali","pipeline","follow up","follow-up","richiamare","ricontattare"], profile:{crm:96,sales:88,followup:86,automation:62}, preferredToolId:"hubspot" },
@@ -477,7 +477,7 @@
       return { kind:"empty", label:"", summary:"", confidence:0, profile:{}, matchedIntents:[], preferredToolId:"" };
     }
     if (isGreeting(text)) {
-      return { kind:"greeting", label:"Conversazione", summary:"Un saluto non contiene ancora un bisogno da risolvere.", confidence:100, profile:{}, matchedIntents:[], preferredToolId:"" };
+      return { kind:"greeting", id:"greeting", label:"Conversazione", summary:"Un saluto non contiene ancora un bisogno da risolvere.", confidence:100, profile:{}, matchedIntents:[], preferredToolId:"" };
     }
 
     /*
@@ -514,7 +514,15 @@
     /* Ignore weak incidental mentions (for example "contatti" in a website request).
        Secondary needs must contain more than one broad keyword or a substantive phrase. */
     const meaningfulMatches = matches.filter(function(match,index) {
-      return index === 0 || match.score >= 3 || match.matchedKeywords.length >= 2;
+      const highSignal = match.matchedKeywords.some(function(keyword) {
+        return [
+          "preventivo","preventivi","offerta","offerte","quotazione","quotazioni",
+          "fattura","fatture","fatturazione","ticket","help desk","seo","parole chiave",
+          "landing page","sito web","social media","e-commerce","negozio online",
+          "prenotazioni","richieste via email"
+        ].includes(keyword);
+      });
+      return index === 0 || match.score >= 3 || match.matchedKeywords.length >= 2 || highSignal;
     });
 
     const profile = {};
@@ -4638,6 +4646,8 @@
       null;
 
     const diagnosisReady =
+      needInterpretation.kind === "need" &&
+      Boolean(needInterpretation.id) &&
       needInterpretation.id !== "generic-productivity" &&
       Number(needInterpretation.confidence || 0) >= 55;
 
