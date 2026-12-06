@@ -28,7 +28,10 @@
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="/" aria-label="PROJECT-X home"><span>PROJECT-<b>X</b></span><small>DECISION SYSTEM / 2026</small></a>
-    <a class="header-link" href="#method">Il metodo <span>↘</span></a>
+    <nav class="header-actions" aria-label="Navigazione principale">
+      <a class="header-link" href="#method">Il metodo <span>↘</span></a>
+      <a class="header-cta" href="#workbench">Inizia l'analisi <span>→</span></a>
+    </nav>
   </div>
 </header>
 
@@ -46,13 +49,22 @@
             <div><b>03</b><span>Agire, misurare, poi crescere.</span></div>
           </div>
           <div class="hero-signature">MENO DISPERSIONE. PIÙ CONTROLLO. PIÙ RISULTATI.</div>
+          <div class="hero-roadmap" aria-label="Il metodo PROJECT-X">
+            <div class="hero-roadmap-head"><span>IL METODO PROJECT-X</span><span>01 — 03</span></div>
+            <div class="hero-roadmap-track">
+              <div class="roadmap-node is-first"><span class="roadmap-index">01</span><div><b>Capire</b><small>Il problema reale</small></div><i>↘</i></div>
+              <div class="roadmap-node"><span class="roadmap-index">02</span><div><b>Scegliere</b><small>Lo strumento adatto</small></div><i>↘</i></div>
+              <div class="roadmap-node"><span class="roadmap-index">03</span><div><b>Agire</b><small>La prossima mossa</small></div><i>✓</i></div>
+            </div>
+            <div class="hero-roadmap-foot"><span><i></i> Indipendente dalle commissioni</span><span>Una decisione che puoi spiegare.</span></div>
+          </div>
         </div>
 
         <section class="workbench" id="workbench" aria-labelledby="workbenchTitle">
           <div class="workbench-top">
             <div>
               <span class="overline">IL TUO PUNTO DI PARTENZA</span>
-              <h2 id="workbenchTitle">Costruiamo la decisione.</h2>
+              <h2 id="workbenchTitle">Da dove partiamo?</h2>
             </div>
             <span class="time-badge">ANALISI GUIDATA</span>
           </div>
@@ -65,13 +77,19 @@
           </div>
 
           <div class="wizard-pane" id="step1">
-            <div class="pane-kicker">01 / DIAGNOSI</div>
-            <label class="field-label" for="quickProblem">Qual è il problema che vuoi risolvere?</label>
-            <p class="field-help">Descrivi l'attività, il passaggio che ti rallenta o il risultato che vuoi ottenere. Scrivi come parleresti a un collega.</p>
-            <textarea id="quickProblem" maxlength="1000" rows="4" placeholder="Esempio: ricevo richieste via email, preparo preventivi a mano e a volte dimentico di ricontattare i clienti."></textarea>
+            <div class="pane-kicker">01 / IL TUO PUNTO DI PARTENZA</div>
+            <label class="field-label" for="quickProblem">Che cosa vorresti far funzionare meglio?</label>
+            <p class="field-help">Raccontacelo con parole tue. Non devi conoscere i nomi dei software: ci interessa capire il lavoro, non il linguaggio tecnico.</p>
+            <div class="prompt-examples" aria-label="Esempi da cui partire">
+              <span>PUOI PARTIRE DA UN ESEMPIO</span>
+              <button type="button" data-example="Ricevo richieste via email, preparo preventivi a mano e rischio di dimenticare i ricontatti.">Email e preventivi</button>
+              <button type="button" data-example="Perdo tempo a copiare dati tra Excel, email e altri strumenti.">Dati e attività manuali</button>
+              <button type="button" data-example="Voglio tenere sotto controllo clienti, attività e scadenze in un unico sistema.">Clienti e scadenze</button>
+            </div>
+            <textarea id="quickProblem" maxlength="1000" rows="4" placeholder="Ad esempio: ricevo richieste, preparo preventivi e poi devo ricordarmi di ricontattare ogni cliente."></textarea>
             <div class="char-row"><span id="problemHint">Non servono termini tecnici.</span><span id="charCount">0 / 1000</span></div>
             <div class="goal-block">
-              <div class="goal-heading"><span>CHE COSA VUOI OTTENERE?</span><small>Puoi scegliere fino a 3 obiettivi</small></div>
+              <div class="goal-heading"><span>OPPURE INDICA UNA PRIORITÀ</span><small>Facoltativo · massimo 3</small></div>
               <div class="choice-grid goal-grid" id="goalChoices">
                 <button type="button" class="choice" data-goal="Risparmiare tempo">Risparmiare tempo</button>
                 <button type="button" class="choice" data-goal="Automatizzare attività">Automatizzare attività</button>
@@ -91,9 +109,9 @@
           </div>
 
           <div class="wizard-pane" id="step2" hidden>
-            <div class="pane-kicker">02 / CONTESTO</div>
-            <h3 class="pane-title">La soluzione deve stare nella tua realtà.</h3>
-            <p class="field-help">Questi dettagli aiutano a evitare strumenti troppo grandi, costosi o complicati. Sono facoltativi.</p>
+            <div class="pane-kicker">02 / LA TUA REALTÀ <span class="optional-note">FACOLTATIVO</span></div>
+            <h3 class="pane-title">Una soluzione deve stare nelle tue possibilità.</h3>
+            <p class="field-help">Bastano tre indicazioni per evitare proposte troppo grandi, costose o complesse. Puoi saltarle.</p>
             <div class="form-group">
               <span class="field-label">Che tipo di attività svolgi?</span>
               <div class="choice-grid" id="businessChoices">
@@ -136,9 +154,9 @@
           </div>
 
           <div class="wizard-pane" id="step3" hidden>
-            <div class="pane-kicker">03 / IL TUO SISTEMA ATTUALE</div>
-            <h3 class="pane-title">Prima di aggiungere, vediamo cosa hai già.</h3>
-            <p class="field-help">Seleziona gli strumenti che utilizzi. PROJECT-X proverà a valorizzarli prima di proporti una sostituzione.</p>
+            <div class="pane-kicker">03 / CIÒ CHE USI GIÀ <span class="optional-note">FACOLTATIVO</span></div>
+            <h3 class="pane-title">Non buttiamo via ciò che funziona.</h3>
+            <p class="field-help">Indica i software che usi già. Cercheremo di integrarli o valorizzarli prima di proporti una sostituzione.</p>
             <label class="field-label" for="toolSearch">Cerca uno strumento</label>
             <input id="toolSearch" class="text-field" type="search" placeholder="Es. Excel, Microsoft 365, HubSpot…">
             <div class="tool-results" id="toolResults" aria-live="polite"></div>
@@ -176,8 +194,8 @@
       <div class="section-shell">
         <div class="section-intro">
           <span class="overline">IL METODO PROJECT-X</span>
-          <h2>Strategia prima della tecnologia.</h2>
-          <p>Un buon sistema non nasce sommando applicazioni. Nasce da una scelta chiara e da un processo che produce un risultato misurabile.</p>
+          <h2>La tecnologia è il mezzo.<br>Il risultato è il fine.</h2>
+          <p>Non partiamo da una classifica di marchi. Partiamo dal tuo lavoro, confrontiamo le alternative e spieghiamo perché una scelta è più adatta delle altre.</p>
         </div>
         <div class="method-grid">
           <article class="method-card"><span>01</span><h3>Diagnosi</h3><p>Individuiamo il vero collo di bottiglia, gli obiettivi e i vincoli che non possiamo ignorare.</p></article>
