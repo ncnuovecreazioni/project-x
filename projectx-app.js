@@ -172,14 +172,18 @@
   }
   function updateSelections(){
     document.querySelectorAll("[data-goal]").forEach(function(button){
-      button.classList.toggle("is-selected",state.goals.indexOf(button.getAttribute("data-goal"))>=0);
+      var selected=state.goals.indexOf(button.getAttribute("data-goal"))>=0;
+      button.classList.toggle("is-selected",selected);
+      button.setAttribute("aria-pressed",selected?"true":"false");
     });
     [
       ["data-business","businessType"],["data-team","teamSize"],["data-budget","budget"],
       ["data-automation","automationLevel"],["data-tech","techLevel"]
     ].forEach(function(pair){
       document.querySelectorAll("["+pair[0]+"]").forEach(function(button){
-        button.classList.toggle("is-selected",button.getAttribute(pair[0])===state[pair[1]]);
+        var selected=button.getAttribute(pair[0])===state[pair[1]];
+        button.classList.toggle("is-selected",selected);
+        button.setAttribute("aria-pressed",selected?"true":"false");
       });
     });
     renderSelectedTools();
@@ -358,7 +362,7 @@
             '<h2>'+escapeHtml(toolName(tool))+'</h2>'+
             '<p class="decision-description">'+escapeHtml(toolDescription(tool))+'</p>'+
           '</div>'+
-          '<div class="fit-box"><div class="fit-number">'+score+'%</div><div class="fit-label">aderenza<br>al bisogno</div></div>'+
+          '<div class="fit-box" style="--fit-score:'+Math.max(0,Math.min(100,Number(score)||0))+'%" role="img" aria-label="Aderenza stimata al bisogno: '+score+' per cento"><div class="fit-ring"><div class="fit-number">'+score+'%</div><div class="fit-label">ADERENZA<br>AL TUO CASO</div></div></div>'+
         '</div>'+
         '<div class="decision-divider"></div>'+
         '<div class="decision-lower">'+
@@ -604,6 +608,19 @@
   }
 
   function bind(){
+    var promptExamples=document.querySelector(".prompt-examples");
+    if(promptExamples){
+      promptExamples.addEventListener("click",function(event){
+        var button=event.target.closest("[data-example]");
+        if(!button)return;
+        $("quickProblem").value=button.getAttribute("data-example")||"";
+        updateCharCount();
+        saveCase();
+        showFormMessage("");
+        $("quickProblem").focus();
+        $("quickProblem").setSelectionRange($("quickProblem").value.length,$("quickProblem").value.length);
+      });
+    }
     $("quickProblem").addEventListener("input",function(){
       updateCharCount();saveCase();showFormMessage("");
     });
@@ -661,6 +678,9 @@
     $("closeLead").addEventListener("click",closeLead);
     $("cancelLead").addEventListener("click",closeLead);
     $("leadModal").addEventListener("click",function(event){if(event.target===$("leadModal"))closeLead();});
+    document.addEventListener("keydown",function(event){
+      if(event.key==="Escape" && $("leadModal") && !$("leadModal").hidden) closeLead();
+    });
     $("leadForm").addEventListener("submit",sendLead);
     $("clarifyMount").addEventListener("click",function(event){
       var button=event.target.closest("[data-refine]");
