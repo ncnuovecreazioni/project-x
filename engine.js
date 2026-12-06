@@ -4802,14 +4802,16 @@
     });
 
     const coverage = totalWeight ? Math.round((observedWeight / totalWeight) * 100) : 0;
+    const dataReady = observedWeight === totalWeight;
     return {
-      total: observedWeight ? weightedTotal / observedWeight : null,
+      /* Do not publish a numeric score while any weighted input is missing. */
+      total: dataReady ? weightedTotal / totalWeight : null,
       components: components,
       evaluatedComponents: Object.keys(components),
       missingComponents: missing,
       dataCoverage: coverage,
-      dataReady: observedWeight === totalWeight,
-      status: observedWeight === 0 ? "not_evaluated" : observedWeight === totalWeight ? "complete" : "partial",
+      dataReady: dataReady,
+      status: observedWeight === 0 ? "not_evaluated" : dataReady ? "complete" : "partial",
       partnerProgram: program ? {
         verified: Boolean(program.verified),
         commissionLabel: program.commissionLabel || "",
@@ -4819,7 +4821,9 @@
         officialProgramUrl: program.officialProgramUrl || "",
         sourceUrl: program.sourceUrl || ""
       } : null,
-      note: "Punteggio commerciale preliminare: i dati mancanti non sono stimati e non influenzano la compatibilità per il cliente."
+      note: dataReady
+        ? "Punteggio commerciale calcolato sui sette indicatori del modello."
+        : "Punteggio commerciale non calcolato: i dati disponibili sono parziali. La copertura misura la completezza, non la redditività."
     };
   }
 
@@ -4834,7 +4838,7 @@
       const program = registry[String(tool.id || "")];
       if (!program) return;
       const assessment = calculateBusinessScore(tool);
-      if (!assessment || assessment.total === null) return;
+      if (!assessment) return;
 
       rows.push({
         id:tool.id,
@@ -5179,40 +5183,24 @@
             : null,
 
         /* Customer-fit order and commercial opportunity order are different. */
-        ranked:
+        /* Customer fit order is intentionally separated from partnership readiness. */
+        customerFitOrder:
           finalRanking.map(function(tool) {
             return {
               id:tool.id,
               name:tool.name,
-              score:tool.businessScore
+              compatibility:tool.compatibility
             };
           }),
 
+        ranked:
+          getCommercialOpportunityCatalog(),
+
         commercialOpportunities:
-          finalRanking.map(function(tool) {
-            const assessment = calculateBusinessScore(tool);
-            if (!assessment || assessment.total === null) return null;
-            return {
-              id:tool.id,
-              name:tool.name,
-              score:round(assessment.total, 1),
-              dataCoverage:assessment.dataCoverage,
-              status:assessment.status,
-              verifiedProgram:assessment.partnerProgram ? assessment.partnerProgram.verified : false,
-              commissionLabel:assessment.partnerProgram ? assessment.partnerProgram.commissionLabel : "",
-              recurring:assessment.partnerProgram ? assessment.partnerProgram.recurring : null,
-              durationLabel:assessment.partnerProgram ? assessment.partnerProgram.durationLabel : "",
-              cookieDays:assessment.partnerProgram ? assessment.partnerProgram.cookieDays : null,
-              sourceUrl:assessment.partnerProgram ? assessment.partnerProgram.sourceUrl : "",
-              missingComponents:assessment.missingComponents
-            };
-          }).filter(Boolean).sort(function(a,b) {
-            if (b.dataCoverage !== a.dataCoverage) return b.dataCoverage-a.dataCoverage;
-            return b.score-a.score;
-          }).slice(0,12),
+          getCommercialOpportunityCatalog(),
 
         commercialRule:
-          "La graduatoria commerciale è interna e separata dalla scelta per il cliente. Un punteggio parziale segnala dati da verificare, non una previsione di ricavi."
+          "Le partnership sono ordinate per completezza dei dati disponibili. Nessun punteggio di redditività viene mostrato finché i sette indicatori non sono disponibili; la copertura non è una previsione di ricavi."
       }
     };
   }
