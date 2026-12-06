@@ -388,7 +388,7 @@
     $("detailMount").innerHTML=
       '<div class="detail-grid">'+
         '<section class="detail-card"><h3>Non aggiungere software senza motivo.</h3><p>Questi sono gli strumenti complementari emersi dal confronto. Non sono acquisti obbligatori: attivali soltanto quando il processo principale lo richiede.</p>'+ (stackHtml?'<div class="detail-list">'+stackHtml+'</div>':'<div class="detail-row"><b>Per ora basta la scelta principale.</b><span>Nessun complemento necessario</span></div>')+'</section>'+
-        '<section class="detail-card"><h3>Come viene presa la decisione.</h3><p>Il punteggio valuta l'aderenza al tuo caso e i vincoli operativi dichiarati. Le commissioni commerciali sono escluse dal calcolo.</p><div class="detail-list">'+weightHtml+'</div></section>'+
+        '<section class="detail-card"><h3>Come viene presa la decisione.</h3><p>Il punteggio valuta la coerenza con il tuo caso e i vincoli operativi dichiarati. Le commissioni commerciali sono escluse dal calcolo.</p><div class="detail-list">'+weightHtml+'</div></section>'+
       '</div>'+
       '<details class="advanced"><summary>VEDI LE ALTERNATIVE VALUTATE</summary><div class="advanced-body">'+(altHtml || '<p class="field-help">Non ci sono alternative con un livello di compatibilità sufficiente e vincoli rispettati.</p>')+'</div></details>';
   }
