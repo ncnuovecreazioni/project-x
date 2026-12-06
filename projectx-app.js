@@ -412,12 +412,13 @@
     var weights=E && E.CONFIG && E.CONFIG.WEIGHTS ? E.CONFIG.WEIGHTS : {};
     var weightLabels={needs:"Aderenza ai bisogni",functionality:"Funzionalità",budget:"Budget",integrations:"Integrazioni",simplicity:"Semplicità",team:"Dimensione del team",countryLanguage:"Paese e lingua",scalability:"Possibilità di crescita"};
     var weightHtml=Object.keys(weights).map(function(key){
-      return '<div class="detail-row"><b>'+escapeHtml(weightLabels[key]||key)+'</b><span>'+Number(weights[key])+'%</span></div>';
+      var value=Math.max(0,Math.min(100,Number(weights[key])||0));
+      return '<div class="weight-row"><div class="weight-row-head"><b>'+escapeHtml(weightLabels[key]||key)+'</b><strong>'+value+'%</strong></div><div class="weight-track" role="progressbar" aria-label="'+escapeHtml(weightLabels[key]||key)+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+value+'"><i style="width:'+value+'%"></i></div></div>';
     }).join("");
     $("detailMount").innerHTML=
       '<div class="detail-grid">'+
         '<section class="detail-card"><h3>Non aggiungere software senza motivo.</h3><p>Questi sono gli strumenti complementari emersi dal confronto. Non sono acquisti obbligatori: attivali soltanto quando il processo principale lo richiede.</p>'+ (stackHtml?'<div class="detail-list">'+stackHtml+'</div>':'<div class="detail-row"><b>Per ora basta la scelta principale.</b><span>Nessun complemento necessario</span></div>')+'</section>'+
-        '<section class="detail-card"><h3>Come viene presa la decisione.</h3><p>Il punteggio nasce da questi pesi di base, poi viene corretto per valorizzare gli strumenti che usi già e le integrazioni effettive. Le commissioni commerciali sono escluse dal calcolo.</p><div class="detail-list">'+weightHtml+'</div></section>'+
+        '<section class="detail-card"><h3>Come viene presa la decisione.</h3><p>Questi sono i pesi di base del motore. Il risultato viene poi corretto per valorizzare gli strumenti che usi già e le integrazioni effettive. Le commissioni commerciali sono escluse dal calcolo.</p><div class="weight-list">'+weightHtml+'</div></section>'+
       '</div>'+
       '<details class="advanced"><summary>VEDI LE ALTERNATIVE VALUTATE</summary><div class="advanced-body">'+(altHtml || '<p class="field-help">Non ci sono alternative con un livello di compatibilità sufficiente e vincoli rispettati.</p>')+'</div></details>';
   }
