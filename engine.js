@@ -1,6 +1,6 @@
 /* =========================================================
    PROJECT-X — SOFTWARE DECISION ENGINE
-   Versione 1.6.0 USER-FIRST
+   Versione 1.7.0 USER-FIRST
    ========================================================= */
 
 (function () {
@@ -11,7 +11,7 @@
      ========================================================= */
 
   const CONFIG = {
-    VERSION: "1.6.0",
+    VERSION: "1.7.0",
 
     MAX_STACK_TOOLS: 4,
 
@@ -3071,10 +3071,10 @@
       }
       if (!team && category.includes("enterprise")) {
         fit -= 16;
-      } else if (category.includes("enterprise") && ["2–5","6–20"].includes(normalizeTeamBucket(team))) {
-        fit -= 9;
+      } else if (category.includes("enterprise") && normalizeTeamBucket(team) === "6–20") {
+        fit -= 18;
       } else if (category.includes("enterprise") && normalizeTeamBucket(team) === "21–50") {
-        fit -= 4;
+        fit -= 6;
       }
     }
 
