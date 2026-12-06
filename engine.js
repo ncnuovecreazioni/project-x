@@ -4823,6 +4823,49 @@
     };
   }
 
+  function getCommercialOpportunityCatalog() {
+    const registry = typeof window !== "undefined"
+      ? (window.ProjectXAffiliateRegistry || {})
+      : {};
+    const database = getDatabase();
+    const rows = [];
+
+    database.forEach(function(tool) {
+      const program = registry[String(tool.id || "")];
+      if (!program) return;
+      const assessment = calculateBusinessScore(tool);
+      if (!assessment || assessment.total === null) return;
+
+      rows.push({
+        id:tool.id,
+        name:tool.name,
+        category:tool.category || "",
+        score:round(assessment.total, 1),
+        dataCoverage:assessment.dataCoverage,
+        status:assessment.status,
+        verifiedProgram:Boolean(program.verified),
+        commissionLabel:program.commissionLabel || "",
+        recurring:typeof program.recurring === "boolean" ? program.recurring : null,
+        durationLabel:program.durationLabel || "",
+        cookieDays:program.cookieDays == null ? null : Number(program.cookieDays),
+        officialProgramUrl:program.officialProgramUrl || "",
+        sourceUrl:program.sourceUrl || "",
+        productUrl:program.productUrl || "",
+        envKey:program.envKey || "",
+        evaluatedComponents:assessment.evaluatedComponents,
+        missingComponents:assessment.missingComponents,
+        assessmentNote:assessment.note
+      });
+    });
+
+    return rows.sort(function(a,b) {
+      if (b.dataCoverage !== a.dataCoverage) return b.dataCoverage-a.dataCoverage;
+      if (b.score !== a.score) return b.score-a.score;
+      return a.name.localeCompare(b.name, "it");
+    });
+  }
+
+
   /* =========================================================
      21. MAIN ANALYSIS
      ========================================================= */
@@ -5289,6 +5332,9 @@
 
     calculateBusinessScore:
       calculateBusinessScore,
+
+    getCommercialOpportunityCatalog:
+      getCommercialOpportunityCatalog,
 
     toolCompatibility:
       toolCompatibility,
