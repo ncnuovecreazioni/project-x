@@ -51,7 +51,7 @@
     .variable{margin-top:12px;padding:9px 10px;background:#f0ede6;border-left:2px solid #c52e25}
     .variable span{display:block;font-size:8px;color:#77736c;text-transform:uppercase;letter-spacing:.1em}
     .variable code{display:block;font-size:10px;color:#232526;word-break:break-all;margin-top:4px}
-    .method-box{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+    .method-box{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
     .method-box article{background:#252729;color:#fff;padding:18px}
     .method-box b{color:#ef665d;font-size:9px;letter-spacing:.13em}
     .method-box h3{font:500 21px Georgia,serif;margin:11px 0 5px}
@@ -60,7 +60,9 @@
     .caveat b{color:#252729}
     .empty-state{grid-column:1/-1;background:#fffdf8;padding:24px;color:#6d6a64;border:1px dashed #d9d3c8;font-size:11px}
     .back-link{display:inline-block;margin-top:18px;color:#fff;text-decoration:none;font-size:9px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
-    @media(max-width:780px){.metric-grid{grid-template-columns:1fr 1fr}.program-grid{grid-template-columns:1fr}.method-box{grid-template-columns:1fr}.section-heading{display:block}.section-heading p{margin-top:8px}}
+    @media(max-width:920px){.method-box{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:780px){.metric-grid{grid-template-columns:1fr 1fr}.program-grid{grid-template-columns:1fr}.section-heading{display:block}.section-heading p{margin-top:8px}}
+    @media(max-width:540px){.method-box{grid-template-columns:1fr}}
     @media(max-width:540px){.affiliate-main{width:calc(100% - 22px);padding-top:12px}.affiliate-hero{padding:30px 20px}.affiliate-hero h1{font-size:43px}.affiliate-hero:after{font-size:260px;top:-25px}.program-head{display:block}.status-tag{margin-top:12px}.program-card{padding:18px}.metric-card{padding:14px}.metric-card b{font-size:29px}}
   </style>
 </head>
@@ -101,13 +103,14 @@
       <p>La logica Tapie qui significa scegliere, negoziare, distribuire e misurare. Non inseguire software soltanto perché offrono una commissione più alta.</p>
     </div>
     <section class="method-box">
-      <article><b>01 / SELEZIONA</b><h3>Prodotto prima della provvigione.</h3><p>Il software deve risolvere un problema reale, avere un mercato riconoscibile e poter essere spiegato con chiarezza.</p></article>
-      <article><b>02 / NEGOZIA</b><h3>Attiva l'accordo giusto.</h3><p>Verifica condizioni, durata, attribuzione e qualità del supporto. Inserisci il link personale soltanto dopo l'approvazione.</p></article>
-      <article><b>03 / VALORIZZA</b><h3>Porta clienti e misura.</h3><p>Costruisci casi d'uso, guide e confronti; misura clic, conversioni e ricavi prima di aumentare la promozione.</p></article>
+      <article><b>01 / SELEZIONA</b><h3>Prodotto prima della provvigione.</h3><p>Parti da problemi reali e categorie in cui puoi costruire autorevolezza. Una commissione alta non rende valido un prodotto debole.</p></article>
+      <article><b>02 / VALUTA</b><h3>Fai due diligence.</h3><p>Raccogli payout base, durata, cookie, prezzi medi, conversione, mercato e affidabilità. Senza questi sette indicatori non esiste un punteggio serio.</p></article>
+      <article><b>03 / DISTRIBUISCI</b><h3>Costruisci domanda.</h3><p>Una nicchia, un caso d'uso, una guida chiara, un confronto onesto e una pagina che porta il lettore al passo successivo.</p></article>
+      <article><b>04 / SCALA</b><h3>Reinvesti su ciò che funziona.</h3><p>Misura visite, clic, lead, trial, vendite e commissioni effettive. Rafforza i canali che convertono, taglia quelli che disperdono.</p></article>
     </section>
 
     <div class="caveat">
-      <b>Regola di indipendenza.</b> Il ranking mostrato al cliente resta basato sull'aderenza al suo problema e non sulle commissioni. Il punteggio commerciale è un cruscotto interno: finché mancano indicatori, il punteggio non viene calcolato. Le variabili referral elencate sono i nomi da predisporre in Vercel; la pagina non può leggere lo stato dei segreti server-side.
+      <b>Regola di indipendenza.</b> Il ranking mostrato al cliente resta basato sull'aderenza al suo problema e non sulle commissioni. Il punteggio commerciale è separato: compare soltanto con tutti e sette i dati. La regola è prudente: si considera la percentuale base pubblicata, non il tier massimo; gli importi fissi non vengono convertiti in percentuali; la ricorrenza è una preferenza strategica del modello, non una garanzia di redditività. Le variabili referral elencate sono i nomi da predisporre in Vercel; la pagina non può leggere lo stato dei segreti server-side.
     </div>
   </main>
 
