@@ -3073,7 +3073,8 @@
 
   function choosePrimary(
     rankedTools,
-    dominantRole
+    dominantRole,
+    answers
   ) {
 
     if (
@@ -3760,7 +3761,8 @@
     const primary =
       choosePrimary(
         candidates,
-        dominantRole
+        dominantRole,
+        answers
       );
 
 
@@ -4658,7 +4660,7 @@
     */
     const primaryCandidate =
       rankedTools[0] ||
-      choosePrimary(rankedTools, dominantRole) ||
+      choosePrimary(rankedTools, dominantRole, answers) ||
       null;
 
     const diagnosisReady =
