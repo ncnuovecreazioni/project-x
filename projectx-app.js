@@ -40,7 +40,7 @@
   function toolDescription(tool){ return String(tool && tool.description || "Strumento compatibile con una parte delle esigenze indicate."); }
   function primaryOf(result){
     if (!result) return null;
-    if (result.filters && result.filters.noVerifiedFreeOption) return null;
+    if (result.filters && (result.filters.noVerifiedFreeOption || result.filters.noHardMatch)) return null;
     var need=result.needInterpretation||{};
     if (need.id==="generic-productivity" || Number(need.confidence||0)<55) return null;
     return result.primaryTool || result.primary || (result.rankedTools && result.rankedTools[0]) || null;
@@ -448,7 +448,10 @@
     if(!tool){
       if(result.filters && result.filters.noVerifiedFreeOption){
         $("resultSummary").textContent="Hai indicato un budget di 0 €. Non ti propongo un prodotto a pagamento o con prezzo sconosciuto come se fosse gratuito.";
-        $("clarifyMount").innerHTML='<section class="clarify-card"><span class="overline">VINCOLO DI BUDGET</span><h2>Nessun piano gratuito verificato nel catalogo.</h2><p>Per rispettare davvero il tuo limite, PROJECT-X non sceglie un marchio senza conoscere il prezzo. Puoi modificare il budget oppure riprendere l’analisi dopo aver verificato i piani gratuiti disponibili.</p><button class="button button-primary" type="button" id="returnToCase">Rivedi il budget →</button></section>';
+        $("clarifyMount").innerHTML='<section class="clarify-card"><span class="overline">VINCOLO DI BUDGET</span><h2>Nessun piano gratuito verificato nel catalogo.</h2><p>Per rispettare davvero il tuo limite, PROJECT-X non sceglie un marchio senza conoscere il prezzo. Puoi modificare il budget oppure verificare i piani gratuiti disponibili prima di ripetere l’analisi.</p><button class="button button-primary" type="button" id="returnToCase">Rivedi i vincoli →</button></section>';
+      }else if(result.filters && result.filters.noHardMatch){
+        $("resultSummary").textContent="Nessuno strumento del catalogo rispetta tutti i vincoli che hai indicato. Non forziamo una scelta sbagliata.";
+        $("clarifyMount").innerHTML='<section class="clarify-card"><span class="overline">VINCOLI DA RIVEDERE</span><h2>Nessuna soluzione supera i requisiti.</h2><p>Il catalogo non contiene, al momento, uno strumento che superi tutti i filtri di budget, dimensione del team, mercato e pertinenza. Puoi rivedere i vincoli oppure descrivere meglio il processo: PROJECT-X non presenterà come vincitore un prodotto che non li rispetta.</p><button class="button button-primary" type="button" id="returnToCase">Rivedi il caso →</button></section>';
       }else{
         $("resultSummary").textContent="Non ho trovato una soluzione attendibile nel catalogo attuale.";
         $("clarifyMount").innerHTML='<section class="clarify-card"><span class="overline">DIAGNOSI INCOMPLETA</span><h2>Mi serve un dettaglio in più.</h2><p>Descrivi il passaggio concreto che vuoi migliorare, ad esempio cosa ricevi, cosa fai e quale risultato deve uscire.</p><button class="button button-primary" type="button" id="returnToCase">Modifica la descrizione →</button></section>';
