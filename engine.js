@@ -511,18 +511,24 @@
       return b.matchedKeywords.length-a.matchedKeywords.length;
     });
 
+    /* Ignore weak incidental mentions (for example "contatti" in a website request).
+       Secondary needs must contain more than one broad keyword or a substantive phrase. */
+    const meaningfulMatches = matches.filter(function(match,index) {
+      return index === 0 || match.score >= 3 || match.matchedKeywords.length >= 2;
+    });
+
     const profile = {};
-    matches.forEach(function(match,index) {
-      const weight = index===0 ? 1 : index===1 ? 0.68 : 0.48;
+    meaningfulMatches.forEach(function(match,index) {
+      const weight = index===0 ? 1 : index===1 ? 0.55 : 0.35;
       Object.keys(match.intent.profile || {}).forEach(function(need) {
         const contribution = Number(match.intent.profile[need] || 0) * weight;
         profile[need] = Math.max(Number(profile[need] || 0), contribution);
       });
     });
 
-    const best = matches[0] && matches[0].intent;
-    const bestScore = matches[0] ? matches[0].score : 0;
-    const secondScore = matches[1] ? matches[1].score : 0;
+    const best = meaningfulMatches[0] && meaningfulMatches[0].intent;
+    const bestScore = meaningfulMatches[0] ? meaningfulMatches[0].score : 0;
+    const secondScore = meaningfulMatches[1] ? meaningfulMatches[1].score : 0;
     const lengthSignal = Math.min(12, Math.floor(text.length / 45) * 3);
     const separationSignal = bestScore ? Math.min(10, Math.max(0, bestScore-secondScore) * 2) : 0;
     const confidence = best
@@ -536,8 +542,8 @@
       label:best ? best.label : fallback.label,
       summary:best ? best.summary : "Il problema è ancora ampio: serve capire quale processo vuoi cambiare prima di consigliare un marchio.",
       confidence:confidence,
-      matchedKeywords:matches.reduce(function(sum,item){return sum+item.matchedKeywords.length;},0),
-      matchedIntents:matches.slice(0,5).map(function(item){return {id:item.intent.id,label:item.intent.label,score:item.score};}),
+      matchedKeywords:meaningfulMatches.reduce(function(sum,item){return sum+item.matchedKeywords.length;},0),
+      matchedIntents:meaningfulMatches.slice(0,5).map(function(item){return {id:item.intent.id,label:item.intent.label,score:item.score};}),
       profile:profile,
       /* Kept only for backwards compatibility. Never used to force a brand. */
       preferredToolId:""
