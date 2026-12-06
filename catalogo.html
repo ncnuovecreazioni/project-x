@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151b1e">
+  <meta name="description" content="Esplora il catalogo PROJECT-X: software per automazione, vendite, marketing, progetti, documenti, e-commerce e molto altro.">
+  <title>PROJECT-X — Esplora il catalogo software</title>
+  <link rel="stylesheet" href="/projectx-subpages-2026.css?v=20261206f">
+  <style>
+    .catalog-main{width:min(1200px,calc(100% - 36px));margin:0 auto;padding:10px 0 64px}
+    .catalog-intro{display:flex;justify-content:space-between;align-items:end;gap:18px;margin:26px 0 14px}
+    .catalog-intro h2{margin:0;font:650 clamp(25px,3vw,34px)/1.05 Inter,system-ui,sans-serif;letter-spacing:-.05em}
+    .catalog-intro p{max-width:480px;margin:0;color:#6d7770;font-size:11px;line-height:1.7}
+    .catalog-toolbar{display:grid;grid-template-columns:minmax(0,1fr) 190px 190px;gap:9px;padding:13px;border:1px solid #e1dcd3;border-radius:14px;background:#fffefa;box-shadow:0 12px 30px rgba(20,25,22,.04)}
+    .catalog-search{position:relative}
+    .catalog-search input,.catalog-filter{width:100%;height:46px;border:1px solid #e1e2db;border-radius:9px;background:#fff;padding:0 13px;color:#222b29;font:500 11px Inter,system-ui,sans-serif;outline:none}
+    .catalog-search input{padding-left:40px}
+    .catalog-search:before{content:"⌕";position:absolute;left:14px;top:7px;color:#a33c32;font-size:24px;line-height:1}
+    .catalog-search input:focus,.catalog-filter:focus{border-color:#d16e64;box-shadow:0 0 0 4px rgba(209,74,61,.08)}
+    .catalog-categories{display:flex;flex-wrap:wrap;gap:7px;margin:13px 0 18px}
+    .catalog-cat{border:1px solid #dedfd7;border-radius:999px;background:transparent;color:#626e66;padding:8px 11px;font:750 8px Inter,system-ui,sans-serif;cursor:pointer;transition:all .15s}
+    .catalog-cat:hover{border-color:#d18b83;color:#9e3b32;background:#fff}
+    .catalog-cat[aria-pressed="true"]{background:#1b2527;border-color:#1b2527;color:#fff}
+    .catalog-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:14px 0 10px;color:#7a847c;font-size:9px}
+    .catalog-meta strong{color:#27312d;font-size:10px}
+    .catalog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+    .software-card{min-width:0;padding:19px;border:1px solid #e2ddd3;border-radius:14px;background:linear-gradient(145deg,#fffefa,#f9f7f1);box-shadow:0 10px 30px rgba(20,25,22,.045);transition:transform .18s,box-shadow .18s,border-color .18s}
+    .software-card:hover{transform:translateY(-3px);border-color:#d8c6bc;box-shadow:0 18px 38px rgba(20,25,22,.09)}
+    .software-head{display:flex;align-items:center;gap:11px;min-width:0}
+    .software-mark{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:12px;background:#1d2829;color:#f28b80;font:850 16px Inter,system-ui,sans-serif;letter-spacing:-.05em}
+    .software-head-copy{min-width:0}
+    .software-category{color:#ad4439;font-size:7px;font-weight:900;letter-spacing:.13em;text-transform:uppercase;line-height:1.4}
+    .software-card h3{margin:4px 0 0;color:#1b2527;font:780 16px/1.1 Inter,system-ui,sans-serif;letter-spacing:-.045em;overflow-wrap:anywhere}
+    .software-card p{min-height:54px;margin:13px 0 12px;color:#6d7770;font-size:10px;line-height:1.65}
+    .software-specs{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+    .software-spec{min-width:0;padding:9px;border:1px solid #e8e4dc;border-radius:8px;background:#f8f6f0}
+    .software-spec span{display:block;color:#939990;font-size:7px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+    .software-spec b{display:block;margin-top:4px;color:#3f4a44;font-size:8px;line-height:1.45;overflow-wrap:anywhere}
+    .software-integrations{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-top:11px;min-height:27px}
+    .software-integrations span{padding:5px 7px;border-radius:99px;background:#edf0e9;color:#637067;font-size:7px;font-weight:700}
+    .software-integrations .more{background:transparent;color:#9a4a40}
+    .software-actions{display:flex;gap:7px;margin-top:14px;padding-top:12px;border-top:1px solid #e8e3da}
+    .software-actions a{display:inline-flex;align-items:center;justify-content:center;flex:1;min-height:37px;padding:8px;border:1px solid #dedfd7;border-radius:8px;text-decoration:none;color:#58635c;font-size:8px;font-weight:850;letter-spacing:.04em}
+    .software-actions a.primary{border-color:#d14a3d;background:#d14a3d;color:#fff}
+    .software-actions a:hover{border-color:#d14a3d;color:#a83c32}
+    .software-actions a.primary:hover{background:#a93229;color:#fff}
+    .catalog-empty{grid-column:1/-1;padding:32px 20px;border:1px dashed #d4d0c7;border-radius:13px;background:#fffefa;text-align:center;color:#6d7770}
+    .catalog-empty strong{display:block;margin-bottom:6px;color:#26312c;font-size:18px}
+    .catalog-note{margin-top:15px;padding:13px 16px;border-left:3px solid #d14a3d;border-radius:0 9px 9px 0;background:#eeeae2;color:#69736c;font-size:9px;line-height:1.7}
+    @media(max-width:980px){.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:680px){.catalog-main{width:calc(100% - 24px)}.catalog-intro{display:block;margin:20px 0 12px}.catalog-intro p{margin-top:7px}.catalog-toolbar{grid-template-columns:1fr 1fr;padding:9px}.catalog-search{grid-column:1/-1}.catalog-grid{grid-template-columns:1fr}.software-card p{min-height:0}.catalog-cat{font-size:7px;padding:8px 9px}.catalog-meta{font-size:8px}}
+  </style>
+</head>
+<body>
+  <header class="subpage-header">
+    <a href="/">PROJECT-<b>X</b></a>
+    <a href="/">Decision Engine ↗</a>
+  </header>
+  <main class="catalog-main">
+    <section class="hero">
+      <span class="tag">PROJECT-X · SOFTWARE LIBRARY</span>
+      <h1>Conosci gli strumenti.<br><span class="grad">Scegli con criterio.</span></h1>
+      <p>Un catalogo per esplorare le soluzioni digitali, capire a cosa servono e confrontarle. Non è una classifica sponsorizzata: per trovare la scelta più adatta al tuo caso, parti dall'analisi gratuita.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="/">Trova il software per il tuo problema →</a>
+        <a class="btn secondary" href="/compare.html">Confronta due strumenti</a>
+      </div>
+    </section>
+    <section class="catalog-intro">
+      <div><span class="kicker">IL CATALOGO</span><h2>Esplora per categoria o per esigenza.</h2></div>
+      <p>Cerca per nome, attività o funzione. Filtra in base al team e al livello di dimestichezza. I prezzi cambiano: consulta sempre la pagina ufficiale del fornitore.</p>
+    </section>
+    <section class="catalog-toolbar" aria-label="Filtri catalogo">
+      <label class="catalog-search">
+        <input id="catalogSearch" type="search" placeholder="Cerca un software o descrivi cosa deve fare…" autocomplete="off">
+      </label>
+      <select id="teamFilter" class="catalog-filter" aria-label="Filtra per dimensione del team">
+        <option value="">Qualsiasi team</option>
+        <option value="Solo io">Solo io</option>
+        <option value="2–5">2–5 persone</option>
+        <option value="6–20">6–20 persone</option>
+        <option value="21–50">21–50 persone</option>
+        <option value="50+">Oltre 50 persone</option>
+      </select>
+      <select id="techFilter" class="catalog-filter" aria-label="Filtra per livello tecnologico">
+        <option value="">Qualsiasi livello</option>
+        <option value="Base">Principiante</option>
+        <option value="Medio">Intermedio</option>
+        <option value="Avanzato">Avanzato</option>
+      </select>
+    </section>
+    <nav id="catalogCategories" class="catalog-categories" aria-label="Categorie software"></nav>
+    <div class="catalog-meta"><span id="catalogCount"><strong>—</strong> strumenti</span><span>Ordine alfabetico · nessun ranking commerciale</span></div>
+    <section id="catalogGrid" class="catalog-grid" aria-live="polite">
+      <div class="catalog-empty">Caricamento del catalogo…</div>
+    </section>
+    <div class="catalog-note"><strong>Come leggere il catalogo.</strong> Le informazioni su team, livello tecnico, automazione e integrazioni provengono dal database PROJECT-X. Non equivalgono a una verifica in tempo reale dei piani o delle funzionalità: controlla sempre condizioni, prezzi e disponibilità sui siti ufficiali.</div>
+  </main>
+  <footer class="footer">PROJECT-X · SOFTWARE LIBRARY · <a href="/">Decision Engine</a> · <a href="/affiliate-disclosure.html">Trasparenza</a></footer>
+  <script src="/database.js?v=20261206h"></script>
+  <script>
+  (function(){
+    "use strict";
+    var db=Array.isArray(window.SOFTWARE_DATABASE)?window.SOFTWARE_DATABASE:[];
+    var search=document.getElementById("catalogSearch");
+    var team=document.getElementById("teamFilter");
+    var tech=document.getElementById("techFilter");
+    var categories=document.getElementById("catalogCategories");
+    var grid=document.getElementById("catalogGrid");
+    var count=document.getElementById("catalogCount");
+    var activeCategory="";
+    function norm(value){
+      return String(value||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^\w\s]/g," ").replace(/\s+/g," ").trim();
+    }
+    function esc(value){
+      return String(value==null?"":value).replace(/[&<>"']/g,function(ch){
+        return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];
+      });
+    }
+    function group(category){
+      var c=norm(category);
+      if(/automation/.test(c))return "Automazione";
+      if(/seo/.test(c))return "SEO e visibilità";
+      if(/e commerce|website/.test(c))return "Web ed e-commerce";
+      if(/appointment/.test(c))return "Appuntamenti";
+      if(/accounting|finance/.test(c))return "Amministrazione";
+      if(/document|signature|cloud storage|password/.test(c))return "Documenti e sicurezza";
+      if(/form/.test(c))return "Moduli e raccolta dati";
+      if(/project|productivity|knowledge|database/.test(c))return "Organizzazione";
+      if(/email|marketing|creator|design/.test(c))return "Marketing e contenuti";
+      if(/crm|sales|business|support/.test(c))return "Clienti e vendite";
+      if(/ai/.test(c))return "Intelligenza artificiale";
+      return "Altri strumenti";
+    }
+    function safeHttps(url){
+      return /^https:\/\//i.test(String(url||""))?String(url):"";
+    }
+    function makeCategories(){
+      var names=Array.from(new Set(db.map(function(t){return group(t.category)}))).sort(function(a,b){return a.localeCompare(b,"it")});
+      categories.innerHTML='<button class="catalog-cat" type="button" data-category="" aria-pressed="true">Tutti</button>'+
+        names.map(function(name){return '<button class="catalog-cat" type="button" data-category="'+esc(name)+'" aria-pressed="false">'+esc(name)+'</button>'}).join("");
+      categories.addEventListener("click",function(event){
+        var b=event.target.closest("[data-category]");
+        if(!b)return;
+        activeCategory=b.getAttribute("data-category")||"";
+        categories.querySelectorAll("[data-category]").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
+        render();
+      });
+    }
+    function card(tool){
+      var teamList=(tool.team||[]).slice(0,3).join(" · ")||"Non indicato";
+      var techList=(tool.tech||[]).join(" · ")||"Non indicato";
+      var automationList=(tool.automation||[]).join(" · ")||"Non indicata";
+      var integrations=(tool.integrations||[]).slice(0,4);
+      var other=Math.max(0,(tool.integrations||[]).length-integrations.length);
+      var pricing=safeHttps(tool.pricingUrl);
+      var compare="/compare.html?a="+encodeURIComponent(tool.id||"");
+      var initials=String(tool.name||"PX").trim().split(/\s+/).slice(0,2).map(function(x){return x[0]||""}).join("").toUpperCase();
+      return '<article class="software-card">'+
+        '<div class="software-head"><div class="software-mark" aria-hidden="true">'+esc(initials)+'</div><div class="software-head-copy"><div class="software-category">'+esc(group(tool.category))+'</div><h3>'+esc(tool.name)+'</h3></div></div>'+
+        '<p>'+esc(tool.description||"Descrizione non disponibile nel catalogo.")+'</p>'+
+        '<div class="software-specs">'+
+          '<div class="software-spec"><span>Team</span><b>'+esc(teamList)+'</b></div>'+
+          '<div class="software-spec"><span>Livello tecnico</span><b>'+esc(techList)+'</b></div>'+
+          '<div class="software-spec"><span>Automazione</span><b>'+esc(automationList)+'</b></div>'+
+          '<div class="software-spec"><span>Categoria</span><b>'+esc(tool.category||"Software")+'</b></div>'+
+        '</div>'+
+        '<div class="software-integrations">'+integrations.map(function(x){return '<span>'+esc(x)+'</span>'}).join("")+(other?'<span class="more">+'+other+' altre</span>':"")+'</div>'+
+        '<div class="software-actions"><a class="primary" href="'+esc(compare)+'">Confronta</a>'+(pricing?'<a href="'+esc(pricing)+'" target="_blank" rel="noopener noreferrer">Prezzi ufficiali ↗</a>':'<a href="'+esc(compare)+'">Dettagli ↗</a>')+'</div>'+
+      '</article>';
+    }
+    function render(){
+      var q=norm(search.value), chosenTeam=team.value, chosenTech=tech.value;
+      var rows=db.filter(function(t){
+        var text=norm([t.name,t.category,t.description].concat(t.integrations||[]).join(" "));
+        if(q && text.indexOf(q)<0)return false;
+        if(activeCategory && group(t.category)!==activeCategory)return false;
+        if(chosenTeam && !(t.team||[]).includes(chosenTeam))return false;
+        if(chosenTech && !(t.tech||[]).includes(chosenTech))return false;
+        return true;
+      }).sort(function(a,b){return String(a.name||"").localeCompare(String(b.name||""),"it")});
+      count.innerHTML="<strong>"+rows.length+"</strong> di "+db.length+" strumenti";
+      grid.innerHTML=rows.length?rows.map(card).join(""):'<div class="catalog-empty"><strong>Nessun software trovato.</strong>Prova a cercare con parole più generali o rimuovi uno dei filtri.</div>';
+    }
+    search.addEventListener("input",render);
+    team.addEventListener("change",render);
+    tech.addEventListener("change",render);
+    makeCategories();
+    render();
+  })();
+  </script>
+</body>
+</html>
