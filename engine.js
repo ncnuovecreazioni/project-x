@@ -3056,6 +3056,21 @@
   }
 
 
+  function strategicRoleFit(tool, role, answers) {
+    let fit = calculatePrimaryRoleFit(tool, role);
+    const category = normalizeText(tool && tool.category || "");
+    const team = getAnswer(answers, ["team", "teamSize"], "");
+
+    /* Enterprise suites are strong when the organisation asks for them.
+       When team size is unknown, avoid making them the default for a small operator. */
+    if (role && role.key === "crmSales" && category.includes("enterprise") && !team) {
+      fit -= 16;
+    }
+
+    return clamp(fit, 0, 100);
+  }
+
+
   function choosePrimary(
     rankedTools,
     dominantRole
@@ -3082,7 +3097,7 @@
 
         const selectionScore =
           Number(tool.compatibility || 0) * 0.70 +
-          calculatePrimaryRoleFit(tool, dominantRole) * 0.30;
+          strategicRoleFit(tool, dominantRole, answers) * 0.30;
 
 
         if (
@@ -3158,9 +3173,10 @@
 
 
           const roleFit =
-            calculatePrimaryRoleFit(
+            strategicRoleFit(
               tool,
-              dominantRole
+              dominantRole,
+              answers
             );
 
           const priceEvidence = getPriceEvidence(tool);
