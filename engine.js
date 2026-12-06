@@ -187,9 +187,9 @@
 
       needs: {
         appointments: 1,
-        crm: 0.55,
-        automation: 0.45,
-        email: 0.35
+        automation: 0.25,
+        email: 0.1,
+        crm: 0.05
       },
 
       keywords: [
