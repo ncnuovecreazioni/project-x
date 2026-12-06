@@ -348,10 +348,9 @@
 
       needs: {
         automation: 1,
-        ai: 0.75,
-        email: 0.35,
-        crm: 0.3,
-        documents: 0.25
+        ai: 0.45,
+        email: 0.15,
+        documents: 0.1
       },
 
       keywords: [
@@ -2515,31 +2514,12 @@
     }
 
 
-    if (
-      automation.includes(
-        "semplice"
-      )
-    ) {
-
-      score +=
-        scoreByLabels(
-          tool.automation,
-          "Semplice"
-        ) - 70;
-    }
-
-
-    if (
-      automation.includes(
-        "avanzato"
-      )
-    ) {
-
-      score +=
-        scoreByLabels(
-          tool.automation,
-          "Avanzato"
-        ) - 70;
+    if (automation.includes("semplice")) {
+      score += scoreByLabels(tool.automation, "Semplice") - 70;
+    } else if (automation.includes("smart")) {
+      score += scoreByLabels(tool.automation, "Smart") - 70;
+    } else if (automation.includes("ai")) {
+      score += scoreByLabels(tool.automation, "AI Mode") - 70;
     }
 
 
@@ -2621,30 +2601,10 @@
     }
 
 
-    if (
-      value.includes(
-        "semplice"
-      )
-    ) {
-
-      return scoreByLabels(
-        tool.automation,
-        "Semplice"
-      );
-    }
-
-
-    if (
-      value.includes(
-        "avanzato"
-      )
-    ) {
-
-      return scoreByLabels(
-        tool.automation,
-        "Avanzato"
-      );
-    }
+    if (value.includes("semplice")) return scoreByLabels(tool.automation, "Semplice");
+    if (value.includes("smart")) return scoreByLabels(tool.automation, "Smart");
+    if (value.includes("ai")) return scoreByLabels(tool.automation, "AI Mode");
+    if (value.includes("avanzato")) return scoreByLabels(tool.automation, "AI Mode");
 
 
     return 75;
