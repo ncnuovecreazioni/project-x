@@ -361,14 +361,13 @@
     { id:"meeting-transcription", label:"Riunioni e trascrizioni", summary:"Registrare, trascrivere e riassumere riunioni senza prendere tutto a mano.", keywords:["riunione","riunioni","meeting","call","trascrivere","trascrizione","verbale","appunti","registrare","registrazione"], profile:{appointments:58,documents:72,automation:62,ai:90}, preferredToolId:"otter" },
     { id:"form-collection", label:"Raccolta dati con moduli", summary:"Raccogliere richieste e dati in modo ordinato invece di copiarli manualmente.", keywords:["modulo","moduli","form","forms","questionario","iscrizioni","raccolta dati","risposte","richieste online","sito","formulario"], profile:{documents:54,automation:72,excel:64}, preferredToolId:"jotform" },
     { id:"esignature", label:"Firma elettronica", summary:"Inviare, firmare e tracciare documenti senza passaggi cartacei.", keywords:["firmare","firma elettronica","firma digitale","firmare documenti","firme","sign"], profile:{documents:96,automation:58}, preferredToolId:"docusign" },
-    { id:"scheduling", label:"Prenotazioni e agenda", summary:"Lasciare che le persone prenotino in autonomia evitando il giro di messaggi.", keywords:["appuntamento","appuntamenti","prenotazione","prenotazioni","agenda","disponibilita","calendario","meeting"], profile:{appointments:98,automation:74,email:42}, preferredToolId:"calendly" },
-    { id:"email-management", label:"Gestione delle email", summary:"Ridurre il tempo perso a leggere, smistare e seguire le email.", keywords:["email","e-mail","mail","posta","inbox","casella","messaggi","rispondere","risposte","smistare"], profile:{email:94,automation:82,followup:58}, preferredToolId:"power-automate" },
+    { id:"scheduling", label:"Prenotazioni e agenda", summary:"Lasciare che le persone prenotino in autonomia scegliendo gli orari disponibili.", keywords:["appuntamento online","appuntamenti online","prenotazione","prenotazioni","prenotare","prenota","agenda","disponibilita","calendario condiviso","booking","scheduling"], profile:{appointments:100,automation:70,email:35}, preferredToolId:"" },
+    { id:"email-management", label:"Gestione delle email", summary:"Ridurre il tempo perso a leggere, smistare e seguire le email.", keywords:["email","e-mail","mail","posta","inbox","casella","smistare email","gestire le email","rispondere alle email"], profile:{email:94,automation:78,followup:48}, preferredToolId:"" },
     { id:"repetitive-automation", label:"Automazione del lavoro ripetitivo", summary:"Eliminare passaggi manuali che vengono ripetuti spesso.", keywords:["ripetitivo","ripetitive","ripetutamente","manuale","manualmente","copia","incolla","copio","incollo","ogni giorno","ogni settimana","perdo tempo","perdo ore","sempre le stesse"], profile:{automation:98,ai:60}, preferredToolId:"power-automate" },
     { id:"excel-data", label:"Lavoro con Excel e dati", summary:"Semplificare attività, dati, report e passaggi ripetitivi in Excel.", keywords:["excel","foglio","fogli","tabella","tabelle","celle","report","dashboard","dati","numeri","csv"], profile:{excel:96,automation:72,ai:42}, preferredToolId:"power-automate" },
     { id:"clients-sales", label:"Gestione di clienti e vendite", summary:"Tenere sotto controllo clienti, lead, richieste e follow-up.", keywords:["cliente","clienti","contatto","contatti","lead","commerciale","vendite","vendita","pipeline","follow up","follow-up","richiamare","ricontattare"], profile:{crm:96,sales:88,followup:86,automation:62}, preferredToolId:"hubspot" },
     { id:"quotes", label:"Preventivi e offerte", summary:"Ridurre il lavoro necessario per creare e seguire preventivi e offerte.", keywords:["preventivo","preventivi","offerta","offerte","quotazione","quotazioni"], profile:{quotes:98,sales:72,automation:58}, preferredToolId:"hubspot" },
-    { id:"appointments", label:"Appuntamenti e prenotazioni", summary:"Semplificare la gestione di agenda, riunioni e prenotazioni.", keywords:["appuntamento","appuntamenti","prenotazione","prenotazioni","agenda","calendario","riunione","riunioni","meeting","booking"], profile:{appointments:98,automation:64,crm:52}, preferredToolId:"hubspot" },
-    { id:"projects", label:"Organizzazione di attività e progetti", summary:"Tenere sotto controllo attività, scadenze e lavori senza perdersi passaggi.", keywords:["progetto","progetti","task","attività","scadenza","scadenze","commessa","commesse","lavori","workflow","team"], profile:{projects:94,automation:60,documents:46}, preferredToolId:"monday" },
+    { id:"projects", label:"Organizzazione di attività e progetti", summary:"Tenere sotto controllo attività, scadenze e lavori senza perdersi passaggi.", keywords:["progetto","progetti","task","scadenza","scadenze","commessa","commesse","lavori","workflow","team"], profile:{projects:94,automation:60,documents:46}, preferredToolId:"monday" },
     { id:"documents", label:"Gestione documenti", summary:"Centralizzare documenti, contratti e archivi e trovare tutto più facilmente.", keywords:["documenti","documento","contratti","contratto","firma","firme","archivio","archivi","pdf"], profile:{documents:94,automation:58}, preferredToolId:"microsoft-365" },
     { id:"marketing", label:"Marketing e acquisizione clienti", summary:"Organizzare campagne, contatti e attività di marketing in modo più automatico.", keywords:["marketing","campagna","campagne","newsletter","social","seo","ads","advertising","contenuti","content"], profile:{marketing:96,email:78,automation:68}, preferredToolId:"getresponse" },
     { id:"generic-productivity", label:"Produttività e semplificazione del lavoro", summary:"Ridurre passaggi inutili e trovare uno strumento più semplice per lavorare.", keywords:[], profile:{automation:52,documents:38,projects:30}, preferredToolId:"microsoft-365" }
@@ -403,6 +402,12 @@
       let score = 0;
       intent.keywords.forEach(function(keyword) {
         const key = normalizeText(keyword);
+        if (!key || matched.indexOf(key) >= 0) return;
+        /* Match whole words/phrases, not accidental substrings. */
+        const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, "\\      const matched = [];
+      let score = 0;
+      intent.keywords.forEach(function(keyword) {
+        const key = normalizeText(keyword);
         if (!key || text.indexOf(key) < 0 || matched.indexOf(key) >= 0) return;
         matched.push(key);
         score += key.length >= 12 ? 3 : key.length >= 7 ? 2 : 1;
@@ -421,6 +426,30 @@
     matches.forEach(function(match) {
       Object.keys(match.intent.profile || {}).forEach(function(need) {
         profile[need] = Math.max(Number(profile[need] || 0), Number(match.intent.profile[need] || 0));
+      });
+    });");
+        const pattern = new RegExp("(^|\\\\s)" + escaped + "($|\\\\s)");
+        if (!pattern.test(text)) return;
+        matched.push(key);
+        const phraseBonus = key.indexOf(" ") >= 0 ? 2 : 0;
+        score += (key.length >= 12 ? 3 : key.length >= 7 ? 2 : 1) + phraseBonus;
+      });
+      if (matched.length && score >= 2) {
+        matches.push({ intent:intent, score:score, matchedKeywords:matched });
+      }
+    });
+
+    matches.sort(function(a,b) {
+      if (b.score !== a.score) return b.score-a.score;
+      return b.matchedKeywords.length-a.matchedKeywords.length;
+    });
+
+    const profile = {};
+    matches.forEach(function(match,index) {
+      const weight = index===0 ? 1 : index===1 ? 0.68 : 0.48;
+      Object.keys(match.intent.profile || {}).forEach(function(need) {
+        const contribution = Number(match.intent.profile[need] || 0) * weight;
+        profile[need] = Math.max(Number(profile[need] || 0), contribution);
       });
     });
 
@@ -4818,10 +4847,11 @@
 
     const needInterpretation =
       interpretNeed(
-        [
-          getAnswer(answers, ["painPoint","pain","problem","problems"], ""),
-          getAnswer(answers, ["goals","goal","objective","objectives"], "")
-        ].filter(Boolean).join(" ")
+        getAnswer(
+          answers,
+          ["painPoint","pain","problem","problems"],
+          ""
+        )
       );
 
     const mergedAiProfile =
