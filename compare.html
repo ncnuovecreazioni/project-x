@@ -31,7 +31,7 @@ function fit(t){
  return hit?Math.round(Number(hit.compatibility)||0):null
 }
 function avgNeeds(t){var n=t&&t.needs||{};var v=Object.keys(n).map(function(k){return Number(n[k])||0});return v.length?Math.round(v.reduce(function(a,b){return a+b},0)/v.length*10)/10:0}
-function populate(){var s=[].concat(db).sort(function(x,y){return String(x.name).localeCompare(String(y.name),'it')});['a','b'].forEach(function(id){var el=document.getElementById(id);el.innerHTML=s.map(function(t){return '<option value="'+esc(t.id)+'">'+esc(t.name)+'</option>'}).join('')});var qs=new URLSearchParams(location.search);var x=qs.get('a'),y=qs.get('b');if(find(x))document.getElementById('a').value=x;if(find(y))document.getElementById('b').value=y;if(!find(x)&&s[0])document.getElementById('a').value=s[0].id;if(!find(y)&&s[1])document.getElementById('b').value=s[1].id;compare()}
+function populate(){var s=[].concat(db).sort(function(x,y){return String(x.name).localeCompare(String(y.name),'it')});['a','b'].forEach(function(id){var el=document.getElementById(id);el.innerHTML=s.map(function(t){return '<option value="'+esc(t.id)+'">'+esc(t.name)+'</option>'}).join('')});var qs=new URLSearchParams(location.search);var x=qs.get('a'),y=qs.get('b');if(find(x))document.getElementById('a').value=x;if(!find(x)&&s[0])document.getElementById('a').value=s[0].id;var selectedA=document.getElementById('a').value;if(find(y)&&y!==selectedA)document.getElementById('b').value=y;else{var alternative=s.find(function(t){return String(t.id)!==String(selectedA)});if(alternative)document.getElementById('b').value=alternative.id;}compare()}
 function registryFor(t){return reg[toolId(t)]||null}
 function card(t,label){
  var r=registryFor(t), integrations=(t.integrations||[]).slice(0,6).join(', ')||'—';
