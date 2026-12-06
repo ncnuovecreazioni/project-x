@@ -1,46 +1,199 @@
 <!doctype html>
 <html lang="it">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>PROJECT-X — Affiliate Center</title>
-<style>
-:root{--bg:#050711;--panel:#0e1524;--line:rgba(255,255,255,.1);--text:#f7f9ff;--muted:#98a5bc;--p:#7c5cff;--p2:#5b8cff;--ok:#36d99d;--gold:#ffd166}
-*{box-sizing:border-box}body{margin:0;color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(circle at 10% 0%,rgba(124,92,255,.2),transparent 30%),linear-gradient(180deg,var(--bg),#0a0f1c);min-height:100vh}.wrap{width:min(1100px,calc(100% - 28px));margin:auto}.hero{padding:72px 0 35px;text-align:center}.eyebrow{display:inline-block;padding:8px 11px;border:1px solid rgba(124,92,255,.35);border-radius:999px;color:#c9bfff;font-size:10px;font-weight:900}.hero h1{font-size:clamp(42px,7vw,72px);line-height:.95;letter-spacing:-.065em;margin:18px 0 12px}.grad{background:linear-gradient(100deg,#fff,#ad9dff,#79aaff);-webkit-background-clip:text;color:transparent}.hero p{color:var(--muted);max-width:790px;margin:auto;line-height:1.6}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding-bottom:50px}.card{background:rgba(14,21,36,.9);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 18px 55px rgba(0,0,0,.14)}.top{display:flex;justify-content:space-between;gap:10px;align-items:center}.top h2{margin:0;font-size:20px}.status{font-size:9px;padding:6px 9px;border-radius:999px;background:rgba(255,255,255,.05);color:#abb6c8}.status.ok{background:rgba(54,217,157,.08);color:#7ce8bd}.row{margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.02);font-size:11px}.row b{display:block;margin-bottom:4px}.row code{font-size:10px;color:#c5bbff;word-break:break-all}.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.stat{padding:11px;border:1px solid rgba(255,255,255,.07);border-radius:12px;background:rgba(255,255,255,.018)}.stat b{display:block;font-size:11px}.stat span{display:block;margin-top:3px;color:#78859c;font-size:9px;line-height:1.35}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.btn{display:inline-flex;text-decoration:none;border-radius:12px;padding:11px 13px;font-size:11px;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--p),var(--p2))}.ghost{background:rgba(255,255,255,.04);border:1px solid var(--line)}.source{margin-top:9px;font-size:9px;color:#6f7c92}.source a{color:#a99dff;text-decoration:none}.note{grid-column:1/-1;border-color:rgba(54,217,157,.18);background:rgba(54,217,157,.045);line-height:1.65;color:var(--muted);font-size:11px}.note strong{color:#fff}@media(max-width:700px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#191b1d">
+  <title>PROJECT-X — Partner & Opportunità</title>
+  <link rel="stylesheet" href="/projectx-2026.css?v=2">
+  <style>
+    .affiliate-main{width:min(1160px,calc(100% - 32px));margin:0 auto;padding:34px 0 70px}
+    .affiliate-hero{position:relative;overflow:hidden;background:#191b1d;color:#fff;padding:42px 38px;border-top:5px solid #c52e25;margin-bottom:18px}
+    .affiliate-hero:after{content:"X";position:absolute;right:-20px;top:-95px;font-size:360px;line-height:1;font-weight:900;color:rgba(255,255,255,.025);pointer-events:none}
+    .affiliate-hero .overline{color:#ef665d}
+    .affiliate-hero h1{font:500 clamp(38px,6vw,64px)/.98 Georgia,serif;letter-spacing:-.05em;max-width:760px;margin:17px 0}
+    .affiliate-hero h1 em{font-style:normal;color:#e95046}
+    .affiliate-hero p{max-width:780px;color:#c7c3bb;line-height:1.7;font-size:13px;margin:0}
+    .affiliate-hero .hero-caption{margin-top:22px;font-size:9px;letter-spacing:.16em;font-weight:900;color:#8f8b83}
+    .metric-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px}
+    .metric-card{background:#fffdf8;border:1px solid #d9d3c8;padding:18px}
+    .metric-card span{display:block;color:#77736c;font-size:8px;font-weight:900;letter-spacing:.13em;text-transform:uppercase}
+    .metric-card b{display:block;font:500 34px/1 Georgia,serif;color:#191b1d;margin-top:8px}
+    .section-heading{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:28px 0 14px}
+    .section-heading .overline{color:#c52e25}
+    .section-heading h2{font:500 32px/1 Georgia,serif;letter-spacing:-.04em;margin:8px 0 0}
+    .section-heading p{max-width:440px;margin:0;color:#6d6a64;font-size:10px;line-height:1.6}
+    .program-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .program-card{background:#fffdf8;border:1px solid #d9d3c8;border-top:4px solid #191b1d;padding:22px;min-width:0}
+    .program-card.is-opportunity{border-top-color:#c52e25}
+    .program-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+    .program-category{color:#c52e25;font-size:8px;font-weight:900;letter-spacing:.15em;text-transform:uppercase}
+    .program-card h3{font:500 26px/1 Georgia,serif;margin:8px 0 0;letter-spacing:-.035em}
+    .status-tag{display:inline-flex;align-items:center;gap:6px;border:1px solid #d9d3c8;padding:6px 8px;color:#68645d;font-size:8px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+    .status-tag:before{content:"";width:6px;height:6px;border-radius:50%;background:#789782}
+    .program-data{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:17px}
+    .data-cell{background:#f0ede6;border:1px solid #e3ddd2;padding:10px}
+    .data-cell span{display:block;color:#77736c;font-size:8px;letter-spacing:.08em;text-transform:uppercase}
+    .data-cell b{display:block;font-size:12px;color:#202224;margin-top:4px;line-height:1.35}
+    .opportunity-score{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:13px;padding:12px;background:#252729;color:#fff}
+    .opportunity-score .score{font:500 28px/1 Georgia,serif;color:#ef665d}
+    .opportunity-score .score-label{font-size:8px;line-height:1.5;color:#c7c3bb;text-align:right}
+    .coverage{height:4px;background:#ded8ce;margin-top:8px}
+    .coverage i{display:block;height:4px;background:#c52e25}
+    .missing-data{margin-top:11px;color:#77736c;font-size:9px;line-height:1.55}
+    .missing-data b{color:#393a39}
+    .program-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+    .program-links a{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:10px 12px;border:1px solid #d5cec2;color:#393a39;font-size:8px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+    .program-links a.primary-link{background:#c52e25;border-color:#c52e25;color:#fff}
+    .program-links a:hover{border-color:#c52e25;color:#c52e25}
+    .program-links a.primary-link:hover{background:#9e211c;color:#fff}
+    .variable{margin-top:12px;padding:9px 10px;background:#f0ede6;border-left:2px solid #c52e25}
+    .variable span{display:block;font-size:8px;color:#77736c;text-transform:uppercase;letter-spacing:.1em}
+    .variable code{display:block;font-size:10px;color:#232526;word-break:break-all;margin-top:4px}
+    .method-box{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+    .method-box article{background:#252729;color:#fff;padding:18px}
+    .method-box b{color:#ef665d;font-size:9px;letter-spacing:.13em}
+    .method-box h3{font:500 21px Georgia,serif;margin:11px 0 5px}
+    .method-box p{font-size:10px;line-height:1.6;color:#c7c3bb;margin:0}
+    .caveat{margin-top:14px;background:#e8e3d9;padding:14px 16px;border-left:3px solid #c52e25;color:#5e5a53;font-size:9px;line-height:1.65}
+    .caveat b{color:#252729}
+    .empty-state{grid-column:1/-1;background:#fffdf8;padding:24px;color:#6d6a64;border:1px dashed #d9d3c8;font-size:11px}
+    .back-link{display:inline-block;margin-top:18px;color:#fff;text-decoration:none;font-size:9px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+    @media(max-width:780px){.metric-grid{grid-template-columns:1fr 1fr}.program-grid{grid-template-columns:1fr}.method-box{grid-template-columns:1fr}.section-heading{display:block}.section-heading p{margin-top:8px}}
+    @media(max-width:540px){.affiliate-main{width:calc(100% - 22px);padding-top:12px}.affiliate-hero{padding:30px 20px}.affiliate-hero h1{font-size:43px}.affiliate-hero:after{font-size:260px;top:-25px}.program-head{display:block}.status-tag{margin-top:12px}.program-card{padding:18px}.metric-card{padding:14px}.metric-card b{font-size:29px}}
+  </style>
 </head>
 <body>
-<div class="wrap">
-<section class="hero">
-<div class="eyebrow">PROJECT-X · MONETIZATION CENTER</div>
-<h1>Attiva i tuoi <span class="grad">link affiliate</span>.</h1>
-<p>Catalogo centrale dei programmi partner associati al Decision Engine. I dati commerciali servono alla monetizzazione e alla trasparenza, non modificano il ranking dei software.</p>
-</section>
-<section id="grid" class="grid"></section>
-</div>
-<script src="/affiliate-registry.js"></script>
-<script>
-(function(){
-'use strict';
-var registry=window.ProjectXAffiliateRegistry||{};
-var box=document.getElementById('grid');
-Object.keys(registry).forEach(function(k){
- var x=registry[k],card=document.createElement('article');card.className='card';
- card.innerHTML='<div class="top"><h2>'+x.name+'</h2><span class="status ok">VERIFICATO</span></div>'+
- '<div class="row"><b>Variabile Vercel</b><code>'+x.envKey+'</code></div>'+
- '<div class="stats">'+
- '<div class="stat"><b>'+String(x.commissionLabel||'Programma disponibile')+'</b><span>condizione commerciale pubblicata</span></div>'+
- '<div class="stat"><b>'+String(x.recurring?'Ricorrente':'Non ricorrente')+'</b><span>modello commissionale</span></div>'+ 
- '<div class="stat"><b>'+String(x.durationLabel||'—')+'</b><span>periodo / durata</span></div>'+ 
- '<div class="stat"><b>'+String(x.cookieDays?x.cookieDays+' giorni':'Non indicato')+'</b><span>cookie</span></div>'+ 
- '</div>'+ 
- '<div class="actions"><a class="btn" href="'+x.officialProgramUrl+'" target="_blank" rel="noopener">Apri programma →</a><a class="btn ghost" href="/api/affiliate?tool='+encodeURIComponent(x.id)+'&source=affiliate-center" target="_blank" rel="noopener">Testa route →</a></div>'+ 
- '<div class="source">Fonte: <a href="'+(x.sourceUrl||x.officialProgramUrl)+'" target="_blank" rel="noopener">pagina ufficiale</a></div>';
- box.appendChild(card);
-});
-var note=document.createElement('div');note.className='card note';note.innerHTML='<strong>Attivazione reale:</strong> candidati ai programmi, ottieni il tuo link personale e inseriscilo nella variabile Vercel indicata. La route di PROJECT-X registra il software cliccato e usa il link personale solo quando la relativa variabile è configurata; altrimenti effettua il fallback al sito ufficiale. Le condizioni dei provider possono cambiare e vanno ricontrollate prima dell’uso commerciale.';box.appendChild(note);
-})();
-</script>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="PROJECT-X home"><span>PROJECT-<b>X</b></span><small>DECISION SYSTEM / 2026</small></a>
+      <a class="header-link" href="/">Torna al sistema <span>↗</span></a>
+    </div>
+  </header>
+
+  <main class="affiliate-main">
+    <section class="affiliate-hero">
+      <span class="overline">PROJECT-X / PARTNER STRATEGY</span>
+      <h1>Non promuovere tutto.<br><em>Scegli cosa merita spazio.</em></h1>
+      <p>Questo è il centro operativo delle partnership. Raccoglie condizioni pubblicate dai programmi ufficiali, separa i dati verificati da quelli mancanti e aiuta a decidere quali accordi attivare e quali approfondire.</p>
+      <div class="hero-caption">VALORE DEL PRODOTTO · QUALITÀ DELLA PARTNERSHIP · DATI · DISTRIBUZIONE</div>
+      <a class="back-link" href="/">← Torna al Decision Engine</a>
+    </section>
+
+    <section class="metric-grid" id="summaryMetrics" aria-label="Riepilogo partnership">
+      <div class="metric-card"><span>Programmi censiti</span><b id="programCount">—</b></div>
+      <div class="metric-card"><span>Programmi verificati</span><b id="verifiedCount">—</b></div>
+      <div class="metric-card"><span>Con dati commerciali</span><b id="scoredCount">—</b></div>
+      <div class="metric-card"><span>Link personali attivati</span><b id="activeCount">—</b></div>
+    </section>
+
+    <div class="section-heading">
+      <div><span class="overline">01 / OPPORTUNITÀ</span><h2>Quali partnership approfondire.</h2></div>
+      <p>Il punteggio è preliminare: usa soltanto i segnali pubblici disponibili. La copertura dati indica quanta parte del modello è alimentata; non è una previsione di commissioni o fatturato.</p>
+    </div>
+    <section class="program-grid" id="programGrid" aria-live="polite">
+      <div class="empty-state">Caricamento dei programmi e delle condizioni registrate…</div>
+    </section>
+
+    <div class="section-heading">
+      <div><span class="overline">02 / METODO COMMERCIALE</span><h2>La logica di PROJECT-X.</h2></div>
+      <p>La logica Tapie qui significa scegliere, negoziare, distribuire e misurare. Non inseguire software soltanto perché offrono una commissione più alta.</p>
+    </div>
+    <section class="method-box">
+      <article><b>01 / SELEZIONA</b><h3>Prodotto prima della provvigione.</h3><p>Il software deve risolvere un problema reale, avere un mercato riconoscibile e poter essere spiegato con chiarezza.</p></article>
+      <article><b>02 / NEGOZIA</b><h3>Attiva l'accordo giusto.</h3><p>Verifica condizioni, durata, attribuzione e qualità del supporto. Inserisci il link personale soltanto dopo l'approvazione.</p></article>
+      <article><b>03 / VALORIZZA</b><h3>Porta clienti e misura.</h3><p>Costruisci casi d'uso, guide e confronti; misura clic, conversioni e ricavi prima di aumentare la promozione.</p></article>
+    </section>
+
+    <div class="caveat">
+      <b>Regola di indipendenza.</b> Il ranking mostrato al cliente resta basato sull'aderenza al suo problema e non sulle commissioni. Il punteggio commerciale è un cruscotto interno parziale: dati mancanti restano mancanti, i valori euristici sono esplicitati e nessuna stima equivale a un ricavo atteso.
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>PROJECT-X</span><span>PARTNER STRATEGY · 2026</span><a href="/">Decision Engine ↗</a>
+    </div>
+  </footer>
+
+  <script src="/database.js"></script>
+  <script src="/affiliate-registry.js"></script>
+  <script src="/engine.js"></script>
+  <script>
+  (function(){
+    "use strict";
+    var registry=window.ProjectXAffiliateRegistry||{};
+    var engine=window.ProjectXEngine;
+    var labels={
+      commission:"Commissione",
+      recurring:"Ricorrenza",
+      conversion:"Conversione",
+      productPrice:"Valore prodotto",
+      attribution:"Attribuzione",
+      marketSize:"Dimensione mercato",
+      reliability:"Affidabilità"
+    };
+    function esc(value){
+      return String(value==null?"":value).replace(/[&<>"']/g,function(ch){
+        return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];
+      });
+    }
+    function link(value){
+      return /^https:\/\//i.test(String(value||""))?String(value):"";
+    }
+    function render(){
+      var programs=Object.keys(registry).length;
+      var rows=engine&&typeof engine.getCommercialOpportunityCatalog==="function"
+        ? engine.getCommercialOpportunityCatalog()
+        : [];
+      var verified=Object.keys(registry).filter(function(id){return registry[id]&&registry[id].verified;}).length;
+      var scored=rows.filter(function(row){return row.dataCoverage>0;}).length;
+      var active=Object.keys(registry).filter(function(id){
+        var program=registry[id];
+        return program&&program.envKey&&window.PROJECTX_AFFILIATE_ACTIVE&&window.PROJECTX_AFFILIATE_ACTIVE[id]===true;
+      }).length;
+      document.getElementById("programCount").textContent=String(programs);
+      document.getElementById("verifiedCount").textContent=String(verified);
+      document.getElementById("scoredCount").textContent=String(scored);
+      document.getElementById("activeCount").textContent=String(active);
+      var grid=document.getElementById("programGrid");
+      if(!rows.length){
+        grid.innerHTML='<div class="empty-state">Il catalogo dei programmi è vuoto oppure il motore non è disponibile.</div>';
+        return;
+      }
+      grid.innerHTML=rows.map(function(row){
+        var registryItem=registry[row.id]||{};
+        var missing=(row.missingComponents||[]).map(function(key){return labels[key]||key;});
+        var coverage=Math.max(0,Math.min(100,Number(row.dataCoverage)||0));
+        var score=row.score==null?"ND":Number(row.score).toFixed(1);
+        var source=link(row.sourceUrl||row.officialProgramUrl);
+        var official=link(row.officialProgramUrl);
+        var product=link(row.productUrl);
+        var isComplete=coverage===100;
+        return '<article class="program-card '+(coverage>=50?"is-opportunity":"")+'">'+
+          '<div class="program-head"><div><div class="program-category">'+esc(row.category||"Software")+'</div><h3>'+esc(row.name)+'</h3></div>'+
+          '<span class="status-tag">'+(row.verifiedProgram?"Programma censito":"Da verificare")+'</span></div>'+
+          '<div class="program-data">'+
+            '<div class="data-cell"><span>Condizione pubblicata</span><b>'+esc(row.commissionLabel||"Non disponibile")+'</b></div>'+
+            '<div class="data-cell"><span>Modello</span><b>'+(row.recurring===true?"Ricorrente":row.recurring===false?"Non ricorrente":"Da verificare")+'</b></div>'+
+            '<div class="data-cell"><span>Durata</span><b>'+esc(row.durationLabel||"Non indicata")+'</b></div>'+
+            '<div class="data-cell"><span>Cookie</span><b>'+(row.cookieDays==null?"Non indicato":esc(row.cookieDays)+" giorni")+'</b></div>'+
+          '</div>'+
+          '<div class="opportunity-score"><span class="score">'+score+(score==="ND"?"":"/100")+'</span><span class="score-label">ATTRATTIVITÀ COMMERCIALE<br>'+esc(row.status==="complete"?"DATI COMPLETI":row.status==="partial"?"DATI PARZIALI":"NON VALUTATA")+'</span></div>'+
+          '<div class="coverage"><i style="width:'+coverage+'%"></i></div>'+
+          '<div class="missing-data"><b>Copertura dati: '+coverage+'%</b> · '+(isComplete?"Tutti i campi del modello sono alimentati.":missing.length?"Da raccogliere: "+esc(missing.join(", ")):"Nessun dato numerico sufficiente per valutare.")+'</div>'+
+          '<div class="variable"><span>Variabile Vercel per il tuo referral</span><code>'+esc(registryItem.envKey||"Non configurata")+'</code></div>'+
+          '<div class="program-links">'+
+            (official?'<a class="primary-link" href="'+esc(official)+'" target="_blank" rel="noopener noreferrer">Apri programma partner ↗</a>':"")+
+            (product?'<a href="'+esc(product)+'" target="_blank" rel="noopener noreferrer">Sito prodotto ↗</a>':"")+
+            (source?'<a href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">Fonte termini ↗</a>':"")+
+          '</div>'+
+        '</article>';
+      }).join("");
+    }
+    render();
+  })();
+  </script>
 </body>
 </html>
