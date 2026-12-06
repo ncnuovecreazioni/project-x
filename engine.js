@@ -11,7 +11,7 @@
      ========================================================= */
 
   const CONFIG = {
-    VERSION: "1.4.0",
+    VERSION: "1.4.1",
 
     MAX_STACK_TOOLS: 4,
 
@@ -434,10 +434,10 @@
     { id:"email-management", label:"Gestione operativa delle email", summary:"Smistare, classificare e gestire le email in ingresso e automatizzare le risposte operative.", keywords:["email","e-mail","mail","posta","inbox","casella","smistare le email","smistare email","filtrare le email","classificare le email","gestire le email","rispondere alle email","posta elettronica","posta in arrivo","risposte automatiche","programmare le risposte"], profile:{emailOps:100,automation:82,email:35,followup:35}, preferredToolId:"" },
     { id:"repetitive-automation", label:"Automazione del lavoro ripetitivo", summary:"Eliminare passaggi manuali che vengono ripetuti spesso.", keywords:["ripetitivo","ripetitive","ripetutamente","manuale","manualmente","copia","incolla","copio","incollo","ogni giorno","ogni settimana","perdo tempo","perdo ore","sempre le stesse"], profile:{automation:98,ai:60}, preferredToolId:"power-automate" },
     { id:"excel-data", label:"Lavoro con Excel e dati", summary:"Semplificare attività, dati, report e passaggi ripetitivi in Excel.", keywords:["excel","foglio","fogli","tabella","tabelle","celle","report","dashboard","dati","numeri","csv"], profile:{excel:96,automation:72,ai:42}, preferredToolId:"power-automate" },
-    { id:"clients-sales", label:"Gestione di clienti e vendite", summary:"Tenere sotto controllo clienti, lead, richieste e follow-up.", keywords:["contatto","contatti","contatti dei clienti","contatti commerciali","anagrafica clienti","gestire clienti","lead","commerciale","vendite","vendita","trattative commerciali","pipeline","follow up","follow-up","richiamare","ricontattare"], profile:{crm:96,sales:88,followup:86,automation:62}, preferredToolId:"hubspot" },
+    { id:"clients-sales", label:"Gestione di clienti e vendite", summary:"Tenere sotto controllo clienti, lead, richieste e follow-up.", keywords:["contatto","contatti","contatti dei clienti","contatti commerciali","anagrafica clienti","gestire clienti","aumentare vendite","aumentare le vendite","lead","commerciale","vendite","vendita","trattative commerciali","pipeline","follow up","follow-up","richiamare","ricontattare"], profile:{crm:96,sales:88,followup:86,automation:62}, preferredToolId:"hubspot" },
     { id:"quotes", label:"Preventivi e offerte", summary:"Ridurre il lavoro necessario per creare e seguire preventivi e offerte.", keywords:["preventivo","preventivi","offerta","offerte","quotazione","quotazioni"], profile:{quotes:98,sales:72,automation:58}, preferredToolId:"hubspot" },
-    { id:"projects", label:"Organizzazione di attività e progetti", summary:"Tenere sotto controllo attività, scadenze e lavori senza perdersi passaggi.", keywords:["progetto","progetti","task","commessa","commesse","lavori","workflow","team","scadenze progetto","scadenze dei progetti"], profile:{projects:94,automation:60,documents:46}, preferredToolId:"" },
-    { id:"documents", label:"Gestione documenti", summary:"Centralizzare documenti, contratti e archivi e trovare tutto più facilmente.", keywords:["documenti","documento","contratti","contratto","firma","firme","archivio","archivi","pdf"], profile:{documents:94,automation:58}, preferredToolId:"microsoft-365" },
+    { id:"projects", label:"Organizzazione di attività e progetti", summary:"Tenere sotto controllo attività, scadenze e lavori senza perdersi passaggi.", keywords:["progetto","progetti","organizzare progetti","gestire progetti","task","commessa","commesse","lavori","workflow","team","scadenze progetto","scadenze dei progetti"], profile:{projects:94,automation:60,documents:46}, preferredToolId:"" },
+    { id:"documents", label:"Gestione documenti", summary:"Centralizzare documenti, contratti e archivi e trovare tutto più facilmente.", keywords:["documenti","documento","gestire documenti","archiviare documenti","contratti","contratto","firma","firme","archivio","archivi","pdf"], profile:{documents:94,automation:58}, preferredToolId:"microsoft-365" },
     { id:"marketing", label:"Marketing e acquisizione clienti", summary:"Organizzare campagne, newsletter e attività di acquisizione clienti in modo più efficace.", keywords:["marketing","campagna","campagne","campagne pubblicitarie","newsletter","ads","advertising","acquisizione","acquisire clienti","acquisizione clienti","email marketing","brand","contenuti","content"], profile:{marketing:100,email:58,automation:45}, preferredToolId:"" },
     { id:"seo", label:"SEO e posizionamento sui motori di ricerca", summary:"Migliorare la visibilità organica, analizzare parole chiave e monitorare i concorrenti.", keywords:["seo","posizionamento su google","parole chiave","keyword research","ottimizzazione seo","traffico organico","link building"], profile:{seo:100,marketing:42,excel:22}, preferredToolId:"" },
     { id:"social-content", label:"Pianificazione di contenuti e social media", summary:"Creare, organizzare e programmare contenuti per i canali social.", keywords:["social","social media","gestire i social","pianificare post","contenuti social","post social"], profile:{social:100,marketing:48,documents:28}, preferredToolId:"" },
@@ -1674,448 +1674,126 @@
      8. USER CONSTRAINTS
      ========================================================= */
 
-  function normalizeAnswerTeam(
-    value
-  ) {
+  function normalizeTeamBucket(value) {
+    const t = normalizeText(value);
+    if (!t) return "";
 
-    const t =
-      normalizeText(
-        value
-      );
-
-
-    if (!t) {
-      return "";
+    if (t.includes("solo") || t.includes("freelance") || t.includes("one person")) {
+      return "solo";
+    }
+    if (t.includes("50+") || t.includes("51+") || t.includes("enterprise")) {
+      return "51+";
     }
 
-
-    if (
-      t.includes(
-        "solo"
-      )
-    ) {
-
-      return "Solo io";
+    const nums = t.match(/\d+/g) || [];
+    if (nums.length >= 2) {
+      const first = Number(nums[0]);
+      const second = Number(nums[1]);
+      if (first === 2 && second === 5) return "2–5";
+      if (first === 6 && second === 20) return "6–20";
+      if (first === 21 && second === 50) return "21–50";
     }
 
-
-    if (
-      t.includes(
-        "2 5"
-      ) ||
-      t.includes(
-        "2-5"
-      )
-    ) {
-
-      return "2–5";
-    }
-
-
-    if (
-      t.includes(
-        "6 20"
-      ) ||
-      t.includes(
-        "6-20"
-      )
-    ) {
-
-      return "6–20";
-    }
-
-
-    if (
-      t.includes(
-        "21 50"
-      ) ||
-      t.includes(
-        "21-50"
-      )
-    ) {
-
-      return "21–50";
-    }
-
-
-    if (
-      t.includes(
-        "50"
-      )
-    ) {
-
-      return "50+";
-    }
-
-
-    return String(
-      value
-    );
+    return t;
   }
 
 
-  function passesTeamFilter(
-    tool,
-    answers
-  ) {
+  function passesTeamFilter(tool, answers) {
+    const rawTeam = getAnswer(answers, ["team", "teamSize"], "");
+    if (!rawTeam || !tool.team.length) return true;
 
-    const rawTeam =
-      getAnswer(
-        answers,
-        [
-          "team",
-          "teamSize"
-        ],
-        ""
-      );
+    const wanted = normalizeTeamBucket(rawTeam);
+    const available = tool.team.map(normalizeTeamBucket).filter(Boolean);
+    if (!available.length) return true;
 
+    return available.includes(wanted);
+  }
 
-    if (
-      !rawTeam ||
-      !tool.team.length
-    ) {
+  function parseBudget(value) {
+    const raw = String(value == null ? "" : value).trim();
+    const text = normalizeText(raw).replace(/€/g, "").trim();
 
-      return true;
+    if (!text || text === "non definito" || text === "da valutare" || text === "non indicato") {
+      return { min: 0, max: Infinity, label: "" };
     }
 
+    const nums = (text.match(/\d+(?:[.,]\d+)?/g) || [])
+      .map(function(x) { return Number(x.replace(",", ".")); })
+      .filter(Number.isFinite);
 
-    const wanted =
-      normalizeText(
-        normalizeAnswerTeam(
-          rawTeam
-        )
-      );
-
-
-    const available =
-      tool.team
-        .map(
-          normalizeText
-        )
-        .filter(Boolean);
-
-
-    if (
-      !available.length
-    ) {
-
-      return true;
+    if (!nums.length) {
+      return { min: 0, max: Infinity, label: raw };
     }
 
-
-    if (
-      available.includes(
-        wanted
-      )
-    ) {
-
-      return true;
+    /* €0 means a strictly free option. It must not be confused with 10, 100 or 250. */
+    if (nums.length === 1 && nums[0] === 0 && !/[1-9]/.test(text)) {
+      return { min: 0, max: 0, label: raw };
     }
 
-
-    const wantedSolo =
-      wanted.includes(
-        "solo"
-      );
-
-
-    if (wantedSolo) {
-
-      return available.some(
-        function (x) {
-
-          return (
-            x.includes(
-              "solo"
-            ) ||
-            x.includes(
-              "freelance"
-            ) ||
-            x.includes(
-              "1"
-            )
-          );
-        }
-      );
+    if (text.includes("+")) {
+      return { min: nums[0], max: Infinity, label: raw };
     }
 
-
-    const wantedLarge =
-      wanted.includes(
-        "50"
-      );
-
-
-    if (
-      wantedLarge
-    ) {
-
-      return available.some(
-        function (x) {
-
-          return (
-            x.includes(
-              "50"
-            ) ||
-            x.includes(
-              "enterprise"
-            )
-          );
-        }
-      );
+    if (nums.length >= 2) {
+      return { min: nums[0], max: nums[1], label: raw };
     }
 
+    return { min: 0, max: nums[0], label: raw };
+  }
 
-    return false;
+  function getPriceEvidence(tool) {
+    const priceType = normalizeText(tool && tool.priceType);
+    const priceValue = normalizeText(tool && tool.price);
+    const explicitlyFree = !!(tool && tool.free === true) ||
+      ["free", "gratis", "gratuito", "gratuita", "piano gratuito"].includes(priceType) ||
+      ["free", "gratis", "gratuito", "gratuita", "piano gratuito"].includes(priceValue);
+
+    if (explicitlyFree) {
+      return { known: true, free: true, monthlyCost: 0, source: "explicit-free" };
+    }
+
+    const fields = ["monthlyPrice", "startingPrice", "monthlyCost", "cost", "price"];
+    const values = fields.map(function(key) { return tool && tool[key]; })
+      .filter(function(value) {
+        return (typeof value === "number" && Number.isFinite(value)) ||
+          (typeof value === "string" && value.trim() && !/^https?:\/\//i.test(value.trim()));
+      });
+
+    const source = values.join(" ");
+    const nums = (source.match(/\d+(?:[.,]\d+)?/g) || [])
+      .map(function(x) { return Number(x.replace(",", ".")); })
+      .filter(Number.isFinite);
+
+    if (!nums.length) {
+      return { known: false, free: false, monthlyCost: null, source: "" };
+    }
+
+    const cost = Math.min.apply(Math, nums);
+    return { known: true, free: cost === 0, monthlyCost: cost, source: source };
   }
 
 
-  function parseBudget(
-    value
-  ) {
-
-    const text =
-      normalizeText(
-        value
-      );
-
-
-    if (!text) {
-
-      return {
-        min: 0,
-        max: Infinity,
-        label: ""
-      };
-    }
-
-
-    if (
-      text.includes(
-        "0"
-      )
-    ) {
-
-      return {
-        min: 0,
-        max: 0,
-        label: "€0"
-      };
-    }
-
-
-    const nums =
-      text.match(
-        /\d+(?:[.,]\d+)?/g
-      ) || [];
-
-
-    const parsed =
-      nums
-        .map(
-          function (x) {
-
-            return Number(
-              x.replace(
-                ",",
-                "."
-              )
-            );
-          }
-        )
-        .filter(
-          Number.isFinite
-        );
-
-
-    if (
-      !parsed.length
-    ) {
-
-      return {
-        min: 0,
-        max: Infinity,
-        label: text
-      };
-    }
-
-
-    if (
-      parsed.length >= 2
-    ) {
-
-      return {
-        min:
-          parsed[0],
-
-        max:
-          parsed[1],
-
-        label:
-          text
-      };
-    }
-
-
-    if (
-      text.includes(
-        "500"
-      )
-    ) {
-
-      return {
-        min:
-          parsed[0],
-
-        max:
-          Infinity,
-
-        label:
-          text
-      };
-    }
-
-
-    return {
-      min: 0,
-      max: parsed[0],
-      label: text
-    };
+  function extractMonthlyCost(tool) {
+    const evidence = getPriceEvidence(tool);
+    return evidence.known ? evidence.monthlyCost : null;
   }
 
+  function passesBudgetFilter(tool, answers) {
+    const budget = parseBudget(getAnswer(answers, ["budget", "monthlyBudget"], ""));
+    if (!budget.label) return true;
 
-  function extractMonthlyCost(
-    tool
-  ) {
+    const evidence = getPriceEvidence(tool);
 
-    const source = [
-      tool.price,
-      tool.monthlyPrice,
-      tool.startingPrice,
-      tool.pricing,
-      tool.cost
-    ].join(" ");
-
-
-    const nums =
-      source.match(
-        /\d+(?:[.,]\d+)?/g
-      ) || [];
-
-
-    const values =
-      nums
-        .map(
-          function (x) {
-
-            return Number(
-              x.replace(
-                ",",
-                "."
-              )
-            );
-          }
-        )
-        .filter(
-          Number.isFinite
-        );
-
-
-    if (
-      !values.length
-    ) {
-
-      return 0;
+    /* A zero budget is a hard requirement: unknown pricing is not evidence of a free plan. */
+    if (budget.max === 0) {
+      return evidence.known && evidence.monthlyCost === 0;
     }
 
+    /* Unknown prices stay eligible for comparison, but receive a neutral score and a visible warning. */
+    if (!evidence.known) return true;
 
-    return Math.min.apply(
-      Math,
-      values
-    );
+    return evidence.monthlyCost <= budget.max;
   }
-
-
-  function passesBudgetFilter(
-    tool,
-    answers
-  ) {
-
-    const budget =
-      parseBudget(
-        getAnswer(
-          answers,
-          [
-            "budget",
-            "monthlyBudget"
-          ],
-          ""
-        )
-      );
-
-
-    if (
-      !budget.label
-    ) {
-
-      return true;
-    }
-
-
-    if (
-      budget.max === 0
-    ) {
-
-      if (
-        tool.free === true
-      ) {
-
-        return true;
-      }
-
-
-      if (
-        normalizeText(
-          tool.priceType
-        ).includes(
-          "free"
-        )
-      ) {
-
-        return true;
-      }
-
-
-      const cost =
-        extractMonthlyCost(
-          tool
-        );
-
-
-      return cost === 0;
-    }
-
-
-    const cost =
-      extractMonthlyCost(
-        tool
-      );
-
-
-    if (
-      !cost
-    ) {
-
-      return true;
-    }
-
-
-    return (
-      cost <=
-      budget.max
-    );
-  }
-
 
   function passesCountryLanguageFilter(
     tool,
@@ -2377,15 +2055,13 @@
     }
 
 
-    if (
-      !passesBudgetFilter(
-        tool,
-        answers
-      )
-    ) {
-
+    if (!passesBudgetFilter(tool, answers)) {
+      const budget = parseBudget(getAnswer(answers, ["budget", "monthlyBudget"], ""));
+      const evidence = getPriceEvidence(tool);
       reasons.push(
-        "Fuori dal budget indicato."
+        budget.max === 0 && !evidence.known
+          ? "Prezzo non verificato: non posso confermare che esista un piano gratuito adeguato."
+          : "Costo superiore al budget indicato."
       );
     }
 
@@ -2662,89 +2338,20 @@
   }
 
 
-  function budgetScore(
-    tool,
-    answers
-  ) {
+  function budgetScore(tool, answers) {
+    const budget = parseBudget(getAnswer(answers, ["budget", "monthlyBudget"], ""));
+    if (!budget.label) return 75;
 
-    const budget =
-      parseBudget(
-        getAnswer(
-          answers,
-          [
-            "budget",
-            "monthlyBudget"
-          ],
-          ""
-        )
-      );
+    const evidence = getPriceEvidence(tool);
+    if (!evidence.known) return budget.max === 0 ? 0 : 55;
+    if (budget.max === 0) return evidence.monthlyCost === 0 ? 100 : 0;
 
-
-    if (
-      !budget.label
-    ) {
-
-      return 75;
-    }
-
-
-    if (
-      budget.max === 0
-    ) {
-
-      return passesBudgetFilter(
-        tool,
-        answers
-      )
-        ? 100
-        : 0;
-    }
-
-
-    const cost =
-      extractMonthlyCost(
-        tool
-      );
-
-
-    if (
-      !cost
-    ) {
-
-      return 85;
-    }
-
-
-    if (
-      cost <=
-      budget.max * 0.5
-    ) {
-
-      return 100;
-    }
-
-
-    if (
-      cost <=
-      budget.max
-    ) {
-
-      return 92;
-    }
-
-
-    if (
-      cost <=
-      budget.max * 1.25
-    ) {
-
-      return 45;
-    }
-
-
+    const cost = evidence.monthlyCost;
+    if (cost <= budget.max * 0.5) return 100;
+    if (cost <= budget.max) return 92;
+    if (cost <= budget.max * 1.25) return 45;
     return 10;
   }
-
 
   function integrationMatchScore(
     tool,
@@ -2983,59 +2590,16 @@
   }
 
 
-  function scalabilityScore(
-    tool,
-    answers
-  ) {
-
-    const team =
-      normalizeText(
-        getAnswer(
-          answers,
-          [
-            "team",
-            "teamSize"
-          ],
-          ""
-        )
-      );
-
-
-    if (!team) {
-
-      return 75;
+  function scalabilityScore(tool, answers) {
+    const team = getAnswer(answers, ["team", "teamSize"], "");
+    const bucket = normalizeTeamBucket(team);
+    if (!bucket) return 75;
+    if (bucket === "51+") {
+      return passesTeamFilter(tool, { team: team }) ? 100 : 35;
     }
-
-
-    if (
-      team.includes(
-        "50"
-      )
-    ) {
-
-      return scoreByLabels(
-        tool.team,
-        "50+"
-      );
-    }
-
-
-    if (
-      team.includes(
-        "21"
-      )
-    ) {
-
-      return scoreByLabels(
-        tool.team,
-        "21–50"
-      );
-    }
-
-
+    if (bucket === "21–50") return scoreByLabels(tool.team, "21–50");
     return 75;
   }
-
 
   function automationScore(
     tool,
@@ -3574,6 +3138,7 @@
               dominantRole
             );
 
+          const priceEvidence = getPriceEvidence(tool);
 
           const item =
             Object.assign(
@@ -3662,7 +3227,16 @@
                   calculatePreserveBonus(
                     tool,
                     answers
-                  )
+                  ),
+
+                budgetPriceVerified:
+                  priceEvidence.known,
+
+                budgetPriceMonthly:
+                  priceEvidence.monthlyCost,
+
+                budgetFreeVerified:
+                  priceEvidence.known && priceEvidence.monthlyCost === 0
               }
             );
 
@@ -4966,14 +4540,12 @@
       di essere utilizzato.
     */
 
-    const needInterpretation =
-      interpretNeed(
-        getAnswer(
-          answers,
-          ["painPoint","pain","problem","problems"],
-          ""
-        )
-      );
+    const needInput = [
+      getAnswer(answers, ["painPoint","pain","problem","problems"], ""),
+      getAnswer(answers, ["goals","goal","objective","objectives"], "")
+    ].join(" ");
+
+    const needInterpretation = interpretNeed(needInput);
 
     const mergedAiProfile =
       Object.assign(
