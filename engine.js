@@ -4818,11 +4818,10 @@
 
     const needInterpretation =
       interpretNeed(
-        getAnswer(
-          answers,
-          ["painPoint","pain","problem","problems"],
-          ""
-        )
+        [
+          getAnswer(answers, ["painPoint","pain","problem","problems"], ""),
+          getAnswer(answers, ["goals","goal","objective","objectives"], "")
+        ].filter(Boolean).join(" ")
       );
 
     const mergedAiProfile =
