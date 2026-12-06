@@ -430,7 +430,7 @@
     { id:"form-collection", label:"Raccolta dati con moduli", summary:"Raccogliere richieste e dati in modo ordinato invece di copiarli manualmente.", keywords:["modulo","moduli","form","forms","questionario","iscrizioni","raccolta dati","formulario"], profile:{documents:54,automation:72,excel:64}, preferredToolId:"jotform" },
     { id:"esignature", label:"Firma elettronica", summary:"Inviare, firmare e tracciare documenti senza passaggi cartacei.", keywords:["firmare","firma elettronica","firma digitale","firmare documenti","firme","sign"], profile:{documents:96,automation:58}, preferredToolId:"docusign" },
     { id:"scheduling", label:"Prenotazioni e agenda", summary:"Lasciare che le persone prenotino in autonomia scegliendo gli orari disponibili.", keywords:["appuntamento online","appuntamenti online","prenotazione","prenotazioni","prenotare","prenota","agenda","disponibilita","calendario condiviso","booking","scheduling"], profile:{appointments:100,automation:70,email:35}, preferredToolId:"" },
-    { id:"email-management", label:"Gestione operativa delle email", summary:"Smistare, classificare e gestire le email in ingresso e automatizzare le risposte operative.", keywords:["email","e-mail","mail","posta","inbox","casella","smistare le email","smistare email","filtrare le email","classificare le email","gestire le email","rispondere alle email","posta elettronica","posta in arrivo","risposte automatiche","programmare le risposte"], profile:{emailOps:100,automation:82,email:35,followup:35}, preferredToolId:"" },
+    { id:"email-management", label:"Gestione operativa delle email", summary:"Smistare, classificare e gestire le email in ingresso e automatizzare le risposte operative.", keywords:["email","e-mail","mail","posta","inbox","casella","molte email","email in ingresso","smistare le email","smistare email","smistarle","filtrare le email","classificare le email","gestire le email","gestire email","rispondere alle email","posta elettronica","posta in arrivo","risposte automatiche","programmare le risposte"], profile:{emailOps:100,automation:82,email:35,followup:35}, preferredToolId:"" },
     { id:"repetitive-automation", label:"Automazione del lavoro ripetitivo", summary:"Eliminare passaggi manuali che vengono ripetuti spesso.", keywords:["automatizzare","automazione","automazioni","automatizzare attivita","automatizzare le attivita","ripetitivo","ripetitive","ripetutamente","manuale","manualmente","copia","incolla","copio","incollo","ogni giorno","ogni settimana","perdo tempo","perdo ore","sempre le stesse"], profile:{automation:98,ai:60}, preferredToolId:"power-automate" },
     { id:"excel-data", label:"Lavoro con Excel e dati", summary:"Semplificare attività, dati, report e passaggi ripetitivi in Excel.", keywords:["excel","foglio","fogli","tabella","tabelle","celle","report","dashboard","dati","numeri","csv"], profile:{excel:96,automation:72,ai:42}, preferredToolId:"power-automate" },
     { id:"clients-sales", label:"Gestione di clienti e vendite", summary:"Tenere sotto controllo clienti, lead, richieste e follow-up.", keywords:["contatto","contatti","contatti dei clienti","contatti commerciali","anagrafica clienti","gestire clienti","aumentare vendite","aumentare le vendite","lead","commerciale","vendite","vendita","trattative commerciali","pipeline","follow up","follow-up","richiamare","ricontattare"], profile:{crm:96,sales:88,followup:86,automation:62}, preferredToolId:"hubspot" },
@@ -2468,9 +2468,21 @@
       );
 
 
-    let score =
-      75;
+    let score = 75;
 
+    /* With no declared skill level, prefer products a non-specialist can start using. */
+    if (!tech) {
+      const supported = (tool.tech || []).map(normalizeText);
+      const hasBase = supported.some(function(value) {
+        return value.includes("base") || value.includes("beginner");
+      });
+      const advancedOnly = supported.length > 0 && !hasBase &&
+        supported.every(function(value) {
+          return value.includes("avanzato") || value.includes("advanced");
+        });
+      if (hasBase) score += 8;
+      else if (advancedOnly) score -= 10;
+    }
 
     if (
       tech.includes(
@@ -2941,6 +2953,15 @@
         : 50;
 
 
+    /* A specialist workflow should beat a general suite with many unrelated features. */
+    if (role.key === "automation") {
+      const category = normalizeText(tool.category);
+      const isSpecialist = /automation|automazione|workflow|integration/.test(category);
+      const isBroadBusinessSuite = /crm|enterprise|marketing/.test(category);
+      if (isSpecialist) fit += 14;
+      else if (isBroadBusinessSuite) fit -= 14;
+    }
+
     if (
       tool.roles &&
       typeof tool.roles ===
@@ -3016,8 +3037,8 @@
       function (tool) {
 
         const selectionScore =
-          Number(tool.compatibility || 0) * 0.82 +
-          calculatePrimaryRoleFit(tool, dominantRole) * 0.18;
+          Number(tool.compatibility || 0) * 0.70 +
+          calculatePrimaryRoleFit(tool, dominantRole) * 0.30;
 
 
         if (
@@ -3206,12 +3227,12 @@
               Number(
                 item.compatibility ||
                 0
-              ) * 0.82 +
+              ) * 0.70 +
 
               Number(
                 item.primaryRoleFit ||
                 0
-              ) * 0.18,
+              ) * 0.30,
 
               1
             );
