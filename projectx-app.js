@@ -409,9 +409,20 @@
       $("clarifyMount").innerHTML='<section class="clarify-card"><span class="overline">DIAGNOSI INCOMPLETA</span><h2>Mi serve un dettaglio in più.</h2><p>Descrivi il passaggio concreto che vuoi migliorare, ad esempio cosa ricevi, cosa fai e quale risultato deve uscire.</p><button class="button button-primary" type="button" id="returnToCase">Modifica la descrizione →</button></section>';
       return;
     }
-    if((need.id==="generic-productivity" || Number(need.confidence||0)<55) && state.refineCount<2){
-      $("resultSummary").textContent="La descrizione è ancora ampia. Prima di proporti un marchio, preciso con te il processo da migliorare.";
-      renderClarification(need);
+    if(need.id==="generic-productivity" || Number(need.confidence||0)<55){
+      if(state.refineCount<2){
+        $("resultSummary").textContent="La descrizione è ancora ampia. Prima di proporti un marchio, preciso con te il processo da migliorare.";
+        renderClarification(need);
+      }else{
+        $("resultSummary").textContent="Non ho ancora elementi sufficienti per indicarti uno strumento con serietà.";
+        $("clarifyMount").innerHTML=
+          '<section class="clarify-card">'+
+            '<span class="overline">NON FORZIAMO UNA RISPOSTA</span>'+
+            '<h2>Mi serve un caso concreto.</h2>'+
+            '<p>Scrivi un esempio reale: cosa ricevi, quali passaggi fai oggi e quale risultato vorresti ottenere. Preferisco chiederti un dettaglio in più piuttosto che consigliarti un software a caso.</p>'+
+            '<button class="button button-primary" type="button" id="returnToCase">Rivedi il problema →</button>'+
+          '</section>';
+      }
       return;
     }
     var label=need.label ? "Ho letto il problema come: "+need.label.toLowerCase()+". " : "";
@@ -459,6 +470,7 @@
     state.automationLevel="";state.techLevel="";state.selectedTools=[];state.result=null;state.answers=null;state.refineCount=0;
     $("quickProblem").value="";
     $("toolSearch").value="";
+    try{localStorage.removeItem(STORAGE_KEY);}catch(error){}
     updateSelections();updateCharCount();goStep(1);setView("home");showFormMessage("");
   }
   function editCase(){
@@ -532,7 +544,7 @@
       var data=await response.json().catch(function(){return {};});
       if(response.ok && data && data.success){
         $("leadMessage").textContent=data.configured===false
-          ? "Richiesta ricevuta dal sito, ma il canale di consegna non risulta ancora configurato. Puoi copiare la decisione qui sopra."
+          ? "La richiesta non è stata salvata: il canale automatico di contatto non è configurato. Copia la decisione e riprova più avanti."
           : "Richiesta inviata. Grazie: ti ricontatteremo in merito a questa analisi.";
         track("lead_submit",{intent:"implementation",primary:toolName(tool)});
         showToast("Richiesta elaborata.");
