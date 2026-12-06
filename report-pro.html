@@ -48,8 +48,15 @@ var a=loadAnswers();
 if(!a){document.getElementById('content').innerHTML='<div class="card wide"><h2>Prima serve un profilo PROJECT-X.</h2><p class="sub">Apri l’analisi gratuita, completa almeno l’analisi rapida e poi torna qui: il Report PRO userà le tue risposte.</p><div class="cta"><a class="btn primary" href="/">Apri PROJECT-X →</a></div></div>';return}
 var r=null;
 try{r=E&&E.analyzeAnswers?E.analyzeAnswers(a):null}catch(e){r=null}
-var p=r&&(r.primaryTool||r.primary||(r.rankedTools&&r.rankedTools[0]));
+var need=r&&r.needInterpretation||{};
+var recommendationReady=!!r&&need.id!=="generic-productivity"&&Number(need.confidence||0)>=55&&!!(r.primaryTool||r.primary);
+var p=recommendationReady?(r.primaryTool||r.primary):null;
 var v=r&&(r.valueEstimate||r.value)||{};
+if(!recommendationReady){
+  document.getElementById('payBtn').hidden=true;
+  document.getElementById('content').innerHTML='<div class="card wide"><h2>Prima chiariamo il problema.</h2><p class="sub">PROJECT-X non ha ancora abbastanza elementi per indicare un software con serietà. Torna all’analisi gratuita e descrivi un passaggio concreto: cosa ricevi, cosa fai oggi e quale risultato vuoi ottenere. Il Report PRO si attiva quando esiste una decisione solida da trasformare in piano operativo.</p><div class="cta"><a class="btn primary" href="/">Rivedi l’analisi →</a></div></div>';
+  return;
+}
 var stack=r&&r.stack||[];
 var profile=r&&r.profile||{};
 var labels=E&&E.NEED_LABELS||{};
