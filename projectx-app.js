@@ -357,7 +357,7 @@
     var step2=firstAutomation || "Collega soltanto gli strumenti indispensabili e automatizza un unico passaggio.";
     $("executionMount").innerHTML=
       '<section class="execution-section">'+
-        '<div class="execution-header"><div><span class="overline">DALLA DECISIONE ALL'+'AZIONE</span><h2>Tre mosse. Nessuna complicazione.</h2></div><p>Il risultato non è comprare un software: è migliorare un processo e poterlo dimostrare.</p></div>'+
+        '<div class="execution-header"><div><span class="overline">DALLA DECISIONE ALLA PRATICA</span><h2>Tre mosse. Nessuna complicazione.</h2></div><p>Il risultato non è comprare un software: è migliorare un processo e poterlo dimostrare.</p></div>'+
         '<div class="execution-grid">'+
           '<article class="execution-card"><span>01 / IMPOSTA</span><h3>Parti dal problema reale.</h3><p>Configura '+escapeHtml(toolName(tool))+' soltanto per gestire: '+escapeHtml(process)+'.</p><small>Prima un processo, poi il resto.</small></article>'+
           '<article class="execution-card"><span>02 / TESTA</span><h3>Prova un flusso completo.</h3><p>'+escapeHtml(step2)+'</p><small>Usa casi reali, non esempi teorici.</small></article>'+
@@ -465,8 +465,7 @@
   }
   function reportText(){
     var result=state.result,tool=primaryOf(result),answers=state.answers||{};
-    if(!tool) return "PROJECT-X — Analisi
-"+text(answers.painPoint);
+    if(!tool) return "PROJECT-X — Analisi\n"+text(answers.painPoint);
     return [
       "PROJECT-X — DECISIONE",
       "Problema: "+(answers.painPoint||"—"),
