@@ -9,7 +9,7 @@
 </head><body class="compare-page"><header class="subpage-header"><a href="/">PROJECT-<b>X</b></a><a href="/">Torna alla strategia ↗</a></header><main class="wrap"><section class="hero"><span class="tag">PROJECT-X · SMART COMPARISON</span><h1>Confronta due software.</h1><p>Seleziona due strumenti dal catalogo e guarda copertura, team, automazione, integrazioni e dati commerciali disponibili.</p></section>
 <section class="controls"><select id="a" class="control"></select><select id="b" class="control"></select><button id="go" class="btn">Confronta →</button></section><div id="compareTools" style="display:flex;gap:8px;flex-wrap:wrap;margin:-6px 0 14px"></div>
 <section id="out" class="grid"></section></main>
-<script src="/database.js"></script><script src="/affiliate-registry.js"></script>
+<script src="/database.js"></script><script src="/engine.js"></script><script src="/affiliate-registry.js"></script>
 <script>
 (function(){
 "use strict";
@@ -17,11 +17,23 @@ var db=window.SOFTWARE_DATABASE||[], reg=window.PROJECTX_AFFILIATE_REGISTRY||{};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]})}
 function toolId(t){return t&&t.id||''}
 function find(id){return db.find(function(t){return toolId(t)===id})}
-function fit(t){var n=Number(t&&t.compatibility);return Number.isFinite(n)?Math.round(n):0}
+var currentAnalysis=null;
+try{
+ var saved=JSON.parse(localStorage.getItem('projectx_case_2026_v1')||'null');
+ if(saved&&saved.answers&&saved.answers.painPoint&&window.ProjectXEngine){
+   currentAnalysis=window.ProjectXEngine.analyzeAnswers(saved.answers,null);
+ }
+}catch(e){}
+function fit(t){
+ if(!currentAnalysis||!t)return null;
+ var ranked=currentAnalysis.rankedTools||[];
+ var hit=ranked.find(function(item){return String(item.id||'')===String(t.id||'')});
+ return hit?Math.round(Number(hit.compatibility)||0):null
+}
 function avgNeeds(t){var n=t&&t.needs||{};var v=Object.keys(n).map(function(k){return Number(n[k])||0});return v.length?Math.round(v.reduce(function(a,b){return a+b},0)/v.length*10)/10:0}
 function populate(){var s=[].concat(db).sort(function(x,y){return String(x.name).localeCompare(String(y.name),'it')});['a','b'].forEach(function(id){var el=document.getElementById(id);el.innerHTML=s.map(function(t){return '<option value="'+esc(t.id)+'">'+esc(t.name)+'</option>'}).join('')});var qs=new URLSearchParams(location.search);var x=qs.get('a'),y=qs.get('b');if(find(x))document.getElementById('a').value=x;if(find(y))document.getElementById('b').value=y;if(!find(x)&&s[0])document.getElementById('a').value=s[0].id;if(!find(y)&&s[1])document.getElementById('b').value=s[1].id;compare()}
 function registryFor(t){return reg[toolId(t)]||null}
-function card(t,label){var r=registryFor(t), needs=t.needs||{}, integrations=(t.integrations||[]).slice(0,6).join(', ')||'—', teams=(t.team||[]).join(', ')||'—', autos=(t.automation||[]).join(', ')||'—';var aff=r?'Disponibile':'Non disponibile';var href=r?('/api/affiliate?tool='+encodeURIComponent(toolId(t))+'&source=compare'):'';return '<article class="card"><div class="price">'+esc(label)+'</div><h2>'+esc(t.name||'Software')+'</h2><p class="sub">'+esc(t.category||'Software')+' · '+esc(t.description||'')+'</p><div class="metric"><span>Compatibilità</span><b>'+fit(t)+'%</b></div><div class="bar"><i style="width:'+fit(t)+'%"></i></div><div class="metric"><span>Copertura media catalogo</span><b>'+avgNeeds(t)+'/10</b></div><div class="metric"><span>Team</span><b>'+esc(teams)+'</b></div><div class="metric"><span>Automazione</span><b>'+esc(autos)+'</b></div><div class="metric"><span>Integrazioni</span><b>'+esc(integrations)+'</b></div><div class="metric"><span>Commerciale</span><b>'+aff+'</b></div><div class="cta">'+(href?'<a href="'+esc(href)+'">Apri offerta →</a>':'')+'<a href="'+esc(t.pricingUrl||'#')+'" target="_blank" rel="noopener">Prezzi →</a></div></article>'}
+function card(t,label){var r=registryFor(t), needs=t.needs||{}, integrations=(t.integrations||[]).slice(0,6).join(', ')||'—', teams=(t.team||[]).join(', ')||'—', autos=(t.automation||[]).join(', ')||'—';var aff=r?'Disponibile':'Non disponibile';var href=r?('/api/affiliate?tool='+encodeURIComponent(toolId(t))+'&source=compare'):'';return '<article class="card"><div class="price">'+esc(label)+'</div><h2>'+esc(t.name||'Software')+'</h2><p class="sub">'+esc(t.category||'Software')+' · '+(fit(t)!==null?'<div class="metric"><span>Compatibilità con il tuo caso</span><b>'+fit(t)+'%</b></div><div class="bar"><i style="width:'+fit(t)+'%"></i></div>':'<div class="metric"><span>Compatibilità con il tuo caso</span><b>Non calcolata</b></div>')+'<div class="metric"><span>Copertura media del catalogo</span><b>'+avgNeeds(t)+'/10</b></div><div class="metric"><span>Team</span><b>'+esc(teams)+'</b></div><div class="metric"><span>Automazione</span><b>'+esc(autos)+'</b></div><div class="metric"><span>Integrazioni</span><b>'+esc(integrations)+'</b></div><div class="metric"><span>Commerciale</span><b>'+aff+'</b></div><div class="cta">'+(href?'<a href="'+esc(href)+'">Apri offerta →</a>':'')+'<a href="'+esc(t.pricingUrl||'#')+'" target="_blank" rel="noopener">Prezzi →</a></div></article>'}
 function compare(){
  var a=find(document.getElementById('a').value),b=find(document.getElementById('b').value);if(!a||!b)return;
  document.getElementById('out').innerHTML=card(a,'OPZIONE A')+card(b,'OPZIONE B');
