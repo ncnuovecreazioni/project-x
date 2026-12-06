@@ -446,7 +446,10 @@
       return;
     }
     if(!tool){
-      if(result.filters && result.filters.noVerifiedFreeOption){
+      if(need.kind==="greeting"){
+        $("resultSummary").textContent="Ciao! Per prendere una decisione, dimmi quale attività vuoi migliorare.";
+        $("clarifyMount").innerHTML='<section class="clarify-card"><span class="overline">DA DOVE PARTIAMO</span><h2>Qual è il problema da risolvere?</h2><p>Descrivi un passaggio concreto, anche in parole semplici. PROJECT-X confronterà gli strumenti solo dopo aver capito che cosa serve.</p><button class="button button-primary" type="button" id="returnToCase">Descrivi il problema →</button></section>';
+      }else if(result.filters && result.filters.noVerifiedFreeOption){
         $("resultSummary").textContent="Hai indicato un budget di 0 €. Non ti propongo un prodotto a pagamento o con prezzo sconosciuto come se fosse gratuito.";
         $("clarifyMount").innerHTML='<section class="clarify-card"><span class="overline">VINCOLO DI BUDGET</span><h2>Nessun piano gratuito verificato nel catalogo.</h2><p>Per rispettare davvero il tuo limite, PROJECT-X non sceglie un marchio senza conoscere il prezzo. Puoi modificare il budget oppure verificare i piani gratuiti disponibili prima di ripetere l’analisi.</p><button class="button button-primary" type="button" id="returnToCase">Rivedi i vincoli →</button></section>';
       }else if(result.filters && result.filters.noHardMatch){
