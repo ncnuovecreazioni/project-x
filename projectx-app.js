@@ -29,11 +29,6 @@
     {goal:"Organizzare progetti", text:"Voglio organizzare attività, progetti, responsabili e scadenze."},
     {goal:"Gestire documenti", text:"Voglio gestire documenti, file e archivi in modo ordinato."}
   ];
-  var AFFILIATE_IDS = {
-    systeme:1,pipedrive:1,getresponse:1,activecampaign:1,hubspot:1,
-    shopify:1,make:1,brevo:1,monday:1,semrush:1,kit:1
-  };
-
   function escapeHtml(value){
     return String(value == null ? "" : value).replace(/[&<>"']/g,function(ch){
       return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];
@@ -258,11 +253,15 @@
     var value=String(url||"");
     return /^https?:\/\//i.test(value) || /^\/api\/affiliate\?tool=[a-z0-9-]+/i.test(value) ? value : "";
   }
+  function affiliateProgram(id){
+    var registry=window.ProjectXAffiliateRegistry||{};
+    return registry[String(id||"").toLowerCase()]||null;
+  }
   function outboundUrl(tool){
     var id=String(tool && tool.id || "").toLowerCase();
     var affiliate=safeLink(tool && tool.affiliateUrl);
     if(affiliate) return {url:affiliate,commercial:true};
-    if(AFFILIATE_IDS[id]) return {url:"/api/affiliate?tool="+encodeURIComponent(id)+"&source=decision",commercial:true};
+    if(affiliateProgram(id)) return {url:"/api/affiliate?tool="+encodeURIComponent(id)+"&source=decision",commercial:true};
     var fallback=safeLink(tool && (tool.url || tool.website || tool.pricingUrl));
     return {url:fallback,commercial:false};
   }
