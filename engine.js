@@ -432,7 +432,7 @@
     { id:"esignature", label:"Firma elettronica", summary:"Inviare, firmare e tracciare documenti senza passaggi cartacei.", keywords:["firmare","firma elettronica","firma digitale","firmare documenti","firme","sign"], profile:{documents:96,automation:58}, preferredToolId:"docusign" },
     { id:"scheduling", label:"Prenotazioni e agenda", summary:"Lasciare che le persone prenotino in autonomia scegliendo gli orari disponibili.", keywords:["appuntamento online","appuntamenti online","prenotazione","prenotazioni","prenotare","prenota","agenda","disponibilita","calendario condiviso","booking","scheduling"], profile:{appointments:100,automation:70,email:35}, preferredToolId:"" },
     { id:"email-management", label:"Gestione operativa delle email", summary:"Smistare, classificare e gestire le email in ingresso e automatizzare le risposte operative.", keywords:["email","e-mail","mail","posta","inbox","casella","smistare le email","smistare email","filtrare le email","classificare le email","gestire le email","rispondere alle email","posta elettronica","posta in arrivo","risposte automatiche","programmare le risposte"], profile:{emailOps:100,automation:82,email:35,followup:35}, preferredToolId:"" },
-    { id:"repetitive-automation", label:"Automazione del lavoro ripetitivo", summary:"Eliminare passaggi manuali che vengono ripetuti spesso.", keywords:["ripetitivo","ripetitive","ripetutamente","manuale","manualmente","copia","incolla","copio","incollo","ogni giorno","ogni settimana","perdo tempo","perdo ore","sempre le stesse"], profile:{automation:98,ai:60}, preferredToolId:"power-automate" },
+    { id:"repetitive-automation", label:"Automazione del lavoro ripetitivo", summary:"Eliminare passaggi manuali che vengono ripetuti spesso.", keywords:["automatizzare","automazione","automazioni","automatizzare attivita","automatizzare le attivita","ripetitivo","ripetitive","ripetutamente","manuale","manualmente","copia","incolla","copio","incollo","ogni giorno","ogni settimana","perdo tempo","perdo ore","sempre le stesse"], profile:{automation:98,ai:60}, preferredToolId:"power-automate" },
     { id:"excel-data", label:"Lavoro con Excel e dati", summary:"Semplificare attività, dati, report e passaggi ripetitivi in Excel.", keywords:["excel","foglio","fogli","tabella","tabelle","celle","report","dashboard","dati","numeri","csv"], profile:{excel:96,automation:72,ai:42}, preferredToolId:"power-automate" },
     { id:"clients-sales", label:"Gestione di clienti e vendite", summary:"Tenere sotto controllo clienti, lead, richieste e follow-up.", keywords:["contatto","contatti","contatti dei clienti","contatti commerciali","anagrafica clienti","gestire clienti","aumentare vendite","aumentare le vendite","lead","commerciale","vendite","vendita","trattative commerciali","pipeline","follow up","follow-up","richiamare","ricontattare"], profile:{crm:96,sales:88,followup:86,automation:62}, preferredToolId:"hubspot" },
     { id:"quotes", label:"Preventivi e offerte", summary:"Ridurre il lavoro necessario per creare e seguire preventivi e offerte.", keywords:["preventivo","preventivi","offerta","offerte","quotazione","quotazioni"], profile:{quotes:98,sales:72,automation:58}, preferredToolId:"hubspot" },
@@ -4624,7 +4624,12 @@
       needInterpretation.id !== "generic-productivity" &&
       Number(needInterpretation.confidence || 0) >= 55;
 
-    const primaryTool = diagnosisReady ? primaryCandidate : null;
+    const selectedBudget = parseBudget(getAnswer(answers, ["budget", "monthlyBudget"], ""));
+    const hasHardFilterMatch = rankedTools.some(function(tool) { return tool.filterPassed; });
+    const noVerifiedFreeOption = !!(selectedBudget.label && selectedBudget.max === 0 && !hasHardFilterMatch);
+
+    /* A paid or unpriced product must never be presented as the answer to a zero-budget request. */
+    const primaryTool = diagnosisReady && !noVerifiedFreeOption ? primaryCandidate : null;
 
     if (primaryTool) {
       stack = stack.filter(function(tool) {
@@ -4808,6 +4813,9 @@
               );
             }
           ),
+
+        noVerifiedFreeOption:
+          noVerifiedFreeOption,
 
         team:
           getAnswer(
