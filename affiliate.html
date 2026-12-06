@@ -84,13 +84,13 @@
     <section class="metric-grid" id="summaryMetrics" aria-label="Riepilogo partnership">
       <div class="metric-card"><span>Programmi censiti</span><b id="programCount">—</b></div>
       <div class="metric-card"><span>Programmi verificati</span><b id="verifiedCount">—</b></div>
-      <div class="metric-card"><span>Con dati commerciali</span><b id="scoredCount">—</b></div>
-      <div class="metric-card"><span>Link personali attivati</span><b id="activeCount">—</b></div>
+      <div class="metric-card"><span>Con informazioni censite</span><b id="scoredCount">—</b></div>
+      <div class="metric-card"><span>Variabili referral previste</span><b id="activeCount">—</b></div>
     </section>
 
     <div class="section-heading">
       <div><span class="overline">01 / OPPORTUNITÀ</span><h2>Quali partnership approfondire.</h2></div>
-      <p>Il punteggio è preliminare: usa soltanto i segnali pubblici disponibili. La copertura dati indica quanta parte del modello è alimentata; non è una previsione di commissioni o fatturato.</p>
+      <p>Il punteggio è preliminare: usa soltanto i segnali pubblici disponibili. La copertura dati indica quanta parte del modello è alimentata. Un punteggio viene mostrato solo quando tutti e sette gli indicatori sono disponibili; non è una previsione di commissioni o fatturato.</p>
     </div>
     <section class="program-grid" id="programGrid" aria-live="polite">
       <div class="empty-state">Caricamento dei programmi e delle condizioni registrate…</div>
@@ -107,7 +107,7 @@
     </section>
 
     <div class="caveat">
-      <b>Regola di indipendenza.</b> Il ranking mostrato al cliente resta basato sull'aderenza al suo problema e non sulle commissioni. Il punteggio commerciale è un cruscotto interno parziale: dati mancanti restano mancanti, i valori euristici sono esplicitati e nessuna stima equivale a un ricavo atteso.
+      <b>Regola di indipendenza.</b> Il ranking mostrato al cliente resta basato sull'aderenza al suo problema e non sulle commissioni. Il punteggio commerciale è un cruscotto interno: finché mancano indicatori, il punteggio non viene calcolato. Le variabili referral elencate sono i nomi da predisporre in Vercel; la pagina non può leggere lo stato dei segreti server-side.
     </div>
   </main>
 
@@ -149,14 +149,13 @@
         : [];
       var verified=Object.keys(registry).filter(function(id){return registry[id]&&registry[id].verified;}).length;
       var scored=rows.filter(function(row){return row.dataCoverage>0;}).length;
-      var active=Object.keys(registry).filter(function(id){
-        var program=registry[id];
-        return program&&program.envKey&&window.PROJECTX_AFFILIATE_ACTIVE&&window.PROJECTX_AFFILIATE_ACTIVE[id]===true;
+      var envReady=Object.keys(registry).filter(function(id){
+        return registry[id]&&registry[id].envKey;
       }).length;
       document.getElementById("programCount").textContent=String(programs);
       document.getElementById("verifiedCount").textContent=String(verified);
       document.getElementById("scoredCount").textContent=String(scored);
-      document.getElementById("activeCount").textContent=String(active);
+      document.getElementById("activeCount").textContent=String(envReady);
       var grid=document.getElementById("programGrid");
       if(!rows.length){
         grid.innerHTML='<div class="empty-state">Il catalogo dei programmi è vuoto oppure il motore non è disponibile.</div>';
@@ -167,6 +166,7 @@
         var missing=(row.missingComponents||[]).map(function(key){return labels[key]||key;});
         var coverage=Math.max(0,Math.min(100,Number(row.dataCoverage)||0));
         var score=row.score==null?"ND":Number(row.score).toFixed(1);
+        var statusLabel=row.status==="complete"?"PUNTEGGIO CALCOLATO":coverage>0?"DATI PARZIALI · NESSUN PUNTEGGIO":"NON VALUTATA";
         var source=link(row.sourceUrl||row.officialProgramUrl);
         var official=link(row.officialProgramUrl);
         var product=link(row.productUrl);
@@ -180,7 +180,7 @@
             '<div class="data-cell"><span>Durata</span><b>'+esc(row.durationLabel||"Non indicata")+'</b></div>'+
             '<div class="data-cell"><span>Cookie</span><b>'+(row.cookieDays==null?"Non indicato":esc(row.cookieDays)+" giorni")+'</b></div>'+
           '</div>'+
-          '<div class="opportunity-score"><span class="score">'+score+(score==="ND"?"":"/100")+'</span><span class="score-label">ATTRATTIVITÀ COMMERCIALE<br>'+esc(row.status==="complete"?"DATI COMPLETI":row.status==="partial"?"DATI PARZIALI":"NON VALUTATA")+'</span></div>'+
+          '<div class="opportunity-score"><span class="score">'+score+(score==="ND"?"":"/100")+'</span><span class="score-label">ATTRATTIVITÀ COMMERCIALE<br>'+esc(statusLabel)+'</span></div>'+
           '<div class="coverage"><i style="width:'+coverage+'%"></i></div>'+
           '<div class="missing-data"><b>Copertura dati: '+coverage+'%</b> · '+(isComplete?"Tutti i campi del modello sono alimentati.":missing.length?"Da raccogliere: "+esc(missing.join(", ")):"Nessun dato numerico sufficiente per valutare.")+'</div>'+
           '<div class="variable"><span>Variabile Vercel per il tuo referral</span><code>'+esc(registryItem.envKey||"Non configurata")+'</code></div>'+
