@@ -121,7 +121,8 @@
         budget:state.budget,
         automationLevel:state.automationLevel,
         techLevel:state.techLevel,
-        selectedTools:state.selectedTools
+        selectedTools:state.selectedTools,
+        answers:collectAnswers()
       }));
     }catch(error){}
   }
