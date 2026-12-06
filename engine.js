@@ -382,32 +382,69 @@
   }
 
   function interpretNeed(value) {
-    const text=normalizeText(value);
-    if(!text) return {kind:"empty",label:"",summary:"",confidence:0,profile:{},preferredToolId:""};
-    if(isGreeting(text)) return {kind:"greeting",label:"Conversazione",summary:"Un saluto non contiene ancora un bisogno da risolvere.",confidence:100,profile:{},preferredToolId:""};
+    const text = normalizeText(value);
+    if (!text) {
+      return { kind:"empty", label:"", summary:"", confidence:0, profile:{}, matchedIntents:[], preferredToolId:"" };
+    }
+    if (isGreeting(text)) {
+      return { kind:"greeting", label:"Conversazione", summary:"Un saluto non contiene ancora un bisogno da risolvere.", confidence:100, profile:{}, matchedIntents:[], preferredToolId:"" };
+    }
 
-    let best=NEED_INTENTS[NEED_INTENTS.length-1],bestMatches=0;
-    NEED_INTENTS.forEach(function(intent){
-      if(!intent.keywords.length) return;
-      const matches=intent.keywords.reduce(function(count,k){
-        return count+(text.indexOf(normalizeText(k))>=0?1:0);
-      },0);
-      if(matches>bestMatches){bestMatches=matches;best=intent;}
+    /*
+      Multi-intent diagnosis:
+      a real problem often touches more than one process. We combine
+      the needs expressed by the user instead of forcing one keyword
+      to select a predetermined brand.
+    */
+    const matches = [];
+    NEED_INTENTS.forEach(function(intent) {
+      if (!intent.keywords || !intent.keywords.length) return;
+      const matched = [];
+      let score = 0;
+      intent.keywords.forEach(function(keyword) {
+        const key = normalizeText(keyword);
+        if (!key || text.indexOf(key) < 0 || matched.indexOf(key) >= 0) return;
+        matched.push(key);
+        score += key.length >= 12 ? 3 : key.length >= 7 ? 2 : 1;
+      });
+      if (matched.length && score >= 2) {
+        matches.push({ intent:intent, score:score, matchedKeywords:matched });
+      }
     });
 
-    const confidence=bestMatches
-      ? Math.min(98,58+bestMatches*12+Math.min(20,Math.floor(text.length/40)*5))
-      : Math.min(72,44+Math.min(24,Math.floor(text.length/12)*4));
+    matches.sort(function(a,b) {
+      if (b.score !== a.score) return b.score-a.score;
+      return b.matchedKeywords.length-a.matchedKeywords.length;
+    });
 
+    const profile = {};
+    matches.forEach(function(match) {
+      Object.keys(match.intent.profile || {}).forEach(function(need) {
+        profile[need] = Math.max(Number(profile[need] || 0), Number(match.intent.profile[need] || 0));
+      });
+    });
+
+    const best = matches[0] && matches[0].intent;
+    const bestScore = matches[0] ? matches[0].score : 0;
+    const secondScore = matches[1] ? matches[1].score : 0;
+    const lengthSignal = Math.min(12, Math.floor(text.length / 45) * 3);
+    const separationSignal = bestScore ? Math.min(10, Math.max(0, bestScore-secondScore) * 2) : 0;
+    const confidence = best
+      ? Math.min(96, 48 + Math.min(28, bestScore * 5) + lengthSignal + separationSignal)
+      : Math.min(48, 24 + Math.min(20, Math.floor(text.length / 35) * 4));
+
+    const fallback = NEED_INTENTS[NEED_INTENTS.length-1];
     return {
       kind:"need",
-      id:best.id,
-      label:best.label,
-      summary:best.summary,
+      id:best ? best.id : fallback.id,
+      label:best ? best.label : fallback.label,
+      summary:best ? best.summary : "Il problema è ancora ampio: serve capire quale processo vuoi cambiare prima di consigliare un marchio.",
       confidence:confidence,
-      matchedKeywords:bestMatches,
-      profile:Object.assign({},best.profile),
-      preferredToolId:best.preferredToolId||""
+      matchedKeywords:matches.reduce(function(sum,item){return sum+item.matchedKeywords.length;},0),
+      matchedIntents:matches.slice(0,5).map(function(item){return {id:item.intent.id,label:item.intent.label,score:item.score};}),
+      profile:profile,
+      /* Kept only for backwards compatibility. Never used to force a brand. */
+      preferredToolId:""
     };
   }
 
@@ -3395,15 +3432,8 @@
       function (tool) {
 
         const selectionScore =
-          Number(
-            tool.compatibility ||
-            0
-          ) * 0.40 +
-
-          calculatePrimaryRoleFit(
-            tool,
-            dominantRole
-          ) * 0.60;
+          Number(tool.compatibility || 0) * 0.82 +
+          calculatePrimaryRoleFit(tool, dominantRole) * 0.18;
 
 
         if (
@@ -3498,10 +3528,9 @@
                   ),
 
                 businessScore:
-                  round(
-                    business.total,
-                    1
-                  ),
+                  business.total == null
+                    ? null
+                    : round(business.total, 1),
 
                 business:
                   business,
@@ -4719,145 +4748,48 @@
   }
 
 
-  function calculateBusinessScore(
-    tool
-  ) {
-
-    const raw = {
-
-      commission:
-        normalizeScore(
-          valueFromTool(
-            tool,
-            [
-              "commission",
-              "affiliateCommission",
-              "commissionScore"
-            ],
-            60
-          ),
-          60
-        ),
-
-      recurring:
-        normalizeScore(
-          valueFromTool(
-            tool,
-            [
-              "recurring",
-              "recurringScore",
-              "recurringCommission"
-            ],
-            60
-          ),
-          60
-        ),
-
-      conversion:
-        normalizeScore(
-          valueFromTool(
-            tool,
-            [
-              "conversion",
-              "conversionScore"
-            ],
-            65
-          ),
-          65
-        ),
-
-      productPrice:
-        normalizeScore(
-          valueFromTool(
-            tool,
-            [
-              "productPrice",
-              "productPriceScore"
-            ],
-            60
-          ),
-          60
-        ),
-
-      attribution:
-        normalizeScore(
-          valueFromTool(
-            tool,
-            [
-              "attribution",
-              "attributionScore"
-            ],
-            65
-          ),
-          65
-        ),
-
-      marketSize:
-        normalizeScore(
-          valueFromTool(
-            tool,
-            [
-              "marketSize",
-              "marketSizeScore"
-            ],
-            70
-          ),
-          70
-        ),
-
-      reliability:
-        normalizeScore(
-          valueFromTool(
-            tool,
-            [
-              "reliability",
-              "reliabilityScore"
-            ],
-            75
-          ),
-          75
-        )
+  function calculateBusinessScore(tool) {
+    /*
+      Commercial attractiveness is a separate internal assessment.
+      Missing partner data is UNKNOWN, not an assumed score.
+      It never participates in customer-fit ranking.
+    */
+    const aliases = {
+      commission:["commission","affiliateCommission","commissionScore"],
+      recurring:["recurring","recurringScore","recurringCommission"],
+      conversion:["conversion","conversionScore"],
+      productPrice:["productPrice","productPriceScore"],
+      attribution:["attribution","attributionScore"],
+      marketSize:["marketSize","marketSizeScore"],
+      reliability:["reliability","reliabilityScore"]
     };
+    const weights = CONFIG.BUSINESS_WEIGHTS;
+    const components = {};
+    const missing = [];
+    let observedWeight = 0;
+    let weightedTotal = 0;
+    let totalWeight = 0;
 
-
-    const W =
-      CONFIG.BUSINESS_WEIGHTS;
-
-
-    let totalWeight =
-      0;
-
-
-    let total =
-      0;
-
-
-    Object.keys(
-      W
-    ).forEach(
-      function (key) {
-
-        totalWeight +=
-          W[key];
-
-
-        total +=
-          raw[key] *
-          W[key];
+    Object.keys(weights).forEach(function(key) {
+      totalWeight += weights[key];
+      const value = valueFromTool(tool, aliases[key], null);
+      if (value === null || value === undefined || value === "") {
+        missing.push(key);
+        return;
       }
-    );
-
+      const score = normalizeScore(value, 0);
+      components[key] = score;
+      observedWeight += weights[key];
+      weightedTotal += score * weights[key];
+    });
 
     return {
-
-      total:
-        totalWeight
-          ? total /
-            totalWeight
-          : 0,
-
-      components:
-        raw
+      total: observedWeight ? weightedTotal / observedWeight : null,
+      components: components,
+      evaluatedComponents: Object.keys(components),
+      missingComponents: missing,
+      dataCoverage: totalWeight ? Math.round((observedWeight / totalWeight) * 100) : 0,
+      dataReady: observedWeight === totalWeight
     };
   }
 
@@ -4948,26 +4880,6 @@
     }
 
 
-    if (
-      needInterpretation.preferredToolId &&
-      Array.isArray(rankedTools) &&
-      rankedTools.length
-    ) {
-      rankedTools.forEach(function(tool) {
-        if (String(tool.id || "") === String(needInterpretation.preferredToolId)) {
-          tool.rankingScore = round(Number(tool.rankingScore || 0) + 18, 1);
-          tool.solutionPreferred = true;
-        }
-      });
-
-      rankedTools.sort(function(a,b){
-        if (b.rankingScore !== a.rankingScore) return b.rankingScore-a.rankingScore;
-        return Number(b.compatibility||0)-Number(a.compatibility||0);
-      });
-    }
-
-
-
     let stack =
       buildStack(
         rankedTools,
@@ -4976,72 +4888,25 @@
         dominantRole
       );
 
-    const preferredSolution =
-      needInterpretation.preferredToolId
-        ? rankedTools.find(function(tool){
-            return String(tool.id || "") === String(needInterpretation.preferredToolId);
-          })
-        : null;
+    /*
+      The primary recommendation is the highest user-fit result.
+      Stack building may add complementary tools, but cannot replace
+      the best-ranked primary with a preselected or commercial choice.
+    */
+    const primaryTool =
+      rankedTools[0] ||
+      choosePrimary(rankedTools, dominantRole) ||
+      null;
 
-    if (preferredSolution) {
-      stack = stack.filter(function(tool){
-        return String(tool.id || "") !== String(preferredSolution.id || "");
+    if (primaryTool) {
+      stack = stack.filter(function(tool) {
+        return String(tool.id || "") !== String(primaryTool.id || "");
       });
-      stack.unshift(preferredSolution);
-
+      stack.unshift(primaryTool);
       if (stack.length > CONFIG.MAX_STACK_TOOLS) {
         stack.length = CONFIG.MAX_STACK_TOOLS;
       }
     }
-
-
-    const primaryTool =
-      (preferredSolution || stack[0]) ||
-
-      choosePrimary(
-        rankedTools,
-        dominantRole
-      ) ||
-
-      rankedTools[0] ||
-
-      null;
-
-
-    /*
-      Se buildStack
-      non ha inserito il Primary,
-      lo aggiungiamo comunque.
-    */
-
-    if (
-      primaryTool &&
-      !stack.some(
-        function (x) {
-
-          return (
-            x.id ===
-            primaryTool.id
-          );
-        }
-      )
-    ) {
-
-      stack.unshift(
-        primaryTool
-      );
-
-
-      if (
-        stack.length >
-        CONFIG.MAX_STACK_TOOLS
-      ) {
-
-        stack.length =
-          CONFIG.MAX_STACK_TOOLS;
-      }
-    }
-
 
     stack.forEach(
       function (
