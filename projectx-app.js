@@ -39,7 +39,10 @@
   function toolName(tool){ return String(tool && (tool.name || tool.id) || "Software"); }
   function toolDescription(tool){ return String(tool && tool.description || "Strumento compatibile con una parte delle esigenze indicate."); }
   function primaryOf(result){
-    return result && (result.primaryTool || result.primary || (result.rankedTools && result.rankedTools[0])) || null;
+    if (!result) return null;
+    var need=result.needInterpretation||{};
+    if (need.id==="generic-productivity" || Number(need.confidence||0)<55) return null;
+    return result.primaryTool || result.primary || (result.rankedTools && result.rankedTools[0]) || null;
   }
   function scoreOf(tool){
     return Math.max(0,Math.min(100,Math.round(Number(tool && (tool.compatibility != null ? tool.compatibility : tool.score) || 0))));
@@ -410,11 +413,6 @@
     $("decisionMount").innerHTML="";
     $("executionMount").innerHTML="";
     $("detailMount").innerHTML="";
-    if(!tool){
-      $("resultSummary").textContent="Non ho trovato una soluzione attendibile nel catalogo attuale.";
-      $("clarifyMount").innerHTML='<section class="clarify-card"><span class="overline">DIAGNOSI INCOMPLETA</span><h2>Mi serve un dettaglio in più.</h2><p>Descrivi il passaggio concreto che vuoi migliorare, ad esempio cosa ricevi, cosa fai e quale risultato deve uscire.</p><button class="button button-primary" type="button" id="returnToCase">Modifica la descrizione →</button></section>';
-      return;
-    }
     if(need.id==="generic-productivity" || Number(need.confidence||0)<55){
       if(state.refineCount<2){
         $("resultSummary").textContent="La descrizione è ancora ampia. Prima di proporti un marchio, preciso con te il processo da migliorare.";
@@ -429,6 +427,11 @@
             '<button class="button button-primary" type="button" id="returnToCase">Rivedi il problema →</button>'+
           '</section>';
       }
+      return;
+    }
+    if(!tool){
+      $("resultSummary").textContent="Non ho trovato una soluzione attendibile nel catalogo attuale.";
+      $("clarifyMount").innerHTML='<section class="clarify-card"><span class="overline">DIAGNOSI INCOMPLETA</span><h2>Mi serve un dettaglio in più.</h2><p>Descrivi il passaggio concreto che vuoi migliorare, ad esempio cosa ricevi, cosa fai e quale risultato deve uscire.</p><button class="button button-primary" type="button" id="returnToCase">Modifica la descrizione →</button></section>';
       return;
     }
     var label=need.label ? "Ho letto il problema come: "+need.label.toLowerCase()+". " : "";
