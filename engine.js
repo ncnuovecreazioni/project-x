@@ -78,6 +78,9 @@
     "accounting",
     "support",
     "website",
+    "emailOps",
+    "seo",
+    "social",
     "ai"
   ];
 
@@ -98,6 +101,9 @@
     accounting: "Contabilità e fatture",
     support: "Assistenza clienti",
     website: "Siti web",
+    emailOps: "Gestione operativa delle email",
+    seo: "SEO e posizionamento",
+    social: "Contenuti e social media",
     ai: "AI"
   };
 
@@ -143,10 +149,10 @@
 
       needs: {
         marketing: 1,
-        email: 0.8,
-        automation: 0.65,
-        ecommerce: 0.45,
-        ai: 0.3
+        email: 0.3,
+        automation: 0.3,
+        ecommerce: 0.15,
+        ai: 0.2
       },
 
       keywords: [
@@ -154,12 +160,10 @@
         "campagne",
         "ads",
         "advertising",
-        "social",
-        "seo",
-        "content",
         "newsletter",
         "acquisizione",
-        "brand"
+        "brand",
+        "campagna pubblicitaria"
       ]
     },
 
@@ -186,6 +190,27 @@
         "lavori",
         "commesse"
       ]
+    },
+
+
+    emailOperations: {
+      label: "Email operative e smistamento",
+      needs: { emailOps: 1, automation: 0.5, email: 0.15, documents: 0.1 },
+      keywords: ["email","e-mail","mail","posta","inbox","casella","smistare","filtrare","posta in arrivo"]
+    },
+
+
+    seo: {
+      label: "SEO e posizionamento",
+      needs: { seo: 1, marketing: 0.25, excel: 0.1 },
+      keywords: ["seo","posizionamento su google","parole chiave","keyword research","ottimizzazione seo","traffico organico","link building"]
+    },
+
+
+    social: {
+      label: "Social e contenuti",
+      needs: { social: 1, marketing: 0.35, documents: 0.15 },
+      keywords: ["social","social media","gestire i social","pianificare post","contenuti social","post social"]
     },
 
 
@@ -297,10 +322,10 @@
 
       needs: {
         ecommerce: 1,
-        marketing: 0.7,
-        email: 0.55,
-        automation: 0.55,
-        sales: 0.45
+        sales: 0.3,
+        automation: 0.2,
+        marketing: 0.1,
+        email: 0.05
       },
 
       keywords: [
@@ -308,6 +333,7 @@
         "ecommerce",
         "shop",
         "negozio online",
+        "vendere online",
         "prodotti",
         "ordini",
         "carrello",
@@ -404,14 +430,16 @@
     { id:"form-collection", label:"Raccolta dati con moduli", summary:"Raccogliere richieste e dati in modo ordinato invece di copiarli manualmente.", keywords:["modulo","moduli","form","forms","questionario","iscrizioni","raccolta dati","formulario"], profile:{documents:54,automation:72,excel:64}, preferredToolId:"jotform" },
     { id:"esignature", label:"Firma elettronica", summary:"Inviare, firmare e tracciare documenti senza passaggi cartacei.", keywords:["firmare","firma elettronica","firma digitale","firmare documenti","firme","sign"], profile:{documents:96,automation:58}, preferredToolId:"docusign" },
     { id:"scheduling", label:"Prenotazioni e agenda", summary:"Lasciare che le persone prenotino in autonomia scegliendo gli orari disponibili.", keywords:["appuntamento online","appuntamenti online","prenotazione","prenotazioni","prenotare","prenota","agenda","disponibilita","calendario condiviso","booking","scheduling"], profile:{appointments:100,automation:70,email:35}, preferredToolId:"" },
-    { id:"email-management", label:"Gestione delle email", summary:"Ridurre il tempo perso a leggere, smistare e seguire le email.", keywords:["email","e-mail","mail","posta","inbox","casella","smistare le email","smistare email","filtrare le email","classificare le email","gestire le email","rispondere alle email","posta elettronica","posta in arrivo","risposte automatiche","programmare le risposte"], profile:{email:100,automation:82,followup:48}, preferredToolId:"" },
+    { id:"email-management", label:"Gestione operativa delle email", summary:"Smistare, classificare e gestire le email in ingresso e automatizzare le risposte operative.", keywords:["email","e-mail","mail","posta","inbox","casella","smistare le email","smistare email","filtrare le email","classificare le email","gestire le email","rispondere alle email","posta elettronica","posta in arrivo","risposte automatiche","programmare le risposte"], profile:{emailOps:100,automation:82,email:35,followup:35}, preferredToolId:"" },
     { id:"repetitive-automation", label:"Automazione del lavoro ripetitivo", summary:"Eliminare passaggi manuali che vengono ripetuti spesso.", keywords:["ripetitivo","ripetitive","ripetutamente","manuale","manualmente","copia","incolla","copio","incollo","ogni giorno","ogni settimana","perdo tempo","perdo ore","sempre le stesse"], profile:{automation:98,ai:60}, preferredToolId:"power-automate" },
     { id:"excel-data", label:"Lavoro con Excel e dati", summary:"Semplificare attività, dati, report e passaggi ripetitivi in Excel.", keywords:["excel","foglio","fogli","tabella","tabelle","celle","report","dashboard","dati","numeri","csv"], profile:{excel:96,automation:72,ai:42}, preferredToolId:"power-automate" },
     { id:"clients-sales", label:"Gestione di clienti e vendite", summary:"Tenere sotto controllo clienti, lead, richieste e follow-up.", keywords:["cliente","clienti","contatto","contatti","lead","commerciale","vendite","vendita","pipeline","follow up","follow-up","richiamare","ricontattare"], profile:{crm:96,sales:88,followup:86,automation:62}, preferredToolId:"hubspot" },
     { id:"quotes", label:"Preventivi e offerte", summary:"Ridurre il lavoro necessario per creare e seguire preventivi e offerte.", keywords:["preventivo","preventivi","offerta","offerte","quotazione","quotazioni"], profile:{quotes:98,sales:72,automation:58}, preferredToolId:"hubspot" },
     { id:"projects", label:"Organizzazione di attività e progetti", summary:"Tenere sotto controllo attività, scadenze e lavori senza perdersi passaggi.", keywords:["progetto","progetti","task","commessa","commesse","lavori","workflow","team","scadenze progetto","scadenze dei progetti"], profile:{projects:94,automation:60,documents:46}, preferredToolId:"" },
     { id:"documents", label:"Gestione documenti", summary:"Centralizzare documenti, contratti e archivi e trovare tutto più facilmente.", keywords:["documenti","documento","contratti","contratto","firma","firme","archivio","archivi","pdf"], profile:{documents:94,automation:58}, preferredToolId:"microsoft-365" },
-    { id:"marketing", label:"Marketing e acquisizione clienti", summary:"Organizzare campagne, contenuti, SEO e attività di marketing in modo più efficace.", keywords:["marketing","campagna","campagne","newsletter","social","social media","gestire i social","pianificare post","contenuti social","post social","seo","posizionamento su google","parole chiave","keyword research","ottimizzazione seo","traffico organico","link building","ads","advertising","contenuti","content"], profile:{marketing:100,email:68,automation:58}, preferredToolId:"" },
+    { id:"marketing", label:"Marketing e acquisizione clienti", summary:"Organizzare campagne, newsletter e attività di acquisizione clienti in modo più efficace.", keywords:["marketing","campagna","campagne","newsletter","ads","advertising","acquisizione","brand","contenuti","content"], profile:{marketing:100,email:58,automation:45}, preferredToolId:"" },
+    { id:"seo", label:"SEO e posizionamento sui motori di ricerca", summary:"Migliorare la visibilità organica, analizzare parole chiave e monitorare i concorrenti.", keywords:["seo","posizionamento su google","parole chiave","keyword research","ottimizzazione seo","traffico organico","link building"], profile:{seo:100,marketing:42,excel:22}, preferredToolId:"" },
+    { id:"social-content", label:"Pianificazione di contenuti e social media", summary:"Creare, organizzare e programmare contenuti per i canali social.", keywords:["social","social media","gestire i social","pianificare post","contenuti social","post social"], profile:{social:100,marketing:48,documents:28}, preferredToolId:"" },
     { id:"accounting", label:"Contabilità, fatture e pagamenti", summary:"Gestire fatturazione, contabilità, incassi e scadenze amministrative con meno lavoro manuale.", keywords:["fattura","fatture","fatturazione","contabilità","contabilita","contabile","pagamenti","incassi","sollecito pagamento","solleciti","prima nota","gestionale contabile","billing"], profile:{accounting:100,quotes:72,documents:68,excel:55,automation:45}, preferredToolId:"" },
     { id:"support", label:"Assistenza e richieste dei clienti", summary:"Organizzare ticket, richieste di assistenza e risposte ai clienti senza perdere segnalazioni.", keywords:["assistenza","supporto","supporto clienti","assistenza clienti","ticket","help desk","helpdesk","customer support","richieste di supporto"], profile:{support:100,crm:64,email:56,followup:62,automation:50}, preferredToolId:"" },
     { id:"website", label:"Creazione di siti web e landing page", summary:"Creare o migliorare un sito, una pagina web o una landing page per presentare un'attività e acquisire contatti.", keywords:["sito web","sito internet","creare un sito","creare siti","realizzare un sito","landing page","pagina web","website","web design"], profile:{website:100,marketing:62,ecommerce:38,documents:12}, preferredToolId:"" },
