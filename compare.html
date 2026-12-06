@@ -40,7 +40,7 @@ function card(t,label){
  var href=r?('/api/affiliate?tool='+encodeURIComponent(toolId(t))+'&source=compare'):'';
  var fitValue=fit(t), average=avgNeeds(t), fitMarkup='';
  if(fitValue!==null){
-   fitMarkup='<div class="metric"><span>Compatibilità con il tuo caso</span><b>'+fitValue+'%</b></div>'+
+   fitMarkup='<div class="metric"><span>Aderenza al tuo caso</span><b>'+fitValue+'%</b></div>'+
      '<div class="bar"><i style="width:'+fitValue+'%"></i></div>';
  }else{
    fitMarkup='<div class="metric"><span>Compatibilità con il tuo caso</span><b>Non calcolata</b></div>'+
