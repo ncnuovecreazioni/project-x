@@ -402,11 +402,14 @@
     var tool=primaryOf(result);
     var need=result.needInterpretation||{};
     var answers=state.answers||collectAnswers();
+    var recommendationReady=!!tool && need.id!=="generic-productivity" && Number(need.confidence||0)>=55;
+    $("resultsActions").hidden=!recommendationReady;
+    $("resultsFootnote").hidden=!recommendationReady;
+    $("reportProLink").hidden=!recommendationReady;
     $("clarifyMount").innerHTML="";
     $("decisionMount").innerHTML="";
     $("executionMount").innerHTML="";
     $("detailMount").innerHTML="";
-    $("reportProLink").hidden = !tool;
     if(!tool){
       $("resultSummary").textContent="Non ho trovato una soluzione attendibile nel catalogo attuale.";
       $("clarifyMount").innerHTML='<section class="clarify-card"><span class="overline">DIAGNOSI INCOMPLETA</span><h2>Mi serve un dettaglio in più.</h2><p>Descrivi il passaggio concreto che vuoi migliorare, ad esempio cosa ricevi, cosa fai e quale risultato deve uscire.</p><button class="button button-primary" type="button" id="returnToCase">Modifica la descrizione →</button></section>';
