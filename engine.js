@@ -1,6 +1,6 @@
 /* =========================================================
    PROJECT-X — SOFTWARE DECISION ENGINE
-   Versione 1.4.1 USER-FIRST
+   Versione 1.5.0 USER-FIRST
    ========================================================= */
 
 (function () {
@@ -11,7 +11,7 @@
      ========================================================= */
 
   const CONFIG = {
-    VERSION: "1.4.1",
+    VERSION: "1.5.0",
 
     MAX_STACK_TOOLS: 4,
 
