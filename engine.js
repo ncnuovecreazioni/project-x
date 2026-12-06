@@ -4844,7 +4844,7 @@
         id:tool.id,
         name:tool.name,
         category:tool.category || "",
-        score:round(assessment.total, 1),
+        score:assessment.total === null ? null : round(assessment.total, 1),
         dataCoverage:assessment.dataCoverage,
         status:assessment.status,
         verifiedProgram:Boolean(program.verified),
