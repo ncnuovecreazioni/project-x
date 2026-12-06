@@ -14,7 +14,7 @@ const SOFTWARE_DATABASE = [
         needs: {
             crm: 5, automation: 8, email: 9, followup: 8, sales: 9,
             quotes: 2, excel: 1, marketing: 10, projects: 2,
-            documents: 3, appointments: 4, ecommerce: 7, ai: 4
+            documents: 3, appointments: 4, ecommerce: 7, ai: 4, emailOps: 2, seo: 1
         },
         team: ["Solo io", "2–5", "6–20"],
         tech: ["Base", "Medio"],
@@ -32,7 +32,7 @@ const SOFTWARE_DATABASE = [
         needs: {
             crm: 5, automation: 9, email: 10, followup: 9, sales: 7,
             quotes: 1, excel: 2, marketing: 10, projects: 1,
-            documents: 1, appointments: 5, ecommerce: 6, ai: 5
+            documents: 1, appointments: 5, ecommerce: 6, ai: 5, emailOps: 2, seo: 2
         },
         team: ["Solo io", "2–5", "6–20", "21–50"],
         tech: ["Base", "Medio", "Avanzato"],
@@ -50,7 +50,7 @@ const SOFTWARE_DATABASE = [
         needs: {
             crm: 5, automation: 8, email: 10, followup: 8, sales: 6,
             quotes: 1, excel: 3, marketing: 10, projects: 1,
-            documents: 1, appointments: 3, ecommerce: 7, ai: 6
+            documents: 1, appointments: 3, ecommerce: 7, ai: 6, emailOps: 2, seo: 1
         },
         team: ["Solo io", "2–5", "6–20", "21–50", "50+"],
         tech: ["Base", "Medio", "Avanzato"],
@@ -68,7 +68,7 @@ const SOFTWARE_DATABASE = [
         needs: {
             crm: 7, automation: 10, email: 10, followup: 10, sales: 9,
             quotes: 1, excel: 3, marketing: 10, projects: 1,
-            documents: 1, appointments: 2, ecommerce: 10, ai: 8
+            documents: 1, appointments: 2, ecommerce: 10, ai: 8, emailOps: 2, seo: 1
         },
         team: ["Solo io", "2–5", "6–20", "21–50", "50+"],
         tech: ["Medio", "Avanzato"],
@@ -86,7 +86,7 @@ const SOFTWARE_DATABASE = [
         needs: {
             crm: 5, automation: 9, email: 10, followup: 9, sales: 8,
             quotes: 1, excel: 2, marketing: 10, projects: 1,
-            documents: 1, appointments: 1, ecommerce: 10, ai: 6
+            documents: 1, appointments: 1, ecommerce: 10, ai: 6, emailOps: 2
         },
         team: ["Solo io", "2–5", "6–20", "21–50"],
         tech: ["Base", "Medio"],
@@ -109,7 +109,7 @@ const SOFTWARE_DATABASE = [
         needs: {
             crm: 9, automation: 10, email: 10, followup: 10, sales: 8,
             quotes: 3, excel: 2, marketing: 10, projects: 2,
-            documents: 2, appointments: 6, ecommerce: 7, ai: 7
+            documents: 2, appointments: 6, ecommerce: 7, ai: 7, emailOps: 3, seo: 1
         },
         team: ["2–5", "6–20", "21–50", "50+"],
         tech: ["Medio", "Avanzato"],
@@ -276,7 +276,7 @@ const SOFTWARE_DATABASE = [
         needs: {
             crm: 6, automation: 10, email: 7, followup: 7, sales: 5,
             quotes: 4, excel: 9, marketing: 7, projects: 7,
-            documents: 8, appointments: 7, ecommerce: 7, ai: 9
+            documents: 8, appointments: 7, ecommerce: 7, ai: 9, emailOps: 8
         },
         team: ["Solo io", "2–5", "6–20", "21–50", "50+"],
         tech: ["Medio", "Avanzato"],
@@ -294,7 +294,7 @@ const SOFTWARE_DATABASE = [
         needs: {
             crm: 6, automation: 10, email: 8, followup: 8, sales: 5,
             quotes: 5, excel: 9, marketing: 8, projects: 7,
-            documents: 8, appointments: 8, ecommerce: 8, ai: 9
+            documents: 8, appointments: 8, ecommerce: 8, ai: 9, emailOps: 8
         },
         team: ["Solo io", "2–5", "6–20", "21–50", "50+"],
         tech: ["Base", "Medio", "Avanzato"],
@@ -312,7 +312,7 @@ const SOFTWARE_DATABASE = [
         needs: {
             crm: 6, automation: 10, email: 9, followup: 8, sales: 5,
             quotes: 6, excel: 10, marketing: 5, projects: 8,
-            documents: 10, appointments: 8, ecommerce: 5, ai: 9
+            documents: 10, appointments: 8, ecommerce: 5, ai: 9, emailOps: 10
         },
         team: ["Solo io", "2–5", "6–20", "21–50", "50+"],
         tech: ["Medio", "Avanzato"],
@@ -330,7 +330,7 @@ const SOFTWARE_DATABASE = [
         needs: {
             crm: 7, automation: 10, email: 8, followup: 7, sales: 5,
             quotes: 6, excel: 7, marketing: 7, projects: 7,
-            documents: 8, appointments: 7, ecommerce: 8, ai: 10
+            documents: 8, appointments: 7, ecommerce: 8, ai: 10, emailOps: 8
         },
         team: ["Solo io", "2–5", "6–20", "21–50", "50+"],
         tech: ["Avanzato"],
@@ -353,7 +353,7 @@ const SOFTWARE_DATABASE = [
         needs: {
             crm: 8, automation: 8, email: 5, followup: 7, sales: 7,
             quotes: 5, excel: 8, marketing: 6, projects: 10,
-            documents: 7, appointments: 6, ecommerce: 3, ai: 7
+            documents: 7, appointments: 6, ecommerce: 3, ai: 7, social: 3
         },
         team: ["2–5", "6–20", "21–50", "50+"],
         tech: ["Base", "Medio", "Avanzato"],
@@ -425,7 +425,7 @@ const SOFTWARE_DATABASE = [
         needs: {
             crm: 6, automation: 7, email: 3, followup: 5, sales: 4,
             quotes: 4, excel: 7, marketing: 5, projects: 9,
-            documents: 10, appointments: 3, ecommerce: 2, ai: 10
+            documents: 10, appointments: 3, ecommerce: 2, ai: 10, social: 4
         },
         team: ["Solo io", "2–5", "6–20", "21–50", "50+"],
         tech: ["Base", "Medio", "Avanzato"],
@@ -484,7 +484,7 @@ const SOFTWARE_DATABASE = [
         needs: {
             crm: 7, automation: 9, email: 10, followup: 9, sales: 7,
             quotes: 2, excel: 3, marketing: 9, projects: 1,
-            documents: 1, appointments: 6, ecommerce: 7, ai: 6
+            documents: 1, appointments: 6, ecommerce: 7, ai: 6, emailOps: 2
         },
         team: ["Solo io", "2–5", "6–20", "21–50"],
         tech: ["Base", "Medio", "Avanzato"],
@@ -502,7 +502,7 @@ const SOFTWARE_DATABASE = [
         needs: {
             crm: 4, automation: 8, email: 10, followup: 9, sales: 7,
             quotes: 1, excel: 1, marketing: 9, projects: 1,
-            documents: 1, appointments: 2, ecommerce: 7, ai: 5
+            documents: 1, appointments: 2, ecommerce: 7, ai: 5, emailOps: 2
         },
         team: ["Solo io", "2–5"],
         tech: ["Base", "Medio"],
@@ -538,7 +538,7 @@ const SOFTWARE_DATABASE = [
         needs: {
             crm: 7, automation: 10, email: 10, followup: 10, sales: 8,
             quotes: 1, excel: 2, marketing: 10, projects: 1,
-            documents: 1, appointments: 1, ecommerce: 10, ai: 6
+            documents: 1, appointments: 1, ecommerce: 10, ai: 6, emailOps: 2
         },
         team: ["Solo io", "2–5", "6–20", "21–50"],
         tech: ["Medio", "Avanzato"],
@@ -561,7 +561,7 @@ const SOFTWARE_DATABASE = [
         needs: {
             crm: 1, automation: 3, email: 2, followup: 2, sales: 5,
             quotes: 1, excel: 4, marketing: 10, projects: 6,
-            documents: 2, appointments: 1, ecommerce: 6, ai: 7
+            documents: 2, appointments: 1, ecommerce: 6, ai: 7, seo: 10, social: 1
         },
         team: ["Solo io", "2–5", "6–20", "21–50", "50+"],
         tech: ["Medio", "Avanzato"],
@@ -579,7 +579,7 @@ const SOFTWARE_DATABASE = [
         needs: {
             crm: 1, automation: 2, email: 1, followup: 1, sales: 5,
             quotes: 1, excel: 5, marketing: 10, projects: 5,
-            documents: 2, appointments: 1, ecommerce: 6, ai: 6
+            documents: 2, appointments: 1, ecommerce: 6, ai: 6, seo: 10, social: 1
         },
         team: ["Solo io", "2–5", "6–20", "21–50", "50+"],
         tech: ["Medio", "Avanzato"],
@@ -597,7 +597,7 @@ const SOFTWARE_DATABASE = [
         needs: {
             crm: 1, automation: 2, email: 1, followup: 1, sales: 4,
             quotes: 1, excel: 5, marketing: 10, projects: 5,
-            documents: 2, appointments: 1, ecommerce: 5, ai: 6
+            documents: 2, appointments: 1, ecommerce: 5, ai: 6, seo: 10, social: 1
         },
         team: ["Solo io", "2–5", "6–20", "21–50"],
         tech: ["Medio", "Avanzato"],
@@ -815,7 +815,7 @@ const SOFTWARE_DATABASE = [
         needs: {
             crm: 5, automation: 8, email: 10, followup: 7, sales: 5,
             quotes: 7, excel: 10, marketing: 4, projects: 7,
-            documents: 10, appointments: 9, ecommerce: 2, ai: 8
+            documents: 10, appointments: 9, ecommerce: 2, ai: 8, emailOps: 8
         },
         team: ["Solo io", "2–5", "6–20", "21–50", "50+"],
         tech: ["Base", "Medio", "Avanzato"],
@@ -833,7 +833,7 @@ const SOFTWARE_DATABASE = [
         needs: {
             crm: 4, automation: 8, email: 10, followup: 7, sales: 4,
             quotes: 6, excel: 9, marketing: 4, projects: 6,
-            documents: 10, appointments: 9, ecommerce: 2, ai: 8
+            documents: 10, appointments: 9, ecommerce: 2, ai: 8, emailOps: 7
         },
         team: ["Solo io", "2–5", "6–20", "21–50", "50+"],
         tech: ["Base", "Medio", "Avanzato"],
@@ -951,7 +951,7 @@ const SOFTWARE_DATABASE = [
         needs: {
             crm: 1, automation: 3, email: 4, followup: 2, sales: 4,
             quotes: 4, excel: 2, marketing: 10, projects: 5,
-            documents: 7, appointments: 1, ecommerce: 5, ai: 8
+            documents: 7, appointments: 1, ecommerce: 5, ai: 8, seo: 4, social: 10
         },
         team: ["Solo io", "2–5", "6–20", "21–50", "50+"],
         tech: ["Base", "Medio"],
