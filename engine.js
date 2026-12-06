@@ -1,6 +1,6 @@
 /* =========================================================
    PROJECT-X — SOFTWARE DECISION ENGINE
-   Versione 1.5.0 USER-FIRST
+   Versione 1.6.0 USER-FIRST
    ========================================================= */
 
 (function () {
@@ -11,7 +11,7 @@
      ========================================================= */
 
   const CONFIG = {
-    VERSION: "1.5.0",
+    VERSION: "1.6.0",
 
     MAX_STACK_TOOLS: 4,
 
@@ -3063,8 +3063,19 @@
 
     /* Enterprise suites are strong when the organisation asks for them.
        When team size is unknown, avoid making them the default for a small operator. */
-    if (role && role.key === "crmSales" && category.includes("enterprise") && !team) {
-      fit -= 16;
+    if (role && role.key === "crmSales") {
+      const supportedTeams = (tool.team || []).map(normalizeTeamBucket);
+      if (!team && !supportedTeams.includes("solo")) {
+        /* Do not assume a two-person sales team when the user has not told us. */
+        fit -= 7;
+      }
+      if (!team && category.includes("enterprise")) {
+        fit -= 16;
+      } else if (category.includes("enterprise") && ["2–5","6–20"].includes(normalizeTeamBucket(team))) {
+        fit -= 9;
+      } else if (category.includes("enterprise") && normalizeTeamBucket(team) === "21–50") {
+        fit -= 4;
+      }
     }
 
     return clamp(fit, 0, 100);
