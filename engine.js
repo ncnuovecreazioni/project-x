@@ -403,14 +403,12 @@
       intent.keywords.forEach(function(keyword) {
         const key = normalizeText(keyword);
         if (!key || matched.indexOf(key) >= 0) return;
-        /* Match whole words/phrases, not accidental substrings. */
-        const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, "\\      const matched = [];
-      let score = 0;
-      intent.keywords.forEach(function(keyword) {
-        const key = normalizeText(keyword);
-        if (!key || text.indexOf(key) < 0 || matched.indexOf(key) >= 0) return;
+        /* Match complete words/phrases, not accidental substrings. */
+        const paddedText = " " + text + " ";
+        if (paddedText.indexOf(" " + key + " ") < 0) return;
         matched.push(key);
-        score += key.length >= 12 ? 3 : key.length >= 7 ? 2 : 1;
+        const phraseBonus = key.indexOf(" ") >= 0 ? 2 : 0;
+        score += (key.length >= 12 ? 3 : key.length >= 7 ? 2 : 1) + phraseBonus;
       });
       if (matched.length && score >= 2) {
         matches.push({ intent:intent, score:score, matchedKeywords:matched });
