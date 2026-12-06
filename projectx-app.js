@@ -465,7 +465,15 @@
       renderResults(state.result);
       setView("results");
       var chosen=primaryOf(state.result);
-      track("analysis_complete",{primary:toolName(chosen),compatibility:scoreOf(chosen),refined:state.refineCount>0});
+      if(chosen){
+        track("analysis_complete",{primary:toolName(chosen),fit:scoreOf(chosen),refined:state.refineCount>0});
+      }else{
+        track("analysis_needs_clarification",{
+          diagnosis:state.result.needInterpretation&&state.result.needInterpretation.id||"unclassified",
+          confidence:state.result.needInterpretation&&state.result.needInterpretation.confidence||0,
+          refined:state.refineCount>0
+        });
+      }
     }catch(error){
       console.error("[PROJECT-X] analysis error",error);
       setView("home");
@@ -495,12 +503,12 @@
       "PROJECT-X — DECISIONE",
       "Problema: "+(answers.painPoint||"—"),
       "Scelta principale: "+toolName(tool),
-      "Compatibilità stimata: "+scoreOf(tool)+"%",
+      "Aderenza al bisogno: "+scoreOf(tool)+"%",
       "Categoria: "+(tool.category||"—"),
       "Strumenti già utilizzati: "+((answers.existingTools||[]).join(", ")||"Non indicati"),
       "Budget dichiarato: "+(answers.budget||"Non indicato"),
       "Prossimo passo: configurare un solo processo, testarlo su casi reali e misurare tempo, errori e passaggi manuali.",
-      "Nota: il punteggio misura la compatibilità stimata con i dati inseriti. Le commissioni commerciali non incidono sulla graduatoria."
+      "Nota: la percentuale misura l’aderenza stimata al bisogno descritto. Le commissioni commerciali non incidono sulla graduatoria."
     ].join("\n");
   }
   async function copyDecision(){
