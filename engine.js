@@ -4735,10 +4735,14 @@
 
   function calculateBusinessScore(tool) {
     /*
-      Commercial attractiveness is a separate internal assessment.
-      Missing partner data is UNKNOWN, not an assumed score.
-      It never participates in customer-fit ranking.
+      Internal partner economics are evaluated separately from customer fit.
+      Registry facts are used only where published; unknown conversion, price,
+      market and product-reliability data remain unknown.
     */
+    const registry = typeof window !== "undefined"
+      ? (window.ProjectXAffiliateRegistry || {})
+      : {};
+    const program = registry[String(tool && tool.id || "")] || null;
     const aliases = {
       commission:["commission","affiliateCommission","commissionScore"],
       recurring:["recurring","recurringScore","recurringCommission"],
@@ -4755,9 +4759,38 @@
     let weightedTotal = 0;
     let totalWeight = 0;
 
+    function explicitValue(key) {
+      return valueFromTool(tool, aliases[key], null);
+    }
+    function publishedCommissionScore() {
+      if (!program || !program.commissionLabel) return null;
+      const matches = String(program.commissionLabel).match(/\d+(?:[.,]\d+)?\s*%/g);
+      if (!matches || !matches.length) return null;
+      const values = matches.map(function(value) {
+        return Number(value.replace("%","").replace(",","."));
+      }).filter(function(value) {
+        return Number.isFinite(value) && value >= 0;
+      });
+      return values.length ? Math.min(100, Math.max.apply(null, values)) : null;
+    }
+    function registryValue(key) {
+      if (!program) return null;
+      if (key === "commission") return publishedCommissionScore();
+      if (key === "recurring" && typeof program.recurring === "boolean") {
+        return program.recurring ? 100 : 35;
+      }
+      if (key === "attribution" && Number.isFinite(Number(program.cookieDays)) && program.cookieDays !== null) {
+        return Math.min(100, Math.max(0, Number(program.cookieDays) / 180 * 100));
+      }
+      return null;
+    }
+
     Object.keys(weights).forEach(function(key) {
       totalWeight += weights[key];
-      const value = valueFromTool(tool, aliases[key], null);
+      const direct = explicitValue(key);
+      const value = direct === null || direct === undefined || direct === ""
+        ? registryValue(key)
+        : direct;
       if (value === null || value === undefined || value === "") {
         missing.push(key);
         return;
@@ -4768,16 +4801,27 @@
       weightedTotal += score * weights[key];
     });
 
+    const coverage = totalWeight ? Math.round((observedWeight / totalWeight) * 100) : 0;
     return {
       total: observedWeight ? weightedTotal / observedWeight : null,
       components: components,
       evaluatedComponents: Object.keys(components),
       missingComponents: missing,
-      dataCoverage: totalWeight ? Math.round((observedWeight / totalWeight) * 100) : 0,
-      dataReady: observedWeight === totalWeight
+      dataCoverage: coverage,
+      dataReady: observedWeight === totalWeight,
+      status: observedWeight === 0 ? "not_evaluated" : observedWeight === totalWeight ? "complete" : "partial",
+      partnerProgram: program ? {
+        verified: Boolean(program.verified),
+        commissionLabel: program.commissionLabel || "",
+        recurring: typeof program.recurring === "boolean" ? program.recurring : null,
+        durationLabel: program.durationLabel || "",
+        cookieDays: Number.isFinite(Number(program.cookieDays)) && program.cookieDays !== null ? Number(program.cookieDays) : null,
+        officialProgramUrl: program.officialProgramUrl || "",
+        sourceUrl: program.sourceUrl || ""
+      } : null,
+      note: "Punteggio commerciale preliminare: i dati mancanti non sono stimati e non influenzano la compatibilità per il cliente."
     };
   }
-
 
   /* =========================================================
      21. MAIN ANALYSIS
