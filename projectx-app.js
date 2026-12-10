@@ -552,6 +552,12 @@
     }
   }
 
+  function openImplementationGuide(){
+    var tool=primaryOf(state.result);
+    if(!tool){ showToast("Completa prima l’analisi per aprire la guida."); return; }
+    window.location.href=guideUrl(tool);
+  }
+
   function openLead(){
     $("leadModal").hidden=false;
     $("leadMessage").textContent="";
@@ -675,7 +681,7 @@
     $("editCase").addEventListener("click",editCase);
     $("newCase").addEventListener("click",startOver);
     $("copyDecision").addEventListener("click",copyDecision);
-    $("implementationBtn").addEventListener("click",openLead);
+    $("implementationBtn").addEventListener("click",openImplementationGuide);
     $("closeLead").addEventListener("click",closeLead);
     $("cancelLead").addEventListener("click",closeLead);
     $("leadModal").addEventListener("click",function(event){if(event.target===$("leadModal"))closeLead();});
