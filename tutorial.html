@@ -839,6 +839,21 @@ function renderStepVideos(data){
   grid.querySelectorAll('[data-video]').forEach(function(button){button.addEventListener('click',function(){var id=button.getAttribute('data-video');if(!/^[A-Za-z0-9_-]{11}$/.test(id))return;button.innerHTML='<iframe title="Video tutorial YouTube" src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>';button.disabled=true},{once:true})});
 }
 document.getElementById('videoLearningRefresh').addEventListener('click',function(){loadStepVideos(true)});
+function humanize(value){
+ return String(value==null?'':value)
+  .replace(/\btrigger\b/gi,'evento che fa partire il processo')
+  .replace(/\bworkflow\b/gi,'procedura automatica')
+  .replace(/\bscenario\b/gi,'automazione')
+  .replace(/\bdeal\b/gi,'opportunità commerciale')
+  .replace(/\blead\b/gi,'potenziale cliente')
+  .replace(/\bpipeline\b/gi,'fasi della vendita')
+  .replace(/\bCRM\b/g,'programma per gestire i clienti')
+  .replace(/\bmappatura\b/gi,'collegamento dei dati')
+  .replace(/\bRun once\b/gi,'Esegui una prova')
+  .replace(/\brecord\b/gi,'scheda')
+  .replace(/\bmodulo\b/gi,'passaggio')
+  .replace(/\bCTA\b/g,'pulsante');
+}
 function renderSteps(){
  var list=document.getElementById('steps');
  var step=d.steps[selected]||d.steps[0];
@@ -856,11 +871,11 @@ function renderSteps(){
   '<div class="human-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><span style="width:'+pct+'%"></span></div>'+
   '<article class="step is-current" id="passo-'+selected+'">'+
    '<div class="kicker">ADESSO OCCUPIAMOCI DI QUESTO</div>'+
-   '<h3>'+esc(title)+'</h3>'+
-   '<div class="human-instruction"><b>Che cosa devi fare</b><p>'+esc(instruction)+'</p></div>'+
-   '<div class="human-instruction"><b>In pratica</b><p>'+esc(action.replace(/^Azione:\s*/i,''))+'</p></div>'+
-   '<div class="human-instruction human-success"><b>Come capisci che è riuscito</b><p>'+esc(success.replace(/^✓\s*/,'').replace(/^Quando è fatto:\s*/i,''))+'</p></div>'+
-   '<details class="troubleStep"><summary>Non trovi questa voce o qualcosa non funziona?</summary><p>'+esc(trouble)+'</p></details>'+
+   '<h3>'+esc(humanize(title))+'</h3>'+
+   '<div class="human-instruction"><b>Che cosa devi fare</b><p>'+esc(humanize(instruction))+'</p></div>'+
+   '<div class="human-instruction"><b>In pratica</b><p>'+esc(humanize(action.replace(/^Azione:\s*/i,'')))+'</p></div>'+
+   '<div class="human-instruction human-success"><b>Come capisci che è riuscito</b><p>'+esc(humanize(success.replace(/^✓\s*/,'').replace(/^Quando è fatto:\s*/i,'')))+'</p></div>'+
+   '<details class="troubleStep"><summary>Non trovi questa voce o qualcosa non funziona?</summary><p>'+esc(humanize(trouble))+'</p></details>'+
    '<div class="human-actions">'+
     '<button type="button" id="humanPrev" '+(selected===0?'disabled':'')+'>← Indietro</button>'+
     '<button type="button" id="humanMark">'+(state[String(selected)]?'✓ Completato':'Segna come completato')+'</button>'+
