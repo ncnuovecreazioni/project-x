@@ -668,7 +668,7 @@ function loadStepVideos(force){
   if(status)status.textContent='Ricerca in corso su YouTube…';
   if(refresh)refresh.disabled=true;
   var params=new URLSearchParams({tool:tool.name,category:tool.category||"",task:step[0],action:step[2]||step[1]||"",context:(goal&&goal.scenario||d.scenario||"").slice(0,240)});
-  fetch('/api/youtube-guides?'+params.toString(),{headers:{Accept:'application/json'}})
+  fetch('/api/analyze?'+params.toString(),{headers:{Accept:'application/json'}})
     .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
     .then(function(data){if(token!==videoRequestToken)return;videoCache[key]=data;renderStepVideos(data)})
     .catch(function(){if(token!==videoRequestToken)return;renderStepVideos({videos:[],searchUrl:'https://www.youtube.com/results?search_query='+encodeURIComponent(tool.name+' '+step[0]+' tutorial italiano'),message:'La ricerca video non è riuscita. Puoi comunque aprire una ricerca mirata.'})})
