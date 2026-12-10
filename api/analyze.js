@@ -23,7 +23,7 @@
      project does not exceed Vercel Hobby's function limit.
      ======================================================= */
 function cleanVideoQuery(value, max) {
-  return String(value || "").replace(/[<>\\u0000-\\u001f]/g, " ").replace(/\\s+/g, " ").trim().slice(0, max);
+  return String(value || "").replace(/[<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
 }
 
 async function findTutorialVideos(req, res) {
