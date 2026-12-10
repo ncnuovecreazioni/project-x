@@ -55,12 +55,45 @@
   ]
 }
   </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+    {"@type":"Question","name":"PROJECT-X è davvero gratuito?","acceptedAnswer":{"@type":"Answer","text":"Sì. L'analisi, il confronto e le guide sono gratuiti. PROJECT-X può ricevere una commissione se scegli un software attraverso un collegamento affiliato idoneo."}},
+    {"@type":"Question","name":"Mi consigliate il software che paga la commissione più alta?","acceptedAnswer":{"@type":"Answer","text":"No. La compatibilità viene calcolata in base alle esigenze e ai vincoli indicati. Le commissioni non fanno parte del punteggio."}},
+    {"@type":"Question","name":"Devo essere esperto di tecnologia?","acceptedAnswer":{"@type":"Answer","text":"No. Puoi descrivere il problema con parole normali. Le guide ti accompagnano un passaggio alla volta."}},
+    {"@type":"Question","name":"PROJECT-X garantisce che il software risolverà il problema?","acceptedAnswer":{"@type":"Answer","text":"No. La raccomandazione è una valutazione basata sulle informazioni disponibili. Verifica sempre funzioni, prezzi, limiti e condizioni aggiornate sul sito del fornitore."}}
+  ]}
+  </script>
   <script src="/database.js?v=20261206e" defer></script>
   <script src="/affiliate-registry.js?v=20261206e" defer></script>
   <script src="/engine.js?v=20261206j" defer></script>
   <script src="/projectx-app.js?v=20261206k" defer></script>
   <script src="/affiliate-ui.js?v=20261211a" defer></script>
   <link rel="stylesheet" href="/projectx-experience.css?v=4">
+
+<style id="px-growth-sections">
+.growth-section,.faq-section{padding:76px 0;background:#f5f4ef;color:#172321}
+.growth-section .section-shell,.faq-section .section-shell{width:min(1120px,calc(100% - 36px));margin:auto}
+.growth-section .section-intro,.faq-section .section-intro{max-width:720px;margin-bottom:26px}
+.growth-section .section-intro h2,.faq-section .section-intro h2{color:#172321}
+.growth-section .section-intro p{color:#66716d;font-size:15px;line-height:1.7}
+.growth-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.growth-card{display:flex;flex-direction:column;min-height:230px;padding:22px;border:1px solid #e1dfd7;border-radius:17px;background:#fffefa;text-decoration:none;transition:transform .18s,border-color .18s,box-shadow .18s}
+.growth-card:hover{transform:translateY(-3px);border-color:#d6a49b;box-shadow:0 15px 34px rgba(30,40,35,.07)}
+.growth-card>span{color:#b24a3e;font-size:10px;font-weight:850;letter-spacing:.1em}
+.growth-card h3{margin:17px 0 8px;color:#1c2a27;font-size:22px;line-height:1.12;letter-spacing:-.04em}
+.growth-card p{margin:0 0 20px;color:#65716c;font-size:13px;line-height:1.65}
+.growth-card>b{display:flex;justify-content:space-between;margin-top:auto;padding-top:14px;border-top:1px solid #ece9e1;color:#a8463b;font-size:12px}
+.growth-card i{font-style:normal}
+.growth-cta{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:16px;padding:21px 23px;border-radius:16px;background:#182523;color:#fff}
+.growth-cta div{display:grid;gap:5px}.growth-cta b{font-size:16px}.growth-cta span{color:#b9c5c0;font-size:12px;line-height:1.5}
+.faq-section{padding-top:25px;background:#fffefa}
+.faq-shell{display:grid;grid-template-columns:.8fr 1.2fr;gap:45px}
+.faq-list{border-top:1px solid #e7e5df}
+.faq-list details{padding:17px 0;border-bottom:1px solid #e7e5df}
+.faq-list summary{cursor:pointer;color:#20302c;font-size:15px;font-weight:800;line-height:1.45}
+.faq-list p{max-width:680px;margin:10px 0 0;color:#65716c;font-size:13px;line-height:1.7}
+@media(max-width:760px){.growth-section,.faq-section{padding:48px 0}.growth-grid{grid-template-columns:1fr}.growth-card{min-height:0}.growth-cta{align-items:flex-start;flex-direction:column}.faq-shell{grid-template-columns:1fr;gap:12px}}
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -264,6 +297,37 @@
           <article class="method-card"><span>03</span><h3>Esecuzione</h3><p>Ti indichiamo il primo passo, il flusso da testare e le misure da controllare prima di aggiungere altro.</p></article>
         </div>
         <div class="method-bottom"><b>La regola è semplice.</b><span>Prima miglioriamo un processo. Poi, soltanto se serve, aggiungiamo tecnologia.</span></div>
+      </div>
+    </section>
+
+    <section class="growth-section" aria-labelledby="growthTitle">
+      <div class="section-shell">
+        <div class="section-intro">
+          <span class="overline">PARTI DAL TUO CASO REALE</span>
+          <h2 id="growthTitle">Meno teoria.<br>Più lavoro che funziona.</h2>
+          <p>Non sai da dove iniziare? Esplora alcuni problemi comuni, scopri cosa si può migliorare e poi lascia che PROJECT-X valuti la soluzione adatta alla tua situazione.</p>
+        </div>
+        <div class="growth-grid">
+          <a class="growth-card" href="/crm-per-pmi.html"><span>01 · CLIENTI E VENDITE</span><h3>Gestire clienti e opportunità</h3><p>Richieste sparse, preventivi da seguire e ricontatti dimenticati? Parti dal processo commerciale.</p><b>Esplora il caso <i>↗</i></b></a>
+          <a class="growth-card" href="/automazione-email-pmi.html"><span>02 · TEMPO E AUTOMAZIONI</span><h3>Ridurre le attività ripetitive</h3><p>Collega moduli, email, fogli e notifiche per evitare copia-incolla e passaggi manuali.</p><b>Esplora il caso <i>↗</i></b></a>
+          <a class="growth-card" href="/microsoft-365-automazioni-pmi.html"><span>03 · STRUMENTI ESISTENTI</span><h3>Fare di più con ciò che usi</h3><p>Prima di comprare un altro programma, verifica se puoi migliorare il lavoro con gli strumenti già disponibili.</p><b>Esplora il caso <i>↗</i></b></a>
+        </div>
+        <div class="growth-cta"><div><b>Hai un problema diverso?</b><span>Descrivilo con parole tue. Non serve sapere quale software ti occorre.</span></div><a class="button button-primary" href="#workbench">Analizza gratuitamente <span>→</span></a></div>
+      </div>
+    </section>
+
+    <section class="faq-section" aria-labelledby="faqTitle">
+      <div class="section-shell faq-shell">
+        <div class="section-intro">
+          <span class="overline">DOMANDE FREQUENTI</span>
+          <h2 id="faqTitle">Prima di scegliere,<br>togliamoci i dubbi.</h2>
+        </div>
+        <div class="faq-list">
+          <details><summary>PROJECT-X è davvero gratuito?</summary><p>Sì. L'analisi, il confronto e le guide sono gratuiti. PROJECT-X può ricevere una commissione se scegli un software attraverso un collegamento affiliato idoneo. Non paghi un sovrapprezzo a PROJECT-X.</p></details>
+          <details><summary>Mi consigliate il software che paga la commissione più alta?</summary><p>No. La compatibilità viene calcolata in base alle esigenze e ai vincoli che indichi. Le commissioni non fanno parte del punteggio. Se non c'è un accordo affiliato, il software può comunque essere consigliato.</p></details>
+          <details><summary>Devo essere esperto di tecnologia?</summary><p>No. Puoi descrivere il problema con parole normali. Le guide devono accompagnarti un passaggio alla volta, spiegando cosa fare e come verificare il risultato.</p></details>
+          <details><summary>PROJECT-X garantisce che il software risolverà il problema?</summary><p>No. La raccomandazione è una valutazione basata sulle informazioni disponibili. Prima di acquistare, controlla sempre funzioni, prezzi, limiti e condizioni aggiornate sul sito del fornitore.</p></details>
+        </div>
       </div>
     </section>
   </div>
