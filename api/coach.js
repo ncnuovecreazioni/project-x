@@ -198,6 +198,76 @@ export default async function handler(req, res) {
   const messages = cleanMessages(body.messages);
   const apiKey = String(process.env.OPENAI_API_KEY || "").trim();
 
+  if (body.mode === "assist") {
+    const assistMessages = cleanMessages(body.messages);
+    const latestQuestion = assistMessages.filter(function (m) { return m.role === "user"; }).slice(-1)[0];
+    const context = body.context && typeof body.context === "object" ? body.context : {};
+    const safeContext = {
+      answers: context.answers && typeof context.answers === "object" ? context.answers : {},
+      decision: String(context.decision || "").slice(0, 3200),
+      execution: String(context.execution || "").slice(0, 2200),
+      summary: String(context.summary || "").slice(0, 600)
+    };
+    if (!latestQuestion || !latestQuestion.content.trim()) {
+      return res.status(400).json({ success: false, error: "Missing question" });
+    }
+    if (!apiKey) {
+      return res.status(200).json({
+        success: true,
+        aiAvailable: false,
+        reply: "La chat di approfondimento è pronta, ma il collegamento al modello AI non è configurato. Non voglio fingere di aver analizzato la tua domanda: puoi comunque usare la decisione e i passaggi qui sopra. Quando il collegamento AI sarà attivo, potrò aiutarti a prepararne materiali e istruzioni."
+      });
+    }
+    const assistPrompt = "Sei l'assistente operativo di PROJECT-X. Aiuti l'utente a portare avanti il caso descritto nel contesto.\n" +
+      "Rispondi in italiano semplice, concreto e naturale. Considera la decisione e i passaggi già mostrati; non ricominciare da zero e non chiedere informazioni già presenti.\n" +
+      "Dai una sola prossima azione chiara alla volta. Se l'utente chiede un modello, un testo, una tabella o una procedura, preparane una versione utilizzabile direttamente.\n" +
+      "Non affermare di aver configurato, collegato, acquistato, inviato o modificato software: puoi spiegare e preparare materiali, ma non eseguire azioni su account esterni.\n" +
+      "Non inventare funzioni, prezzi, integrazioni o nomi esatti dei menu. Se una schermata può variare, dillo e chiedi il dettaglio necessario.\n" +
+      "Non promuovere prodotti in base a commissioni. Non chiedere password, dati finanziari o informazioni personali non necessarie.\n" +
+      "Mantieni la risposta leggibile: brevi paragrafi, elenchi solo quando aiutano. Se serve, fai una sola domanda mirata.";
+    const requestBody = {
+      model: process.env.OPENAI_MODEL || "gpt-5.6-luna",
+      reasoning: { effort: "low" },
+      input: [
+        { role: "system", content: [{ type: "input_text", text: assistPrompt }] },
+        { role: "user", content: [{ type: "input_text", text: JSON.stringify({ context: safeContext, conversation: assistMessages }, null, 2) }] }
+      ],
+      max_output_tokens: 900,
+      store: false
+    };
+    try {
+      const controller = new AbortController();
+      const timeout = setTimeout(function () { controller.abort(); }, 15000);
+      const upstream = await fetch("https://api.openai.com/v1/responses", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Authorization": "Bearer " + apiKey },
+        body: JSON.stringify(requestBody),
+        signal: controller.signal
+      });
+      clearTimeout(timeout);
+      if (!upstream.ok) throw new Error("AI provider unavailable");
+      const data = await upstream.json();
+      let reply = typeof data.output_text === "string" ? data.output_text.trim() : "";
+      if (!reply && Array.isArray(data.output)) {
+        data.output.forEach(function (item) {
+          if (reply || !item || item.type !== "message" || !Array.isArray(item.content)) return;
+          item.content.forEach(function (part) {
+            if (!reply && part && typeof part.text === "string") reply = part.text.trim();
+          });
+        });
+      }
+      if (!reply) throw new Error("Empty AI response");
+      return res.status(200).json({ success: true, aiAvailable: true, reply: reply.slice(0, 6000) });
+    } catch (error) {
+      console.error("PROJECT-X assistant error", error);
+      return res.status(200).json({
+        success: true,
+        aiAvailable: false,
+        reply: "In questo momento non riesco a elaborare la risposta AI. La tua decisione resta disponibile qui sopra: riprova tra poco, senza dover ripetere l'analisi."
+      });
+    }
+  }
+
   if (!apiKey) {
     return res.status(200).json(Object.assign({ success: true, aiAvailable: false }, deterministicReply(answers, messages)));
   }
