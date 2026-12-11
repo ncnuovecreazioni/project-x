@@ -80,7 +80,7 @@
     (Array.isArray(a.goals) ? a.goals : []).map(normalizeGoal).forEach(function (goal) {
       choose("[data-goal]", "data-goal", goal);
     });
-    if (workbench) workbench.classList.remove("px-chat-mode");
+    if (workbench) { workbench.classList.remove("px-chat-mode"); workbench.classList.add("px-form-mode"); }
     var analyze = document.getElementById("analyzeNow");
     if (analyze) {
       analyze.click();
