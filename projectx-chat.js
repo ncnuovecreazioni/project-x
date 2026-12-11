@@ -163,4 +163,89 @@
       form.requestSubmit();
     }
   });
+
+  var followupForm = document.getElementById("pxFollowupForm");
+  if (followupForm) {
+    var followupInput = document.getElementById("pxFollowupInput");
+    var followupThread = document.getElementById("pxFollowupThread");
+    var followupSend = document.getElementById("pxFollowupSend");
+    var followupError = document.getElementById("pxFollowupError");
+    var followupMessages = [];
+
+    function projectContext() {
+      var saved = {};
+      try { saved = JSON.parse(localStorage.getItem("projectx_case_2026_v1") || "{}") || {}; } catch (e) {}
+      return {
+        answers: saved.answers || {
+          painPoint: saved.problem || "",
+          businessType: saved.businessType || "",
+          teamSize: saved.teamSize || "",
+          budget: saved.budget || "",
+          goals: saved.goals || []
+        },
+        decision: String((document.getElementById("decisionMount") || {}).innerText || "").slice(0, 3200),
+        execution: String((document.getElementById("executionMount") || {}).innerText || "").slice(0, 2200),
+        summary: String((document.getElementById("resultSummary") || {}).innerText || "").slice(0, 600)
+      };
+    }
+
+    followupForm.addEventListener("submit", async function (event) {
+      event.preventDefault();
+      var question = String(followupInput.value || "").trim();
+      if (!question || followupSend.disabled) return;
+      followupMessages.push({ role: "user", content: question });
+      var userNode = document.createElement("article");
+      userNode.className = "px-chat-message user";
+      userNode.innerHTML = '<span class="px-chat-avatar">TU</span><div><b>TU</b><p></p></div>';
+      userNode.querySelector("p").textContent = question;
+      followupThread.appendChild(userNode);
+      followupThread.scrollTop = followupThread.scrollHeight;
+      followupInput.value = "";
+      followupSend.disabled = true;
+      followupSend.textContent = "Attendi…";
+      followupError.hidden = true;
+      var typingNode = document.createElement("article");
+      typingNode.className = "px-chat-message assistant typing";
+      typingNode.innerHTML = '<span class="px-chat-avatar">X</span><div><b>PROJECT-X</b><p>Sto preparando una risposta sul tuo progetto…</p></div>';
+      followupThread.appendChild(typingNode);
+      followupThread.scrollTop = followupThread.scrollHeight;
+      try {
+        var response = await fetch("/api/coach", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ mode: "assist", context: projectContext(), messages: followupMessages })
+        });
+        var data = await response.json();
+        typingNode.remove();
+        if (!response.ok || !data || !data.reply) throw new Error("Assistant unavailable");
+        followupMessages.push({ role: "assistant", content: String(data.reply) });
+        var answerNode = document.createElement("article");
+        answerNode.className = "px-chat-message assistant";
+        answerNode.innerHTML = '<span class="px-chat-avatar">X</span><div><b>PROJECT-X</b><p></p></div>';
+        answerNode.querySelector("p").textContent = data.reply;
+        followupThread.appendChild(answerNode);
+        if (data.aiAvailable === false) {
+          followupError.hidden = false;
+          followupError.textContent = "La risposta automatica AI non è disponibile: non ho simulato un risultato. Riprova quando il collegamento sarà attivo.";
+        }
+      } catch (err) {
+        typingNode.remove();
+        followupMessages.pop();
+        followupInput.value = question;
+        followupError.hidden = false;
+        followupError.textContent = "Non riesco a collegarmi in questo momento. Riprova tra poco.";
+      } finally {
+        followupSend.disabled = false;
+        followupSend.innerHTML = 'Chiedi <span>↑</span>';
+        followupInput.focus();
+        followupThread.scrollTop = followupThread.scrollHeight;
+      }
+    });
+    followupInput.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+        followupForm.requestSubmit();
+      }
+    });
+  }
 })();
