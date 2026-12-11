@@ -224,6 +224,7 @@ export default async function handler(req, res) {
       return res.status(200).json({
         success: true,
         aiAvailable: false,
+        aiReason: "not_configured",
         reply: "La chat di approfondimento è pronta, ma il collegamento al modello AI non è configurato. Non voglio fingere di aver analizzato la tua domanda: puoi comunque usare la decisione e i passaggi qui sopra. Quando il collegamento AI sarà attivo, potrò aiutarti a prepararne materiali e istruzioni."
       });
     }
@@ -272,13 +273,14 @@ export default async function handler(req, res) {
       return res.status(200).json({
         success: true,
         aiAvailable: false,
+        aiReason: "provider_error",
         reply: "In questo momento non riesco a elaborare la risposta AI. La tua decisione resta disponibile qui sopra: riprova tra poco, senza dover ripetere l'analisi."
       });
     }
   }
 
   if (!apiKey) {
-    return res.status(200).json(Object.assign({ success: true, aiAvailable: false }, deterministicReply(answers, messages)));
+    return res.status(200).json(Object.assign({ success: true, aiAvailable: false, aiReason: "provider_error" }, deterministicReply(answers, messages)));
   }
 
   const systemPrompt = `Sei PROJECT-X Coach. Devi capire il problema operativo dell'utente e raccogliere il minimo contesto necessario per il Decision Engine.
@@ -357,7 +359,7 @@ Restituisci esclusivamente il JSON richiesto.`;
     clearTimeout(timeout);
 
     if (!upstream.ok) {
-      return res.status(200).json(Object.assign({ success: true, aiAvailable: false }, deterministicReply(answers, messages)));
+      return res.status(200).json(Object.assign({ success: true, aiAvailable: false, aiReason: "provider_error" }, deterministicReply(answers, messages)));
     }
 
     const data = await upstream.json();
@@ -371,14 +373,14 @@ Restituisci esclusivamente il JSON richiesto.`;
       });
     }
     if (!outputText) {
-      return res.status(200).json(Object.assign({ success: true, aiAvailable: false }, deterministicReply(answers, messages)));
+      return res.status(200).json(Object.assign({ success: true, aiAvailable: false, aiReason: "provider_error" }, deterministicReply(answers, messages)));
     }
 
     let result;
     try {
       result = JSON.parse(outputText);
     } catch (e) {
-      return res.status(200).json(Object.assign({ success: true, aiAvailable: false }, deterministicReply(answers, messages)));
+      return res.status(200).json(Object.assign({ success: true, aiAvailable: false, aiReason: "provider_error" }, deterministicReply(answers, messages)));
     }
 
     const safeAnswers = mergeAnswers(answers, result.answers);
@@ -408,6 +410,6 @@ Restituisci esclusivamente il JSON richiesto.`;
     });
   } catch (error) {
     console.error("PROJECT-X Coach error", error);
-    return res.status(200).json(Object.assign({ success: true, aiAvailable: false }, deterministicReply(answers, messages)));
+    return res.status(200).json(Object.assign({ success: true, aiAvailable: false, aiReason: "provider_error" }, deterministicReply(answers, messages)));
   }
 }
