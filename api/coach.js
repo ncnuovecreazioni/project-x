@@ -230,7 +230,7 @@ export default async function handler(req, res) {
       "Non promuovere prodotti in base a commissioni. Non chiedere password, dati finanziari o informazioni personali non necessarie.\n" +
       "Mantieni la risposta leggibile: brevi paragrafi, elenchi solo quando aiutano. Se serve, fai una sola domanda mirata.";
     const requestBody = {
-      model: process.env.OPENAI_MODEL || "gpt-5.6-luna",
+      model: process.env.OPENAI_MODEL || "gpt-6-luna",
       reasoning: { effort: "low" },
       input: [
         { role: "system", content: [{ type: "input_text", text: assistPrompt }] },
@@ -294,7 +294,7 @@ budget ammessi: €0, €1–30, €31–50, €51–100, €101–250, €251+,
 Restituisci esclusivamente il JSON richiesto.`;
 
   const requestBody = {
-    model: process.env.OPENAI_MODEL || "gpt-5.6-luna",
+    model: process.env.OPENAI_MODEL || "gpt-6-luna",
     reasoning: { effort: "low" },
     input: [
       { role: "system", content: [{ type: "input_text", text: systemPrompt }] },
