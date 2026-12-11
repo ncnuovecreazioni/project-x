@@ -73,7 +73,7 @@ function inferGoals(text) {
 
 function inferBudget(text) {
   const s = String(text || "").toLowerCase();
-  if (/gratis|zero|nessun budget|non voglio spendere|0\s*€|€\s*0/.test(s)) return "€0";
+  if (/gratis|nessun budget|non voglio spendere|budget.*zero|zero euro|(?:^|\\b)0\\s*(?:€|eur|euro)\\b|€\\s*0\\b/.test(s)) return "€0";
   if (/non so.*budget|budget.*non so|non ho idea.*budget|budget.*da definire|non definito/.test(s)) return "Da definire";
   const match = s.match(/€\s*(\d{1,4})|(?:^|\s)(\d{1,4})\s*(?:€|eur|euro)\b|(?:budget|spendere|spendo|investire|investimento|spesa|costo massimo)\s*(?:(?:mensile|massimo|fino a|di|circa)\s*){0,3}(\d{1,4})\b/);
   if (!match) return "";
