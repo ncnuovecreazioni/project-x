@@ -112,7 +112,8 @@ function deterministicReply(answers, messages) {
   if (!safe.teamSize) {
     const teamMatch = allUserText.match(/(?:siamo(?: in)?|team di|gruppo di|con)\s*(\d{1,3})\s*(?:persone|dipendenti|collaboratori)?|(\d{1,3})\s*(?:persone|dipendenti|collaboratori)/i);
     const teamCount = teamMatch ? Number(teamMatch[1] || teamMatch[2]) : 0;
-    if (teamCount === 1) safe.teamSize = "Solo io";
+    if (/\b(?:da solo|lavoro da solo|sono solo|solo io|una sola persona)\b/i.test(allUserText)) safe.teamSize = "Solo io";
+    else if (teamCount === 1) safe.teamSize = "Solo io";
     else if (teamCount >= 2 && teamCount <= 5) safe.teamSize = "2–5";
     else if (teamCount >= 6 && teamCount <= 20) safe.teamSize = "6–20";
     else if (teamCount >= 21 && teamCount <= 50) safe.teamSize = "21–50";
