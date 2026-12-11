@@ -291,3 +291,24 @@ textarea:focus,.text-field:focus,.catalog-search:focus,.control:focus,select:foc
 .example{border-left-color:#ff6557!important}
 .progress span,.compare-page .bar i{background:linear-gradient(90deg,#ff6557,#d84439)!important}
 @media(max-width:650px){.hero{border-radius:14px!important}}
+
+/* Consistent wrapping for comparison grids, tabular data and long software names. */
+.detail-grid,.detail-card,.detail-list,.weight-list,.advanced-body,.compare-page,.compare-table,.catalog-grid,.toolcard{min-width:0;max-width:100%}
+.detail-row,.tool-row{min-width:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);align-items:start;gap:12px;padding:12px 0}
+.detail-row b,.detail-row span,.tool-row-main,.tool-row-main b,.tool-row-main small{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.55}
+.detail-row span{text-align:right}
+.tool-row-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;min-width:0}
+.weight-row,.weight-row-head{min-width:0}
+.weight-row-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:12px}
+.weight-row-head b{min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.45}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed}
+th,td{min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.5;vertical-align:top}
+.table-wrap,.table-responsive,.comparison-table-wrap,.compare-table-wrap{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+.catalog-grid>*{min-width:0}
+@media(max-width:650px){
+ .detail-row,.tool-row{grid-template-columns:minmax(0,1fr);gap:5px}
+ .detail-row span{text-align:left}
+ .tool-row-actions{justify-content:flex-start}
+ table{min-width:620px;table-layout:auto}
+ th,td{min-width:110px}
+}
