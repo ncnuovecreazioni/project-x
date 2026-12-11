@@ -120,6 +120,10 @@ function deterministicReply(answers, messages) {
     else if (/\b(team|dipendent|collaborator|persone)\b/i.test(allUserText)) safe.teamSize = "2–5";
   }
 
+  if (!safe.painPoint && latestUser) {
+    safe.painPoint = latestUser.slice(0, 800);
+  }
+
   const hasBusiness = !!String(safe.businessType || "").trim();
   const hasPain = String(safe.painPoint || "").trim().length >= 8;
   const hasGoals = Array.isArray(safe.goals) && safe.goals.length > 0;
