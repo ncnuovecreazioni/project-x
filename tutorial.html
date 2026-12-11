@@ -905,9 +905,9 @@ function renderSteps(){
   '<article class="step is-current" id="passo-'+selected+'">'+
    '<div class="kicker">PASSO '+(selected+1)+' · DA FARE ADESSO</div>'+
    '<h3>'+esc(humanize(title))+'</h3>'+
-   '<div class="human-instruction"><b>Perché lo facciamo</b><p>'+esc(humanize(instruction))+'</p></div>'+
-   '<div class="human-instruction human-do"><b>Fai così</b><p>'+esc(humanize(action.replace(/^Azione:\s*/i,'')))+'</p></div>'+
-   '<div class="human-instruction human-success"><b>Come capisci che è riuscito</b><p>'+esc(humanize(success.replace(/^✓\s*/,'').replace(/^Quando è fatto:\s*/i,'')))+'</p></div>'+
+   '<div class="human-instruction"><b>Apri il software e segui queste indicazioni</b><p>'+esc(humanize(instruction))+'</p></div>'+
+   '<div class="human-instruction human-do"><b>Poi fai questo</b><p>'+esc(humanize(action.replace(/^Azione:\s*/i,'')))+'</p></div>'+
+   '<div class="human-instruction human-success"><b>Controlla il risultato</b><p>'+esc(humanize(success.replace(/^✓\s*/,'').replace(/^Quando è fatto:\s*/i,'')))+'</p></div>'+
    '<details class="troubleStep"><summary>Non trovi questa voce o qualcosa non funziona?</summary><p>'+esc(humanize(trouble))+'</p></details>'+
    '<div class="human-actions">'+
     '<button type="button" id="humanPrev" '+(selected===0?'disabled':'')+'>← Indietro</button>'+
