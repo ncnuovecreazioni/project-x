@@ -68,6 +68,7 @@
   <script src="/engine.js?v=20261206j" defer></script>
   <script src="/projectx-app.js?v=20261206k" defer></script>
   <script src="/affiliate-ui.js?v=20261211a" defer></script>
+  <script src="/projectx-chat.js?v=20261211a" defer></script>
   <link rel="stylesheet" href="/projectx-experience.css?v=4">
 
 <style id="px-growth-sections">
@@ -94,6 +95,41 @@
 .faq-list p{max-width:680px;margin:10px 0 0;color:#65716c;font-size:13px;line-height:1.7}
 @media(max-width:760px){.growth-section,.faq-section{padding:48px 0}.growth-grid{grid-template-columns:1fr}.growth-card{min-height:0}.growth-cta{align-items:flex-start;flex-direction:column}.faq-shell{grid-template-columns:1fr;gap:12px}}
 </style>
+
+<style id="px-conversational-workspace">
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.px-chat{margin:4px 0 22px;padding:clamp(18px,3vw,28px);border:1px solid rgba(24,43,38,.12);border-radius:22px;background:#fffefa;box-shadow:0 20px 55px rgba(20,35,30,.08);color:#1b2925}
+.px-chat-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px}
+.px-chat-heading h3{margin:7px 0 7px;font-size:clamp(23px,3vw,31px);line-height:1.08;letter-spacing:-.045em;color:#1b2925}
+.px-chat-heading p{max-width:560px;margin:0;color:#69736f;font-size:14px;line-height:1.65}
+.px-chat-status{flex:none;padding:8px 11px;border:1px solid #dfe9df;border-radius:99px;color:#386b4e;font-size:10px;font-weight:850;letter-spacing:.08em}
+.px-chat-status i{display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:#48a66a}
+.px-chat-thread{display:flex;flex-direction:column;gap:14px;max-height:390px;min-height:178px;overflow:auto;padding:17px;border:1px solid #ecebe4;border-radius:16px;background:#f7f7f2;scroll-behavior:smooth}
+.px-chat-message{display:flex;align-items:flex-start;gap:10px;max-width:92%}
+.px-chat-message.user{align-self:flex-end;flex-direction:row-reverse}
+.px-chat-avatar{display:grid;place-items:center;flex:none;width:29px;height:29px;border-radius:9px;background:#1d302b;color:#fff;font-size:12px;font-weight:900}
+.px-chat-message.user .px-chat-avatar{background:#e8e8df;color:#33433d}
+.px-chat-message>div{padding:10px 13px;border:1px solid #e8e7df;border-radius:4px 14px 14px 14px;background:white}
+.px-chat-message.user>div{border-color:#dbe5e0;border-radius:14px 4px 14px 14px;background:#eaf1ec}
+.px-chat-message b{display:block;margin-bottom:4px;color:#53645c;font-size:10px;letter-spacing:.07em}
+.px-chat-message p{margin:0;color:#26342f;font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.px-chat-message.typing p{color:#7b8580}
+.px-chat-compose{display:flex;align-items:flex-end;gap:10px;margin-top:12px;padding:8px;border:1px solid #d9ded7;border-radius:15px;background:#fff;transition:border-color .2s,box-shadow .2s}
+.px-chat-compose:focus-within{border-color:#527b68;box-shadow:0 0 0 3px rgba(82,123,104,.12)}
+.px-chat-compose textarea{flex:1;min-width:0;resize:vertical;min-height:48px;max-height:130px;padding:10px;border:0;outline:0;background:transparent;color:#1b2925;font:inherit;font-size:14px;line-height:1.5}
+.px-chat-compose button{flex:none;min-width:88px;padding:12px 15px;border:0;border-radius:10px;background:#1d302b;color:white;font-size:13px;font-weight:800;cursor:pointer}
+.px-chat-compose button:disabled{opacity:.55;cursor:wait}
+.px-chat-compose button span{margin-left:7px;font-size:17px}
+.px-chat-foot{display:flex;justify-content:space-between;gap:12px;margin:9px 2px;color:#7a837e;font-size:10px;line-height:1.5}
+.px-chat-alternatives{display:flex;justify-content:space-between;gap:12px;margin-top:14px}
+.px-chat-alternatives button{padding:5px 0;border:0;background:transparent;color:#66736c;font-size:11px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.px-chat-alternatives button:hover{color:#a3483e}
+.px-chat-error{margin-top:10px;color:#a3483e;font-size:12px}
+.workbench.px-chat-mode .stepper,.workbench.px-chat-mode #step1,.workbench.px-chat-mode #step2,.workbench.px-chat-mode #step3{display:none!important}
+.workbench.px-form-mode .px-chat{display:none}
+@media(max-width:600px){.px-chat{padding:16px;border-radius:17px}.px-chat-heading{display:block}.px-chat-status{display:inline-block;margin-top:12px}.px-chat-thread{padding:12px;max-height:340px}.px-chat-message{max-width:100%}.px-chat-foot{display:block}.px-chat-foot span{display:block;margin-top:3px}.px-chat-compose button{min-width:72px;padding:12px 10px}.px-chat-alternatives{flex-wrap:wrap}}
+</style>
+
 </head>
 <body>
 <header class="site-header">
@@ -162,6 +198,24 @@
             </div>
             <span class="time-badge">GRATUITO · SENZA ACCOUNT</span>
           </div>
+          <section class="px-chat" id="pxChat" aria-label="Assistente PROJECT-X">
+            <div class="px-chat-heading">
+              <div><span class="overline">PARLIAMONE</span><h3>Raccontami cosa vuoi riuscire a fare.</h3>
+              <p>Scrivi come parleresti a una persona. Ti farò solo le domande necessarie, poi costruiremo una soluzione concreta.</p></div>
+              <span class="px-chat-status"><i></i> GRATUITO</span>
+            </div>
+            <div class="px-chat-thread" id="pxChatThread" role="log" aria-live="polite" aria-relevant="additions">
+              <article class="px-chat-message assistant"><span class="px-chat-avatar">X</span><div><b>PROJECT-X</b><p>Ciao. Qual è una cosa del tuo lavoro che vorresti rendere più semplice? Raccontami cosa succede oggi e cosa vorresti ottenere. Non servono parole tecniche.</p></div></article>
+            </div>
+            <form class="px-chat-compose" id="pxChatForm">
+              <label class="sr-only" for="pxChatInput">Scrivi il tuo messaggio</label>
+              <textarea id="pxChatInput" rows="2" maxlength="1600" placeholder="Es. Ricevo richieste dai clienti su WhatsApp ed email e poi perdo tempo a ricopiarle..." required></textarea>
+              <button type="submit" id="pxChatSend" aria-label="Invia messaggio">Invia <span>↑</span></button>
+            </form>
+            <div class="px-chat-foot"><span>Puoi scrivere liberamente. Una domanda alla volta, senza questionari.</span><span>Non inserire password o dati riservati.</span></div>
+            <div class="px-chat-alternatives"><button type="button" id="pxChatExample">Prova con un esempio</button><button type="button" id="pxChatUseForm">Preferisco compilare il modulo</button></div>
+            <div class="px-chat-error" id="pxChatError" role="status" hidden></div>
+          </section>
           <div class="stepper" aria-label="Fasi dell'analisi">
             <div class="stepper-item is-active" data-step-indicator="1"><b>01</b><span>Problema</span></div>
             <div class="stepper-line"></div>
