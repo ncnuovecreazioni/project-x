@@ -73,11 +73,13 @@ function inferGoals(text) {
 
 function inferBudget(text) {
   const s = String(text || "").toLowerCase();
-  if (/gratis|zero|nessun budget|0\s*€|€\s*0/.test(s)) return "€0";
-  const match = s.match(/(?:€|eur|euro)?\s*(\d{1,4})/);
+  if (/gratis|zero|nessun budget|non voglio spendere|0\s*€|€\s*0/.test(s)) return "€0";
+  if (/non so.*budget|budget.*non so|non ho idea.*budget|budget.*da definire|non definito/.test(s)) return "Da definire";
+  const match = s.match(/€\s*(\d{1,4})|(?:^|\s)(\d{1,4})\s*(?:€|eur|euro)\b|(?:budget|spendere|spendo|investire|investimento|spesa|costo massimo)\s*(?:(?:mensile|massimo|fino a|di|circa)\s*){0,3}(\d{1,4})\b/);
   if (!match) return "";
-  const n = Number(match[1]);
+  const n = Number(match[1] || match[2] || match[3]);
   if (!Number.isFinite(n)) return "";
+  if (n === 0) return "€0";
   if (n <= 30) return "€1–30";
   if (n <= 50) return "€31–50";
   if (n <= 100) return "€51–100";
@@ -181,7 +183,7 @@ function questionForField(field) {
     businessType: "Che tipo di attività hai? Puoi dirlo con parole semplici.",
     painPoint: "Qual è il lavoro che ti fa perdere più tempo oggi? Raccontami un esempio concreto.",
     goals: "Qual è il primo risultato che vuoi ottenere? Per esempio: più clienti, più vendite, meno lavoro manuale o meno errori.",
-    budget: "Quanto vuoi investire al mese? Anche 0 € va bene."
+    budget: "Hai un budget mensile indicativo? Anche 0 € va bene; se non lo sai, scrivi semplicemente \"non lo so\"."
   };
   return messages[field] || "Ho già abbastanza informazioni. Procedo con il profilo.";
 }
@@ -214,7 +216,7 @@ La priorità dei campi è: businessType → painPoint → goals → budget → d
 Se l'utente ha già fornito informazioni utili in una frase, estraille invece di chiedere di nuovo.
 businessType ammessi: Professionista, Impresa di servizi, E-commerce, Agenzia, Ristorante / attività locale, Startup, Azienda, Altro.
 goals ammessi: Clienti, Vendite, Preventivi, Email, Automazioni, Documenti, Excel, Progetti, E-commerce, Marketing.
-budget ammessi: €0, €1–30, €31–50, €51–100, €101–250, €251+.
+budget ammessi: €0, €1–30, €31–50, €51–100, €101–250, €251+, Da definire. Se l'utente non conosce il budget, usa Da definire e non insistere.
 Restituisci esclusivamente il JSON richiesto.`;
 
   const requestBody = {
