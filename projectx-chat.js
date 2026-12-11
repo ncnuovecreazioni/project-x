@@ -120,7 +120,7 @@
       addMessage("assistant", reply);
       if (data.aiAvailable === false) {
         errorBox.hidden = false;
-        errorBox.textContent = "Sto usando la modalità guidata: l'assistente AI non è configurato in questo momento. Puoi comunque completare l'analisi.";
+        errorBox.textContent = data.aiReason === "not_configured" ? "Il collegamento AI non è configurato per questa versione del sito. Puoi completare l’analisi, ma la conversazione intelligente non è attiva." : "Il servizio AI ha restituito un errore. Non ho simulato una risposta: puoi completare l’analisi e riprovare più tardi.";
       }
       if (data.done) {
         addMessage("assistant", "Adesso passo il tuo caso al motore di confronto. Ti mostrerò una proposta e i prossimi passi, senza scegliere in base alle commissioni.");
@@ -210,11 +210,15 @@
       followupThread.appendChild(typingNode);
       followupThread.scrollTop = followupThread.scrollHeight;
       try {
+        var controller = new AbortController();
+        var timeout = setTimeout(function () { controller.abort(); }, 18000);
         var response = await fetch("/api/coach", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ mode: "assist", context: projectContext(), messages: followupMessages })
+          body: JSON.stringify({ mode: "assist", context: projectContext(), messages: followupMessages }),
+          signal: controller.signal
         });
+        clearTimeout(timeout);
         var data = await response.json();
         typingNode.remove();
         if (!response.ok || !data || !data.reply) throw new Error("Assistant unavailable");
