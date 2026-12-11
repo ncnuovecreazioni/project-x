@@ -73,11 +73,13 @@ function inferGoals(text) {
 
 function inferBudget(text) {
   const s = String(text || "").toLowerCase();
-  if (/gratis|zero|nessun budget|0\s*€|€\s*0/.test(s)) return "€0";
-  const match = s.match(/(?:€|eur|euro)?\s*(\d{1,4})/);
+  if (/gratis|nessun budget|non voglio spendere|budget.*zero|zero euro|(?:^|\\b)0\\s*(?:€|eur|euro)\\b|€\\s*0\\b/.test(s)) return "€0";
+  if (/non so.*budget|budget.*non so|non ho idea.*budget|budget.*da definire|non definito/.test(s)) return "Da definire";
+  const match = s.match(/€\s*(\d{1,4})|(?:^|\s)(\d{1,4})\s*(?:€|eur|euro)\b|(?:budget|spendere|spendo|investire|investimento|spesa|costo massimo)\s*(?:(?:mensile|massimo|fino a|di|circa)\s*){0,3}(\d{1,4})\b/);
   if (!match) return "";
-  const n = Number(match[1]);
+  const n = Number(match[1] || match[2] || match[3]);
   if (!Number.isFinite(n)) return "";
+  if (n === 0) return "€0";
   if (n <= 30) return "€1–30";
   if (n <= 50) return "€31–50";
   if (n <= 100) return "€51–100";
@@ -102,12 +104,21 @@ function deterministicReply(answers, messages) {
   }
 
   if (!safe.budget) {
-    const inferredBudget = inferBudget(allUserText);
+    const latestIsUnknown = /^(?:non lo so|non saprei|non ne ho idea|da definire)[.! ]*$/i.test(latestUser.trim());
+    const inferredBudget = latestIsUnknown ? "Da definire" : inferBudget(allUserText);
     if (inferredBudget) safe.budget = inferredBudget;
   }
 
-  if (!safe.teamSize && /\b(team|dipendent|collaborator|persone)\b/i.test(allUserText)) {
-    safe.teamSize = "2–5";
+  if (!safe.teamSize) {
+    const teamMatch = allUserText.match(/(?:siamo(?: in)?|team di|gruppo di|con)\s*(\d{1,3})\s*(?:persone|dipendenti|collaboratori)?|(\d{1,3})\s*(?:persone|dipendenti|collaboratori)/i);
+    const teamCount = teamMatch ? Number(teamMatch[1] || teamMatch[2]) : 0;
+    if (/\b(?:da solo|lavoro da solo|sono solo|solo io|una sola persona)\b/i.test(allUserText)) safe.teamSize = "Solo io";
+    else if (teamCount === 1) safe.teamSize = "Solo io";
+    else if (teamCount >= 2 && teamCount <= 5) safe.teamSize = "2–5";
+    else if (teamCount >= 6 && teamCount <= 20) safe.teamSize = "6–20";
+    else if (teamCount >= 21 && teamCount <= 50) safe.teamSize = "21–50";
+    else if (teamCount > 50) safe.teamSize = "51+";
+    else if (/\b(team|dipendent|collaborator|persone)\b/i.test(allUserText)) safe.teamSize = "2–5";
   }
 
   if (!safe.painPoint && latestUser) {
@@ -181,7 +192,7 @@ function questionForField(field) {
     businessType: "Che tipo di attività hai? Puoi dirlo con parole semplici.",
     painPoint: "Qual è il lavoro che ti fa perdere più tempo oggi? Raccontami un esempio concreto.",
     goals: "Qual è il primo risultato che vuoi ottenere? Per esempio: più clienti, più vendite, meno lavoro manuale o meno errori.",
-    budget: "Quanto vuoi investire al mese? Anche 0 € va bene."
+    budget: "Hai un budget mensile indicativo? Anche 0 € va bene; se non lo sai, scrivi semplicemente \"non lo so\"."
   };
   return messages[field] || "Ho già abbastanza informazioni. Procedo con il profilo.";
 }
@@ -195,6 +206,76 @@ export default async function handler(req, res) {
   const answers = body.answers && typeof body.answers === "object" ? body.answers : {};
   const messages = cleanMessages(body.messages);
   const apiKey = String(process.env.OPENAI_API_KEY || "").trim();
+
+  if (body.mode === "assist") {
+    const assistMessages = cleanMessages(body.messages);
+    const latestQuestion = assistMessages.filter(function (m) { return m.role === "user"; }).slice(-1)[0];
+    const context = body.context && typeof body.context === "object" ? body.context : {};
+    const safeContext = {
+      answers: context.answers && typeof context.answers === "object" ? context.answers : {},
+      decision: String(context.decision || "").slice(0, 3200),
+      execution: String(context.execution || "").slice(0, 2200),
+      summary: String(context.summary || "").slice(0, 600)
+    };
+    if (!latestQuestion || !latestQuestion.content.trim()) {
+      return res.status(400).json({ success: false, error: "Missing question" });
+    }
+    if (!apiKey) {
+      return res.status(200).json({
+        success: true,
+        aiAvailable: false,
+        reply: "La chat di approfondimento è pronta, ma il collegamento al modello AI non è configurato. Non voglio fingere di aver analizzato la tua domanda: puoi comunque usare la decisione e i passaggi qui sopra. Quando il collegamento AI sarà attivo, potrò aiutarti a prepararne materiali e istruzioni."
+      });
+    }
+    const assistPrompt = "Sei l'assistente operativo di PROJECT-X. Aiuti l'utente a portare avanti il caso descritto nel contesto.\n" +
+      "Rispondi in italiano semplice, concreto e naturale. Considera la decisione e i passaggi già mostrati; non ricominciare da zero e non chiedere informazioni già presenti.\n" +
+      "Dai una sola prossima azione chiara alla volta. Se l'utente chiede un modello, un testo, una tabella o una procedura, preparane una versione utilizzabile direttamente.\n" +
+      "Non affermare di aver configurato, collegato, acquistato, inviato o modificato software: puoi spiegare e preparare materiali, ma non eseguire azioni su account esterni.\n" +
+      "Non inventare funzioni, prezzi, integrazioni o nomi esatti dei menu. Se una schermata può variare, dillo e chiedi il dettaglio necessario.\n" +
+      "Non promuovere prodotti in base a commissioni. Non chiedere password, dati finanziari o informazioni personali non necessarie.\n" +
+      "Mantieni la risposta leggibile: brevi paragrafi, elenchi solo quando aiutano. Se serve, fai una sola domanda mirata.";
+    const requestBody = {
+      model: process.env.OPENAI_MODEL || "gpt-6-luna",
+      reasoning: { effort: "low" },
+      input: [
+        { role: "system", content: [{ type: "input_text", text: assistPrompt }] },
+        { role: "user", content: [{ type: "input_text", text: JSON.stringify({ context: safeContext, conversation: assistMessages }, null, 2) }] }
+      ],
+      max_output_tokens: 900,
+      store: false
+    };
+    try {
+      const controller = new AbortController();
+      const timeout = setTimeout(function () { controller.abort(); }, 15000);
+      const upstream = await fetch("https://api.openai.com/v1/responses", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Authorization": "Bearer " + apiKey },
+        body: JSON.stringify(requestBody),
+        signal: controller.signal
+      });
+      clearTimeout(timeout);
+      if (!upstream.ok) throw new Error("AI provider unavailable");
+      const data = await upstream.json();
+      let reply = typeof data.output_text === "string" ? data.output_text.trim() : "";
+      if (!reply && Array.isArray(data.output)) {
+        data.output.forEach(function (item) {
+          if (reply || !item || item.type !== "message" || !Array.isArray(item.content)) return;
+          item.content.forEach(function (part) {
+            if (!reply && part && typeof part.text === "string") reply = part.text.trim();
+          });
+        });
+      }
+      if (!reply) throw new Error("Empty AI response");
+      return res.status(200).json({ success: true, aiAvailable: true, reply: reply.slice(0, 6000) });
+    } catch (error) {
+      console.error("PROJECT-X assistant error", error);
+      return res.status(200).json({
+        success: true,
+        aiAvailable: false,
+        reply: "In questo momento non riesco a elaborare la risposta AI. La tua decisione resta disponibile qui sopra: riprova tra poco, senza dover ripetere l'analisi."
+      });
+    }
+  }
 
   if (!apiKey) {
     return res.status(200).json(Object.assign({ success: true, aiAvailable: false }, deterministicReply(answers, messages)));
@@ -214,11 +295,11 @@ La priorità dei campi è: businessType → painPoint → goals → budget → d
 Se l'utente ha già fornito informazioni utili in una frase, estraille invece di chiedere di nuovo.
 businessType ammessi: Professionista, Impresa di servizi, E-commerce, Agenzia, Ristorante / attività locale, Startup, Azienda, Altro.
 goals ammessi: Clienti, Vendite, Preventivi, Email, Automazioni, Documenti, Excel, Progetti, E-commerce, Marketing.
-budget ammessi: €0, €1–30, €31–50, €51–100, €101–250, €251+.
+budget ammessi: €0, €1–30, €31–50, €51–100, €101–250, €251+, Da definire. Se l'utente non conosce il budget, usa Da definire e non insistere.
 Restituisci esclusivamente il JSON richiesto.`;
 
   const requestBody = {
-    model: process.env.OPENAI_MODEL || "gpt-5.6-luna",
+    model: process.env.OPENAI_MODEL || "gpt-6-luna",
     reasoning: { effort: "low" },
     input: [
       { role: "system", content: [{ type: "input_text", text: systemPrompt }] },

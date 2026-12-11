@@ -1,6 +1,6 @@
 /* =========================================================
    PROJECT-X — SOFTWARE DECISION ENGINE
-   Versione 1.4.0 USER-FIRST
+   Versione 1.7.0 USER-FIRST
    ========================================================= */
 
 (function () {
@@ -11,7 +11,7 @@
      ========================================================= */
 
   const CONFIG = {
-    VERSION: "1.4.0",
+    VERSION: "1.7.0",
 
     MAX_STACK_TOOLS: 4,
 
@@ -75,6 +75,13 @@
     "documents",
     "appointments",
     "ecommerce",
+    "commercePlatform",
+    "accounting",
+    "support",
+    "website",
+    "emailOps",
+    "seo",
+    "social",
     "ai"
   ];
 
@@ -92,6 +99,13 @@
     documents: "Documenti",
     appointments: "Appuntamenti",
     ecommerce: "E-commerce",
+    commercePlatform: "Piattaforma e-commerce",
+    accounting: "Contabilità e fatture",
+    support: "Assistenza clienti",
+    website: "Siti web",
+    emailOps: "Gestione operativa delle email",
+    seo: "SEO e posizionamento",
+    social: "Contenuti e social media",
     ai: "AI"
   };
 
@@ -132,15 +146,31 @@
     },
 
 
+    quotes: {
+      label: "Preventivi e offerte",
+      needs: {
+        quotes: 1,
+        sales: 0.6,
+        documents: 0.3,
+        automation: 0.2,
+        crm: 0.15
+      },
+      keywords: [
+        "preventivo","preventivi","offerta","offerte","quotazione","quotazioni",
+        "proposta commerciale","proposte commerciali","generare preventivi","inviare preventivi"
+      ]
+    },
+
+
     marketing: {
       label: "Marketing",
 
       needs: {
         marketing: 1,
-        email: 0.8,
-        automation: 0.65,
-        ecommerce: 0.45,
-        ai: 0.3
+        email: 0.3,
+        automation: 0.3,
+        ecommerce: 0.15,
+        ai: 0.2
       },
 
       keywords: [
@@ -148,12 +178,10 @@
         "campagne",
         "ads",
         "advertising",
-        "social",
-        "seo",
-        "content",
         "newsletter",
         "acquisizione",
-        "brand"
+        "brand",
+        "campagna pubblicitaria"
       ]
     },
 
@@ -173,7 +201,8 @@
         "project",
         "attivita",
         "task",
-        "scadenze",
+        "scadenze progetto",
+        "scadenze dei progetti",
         "team",
         "workflow",
         "lavori",
@@ -182,14 +211,35 @@
     },
 
 
+    emailOperations: {
+      label: "Email operative e smistamento",
+      needs: { emailOps: 1, automation: 0.5, email: 0.15, documents: 0.1 },
+      keywords: ["email","e-mail","mail","posta","inbox","casella","smistare","filtrare","posta in arrivo"]
+    },
+
+
+    seo: {
+      label: "SEO e posizionamento",
+      needs: { seo: 1, marketing: 0.25, excel: 0.1 },
+      keywords: ["seo","posizionamento su google","parole chiave","keyword research","ottimizzazione seo","traffico organico","link building"]
+    },
+
+
+    social: {
+      label: "Social e contenuti",
+      needs: { social: 1, marketing: 0.35, documents: 0.15 },
+      keywords: ["social","social media","gestire i social","pianificare post","contenuti social","post social"]
+    },
+
+
     appointments: {
       label: "Appuntamenti",
 
       needs: {
         appointments: 1,
-        crm: 0.55,
-        automation: 0.45,
-        email: 0.35
+        automation: 0.25,
+        email: 0.1,
+        crm: 0.05
       },
 
       keywords: [
@@ -209,9 +259,10 @@
 
       needs: {
         documents: 1,
-        automation: 0.55,
-        email: 0.3,
-        ai: 0.25
+        automation: 0.15,
+        email: 0.12,
+        ai: 0.05,
+        excel: 0.05
       },
 
       keywords: [
@@ -250,15 +301,49 @@
     },
 
 
+    accounting: {
+      label: "Contabilità",
+      needs: {
+        accounting: 1,
+        quotes: 0.65,
+        documents: 0.55,
+        excel: 0.45,
+        automation: 0.35
+      },
+      keywords: ["fatture","fatturazione","contabilità","contabilita","pagamenti","incassi","prima nota","accounting","billing"]
+    },
+
+    support: {
+      label: "Assistenza clienti",
+      needs: {
+        support: 1,
+        crm: 0.7,
+        email: 0.4,
+        followup: 0.5,
+        automation: 0.35
+      },
+      keywords: ["assistenza","supporto","supporto clienti","richieste di supporto","ticket","richieste di assistenza","help desk","helpdesk","customer support"]
+    },
+
+    website: {
+      label: "Siti web",
+      needs: {
+        website: 1,
+        marketing: 0.75,
+        ecommerce: 0.25,
+        documents: 0.15
+      },
+      keywords: ["sito web","sito internet","creare un sito","creare siti","landing page","pagina web","website","web design"]
+    },
+
     ecommerce: {
       label: "E-commerce",
 
       needs: {
-        ecommerce: 1,
-        marketing: 0.7,
-        email: 0.55,
-        automation: 0.55,
-        sales: 0.45
+        commercePlatform: 1,
+        ecommerce: 0.55,
+        sales: 0.2,
+        automation: 0.1
       },
 
       keywords: [
@@ -266,6 +351,7 @@
         "ecommerce",
         "shop",
         "negozio online",
+        "vendere online",
         "prodotti",
         "ordini",
         "carrello",
@@ -279,10 +365,9 @@
 
       needs: {
         automation: 1,
-        ai: 0.75,
-        email: 0.35,
-        crm: 0.3,
-        documents: 0.25
+        ai: 0.45,
+        email: 0.15,
+        documents: 0.1
       },
 
       keywords: [
@@ -342,7 +427,7 @@
       .toLowerCase()
       .normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "")
-      .replace(/[^\w\s€+.-]/g, " ")
+      .replace(/[^\w\s€+-]/g, " ")
       .replace(/\s+/g, " ")
       .trim();
   }
@@ -353,24 +438,29 @@
      ========================================================= */
 
   const NEED_INTENTS = [
-    { id:"file-organization", label:"Organizzazione dei file", summary:"Mettere ordine in file e cartelle e ridurre il lavoro manuale.", keywords:["file","files","cartella","cartelle","desktop","download","pdf","documenti","documento","ordinare","organizzare","ordine","spostare","sposta","rinominare","rinomina","archiviare","archivia","archivio","computer","pc"], profile:{documents:92,automation:88,excel:20}, preferredToolId:"power-automate" },
+    { id:"file-organization", label:"Organizzazione dei file", summary:"Mettere ordine in file e cartelle e ridurre il lavoro manuale.", keywords:["file","files","cartella","cartelle","desktop","download","pdf","documenti","documento","spostare","sposta","rinominare","rinomina","archiviare","archivia","archivio","computer","pc"], profile:{documents:92,automation:88,excel:20}, preferredToolId:"power-automate" },
     { id:"data-transfer-automation", label:"Automazione del passaggio dati", summary:"Collegare strumenti e spostare dati automaticamente senza copia-incolla.", keywords:["copiare dati","copiando dati","copia dati","trasferire dati","passare dati","da excel a","da excel nelle","tra excel e","tra excel ed","dati nelle email"], profile:{automation:100,excel:92,email:88,documents:42}, preferredToolId:"power-automate" },
     { id:"ocr-documents", label:"Digitalizzazione di documenti e scansioni", summary:"Trasformare documenti e scansioni in file utilizzabili e ricercabili senza ricopiare tutto a mano.", keywords:["ocr","scansioni","scansione","scansionato","scansionati","scanned","estrarre testo","riconoscimento testo"], profile:{documents:96,automation:72,ai:78}, preferredToolId:"adobe-acrobat" },
     { id:"access-management", label:"Controllo degli accessi", summary:"Gestire chi può accedere a sistemi e credenziali in modo più ordinato e sicuro.", keywords:["chi entra","chi accede","accesso ai sistemi","controllare gli accessi","permessi","autorizzazioni","privilegi","account aziendali"], profile:{documents:58,automation:50,ai:40}, preferredToolId:"1password" },
     { id:"password-security", label:"Gestione sicura di password e accessi", summary:"Centralizzare password e credenziali e ridurre la gestione manuale degli accessi.", keywords:["password","passwords","credenziali","accessi","accesso","login","segreti","chiavi","token","account","permessi","autorizzazioni"], profile:{documents:42,automation:44,ai:35}, preferredToolId:"1password" },
     { id:"meeting-transcription", label:"Riunioni e trascrizioni", summary:"Registrare, trascrivere e riassumere riunioni senza prendere tutto a mano.", keywords:["riunione","riunioni","meeting","call","trascrivere","trascrizione","verbale","appunti","registrare","registrazione"], profile:{appointments:58,documents:72,automation:62,ai:90}, preferredToolId:"otter" },
-    { id:"form-collection", label:"Raccolta dati con moduli", summary:"Raccogliere richieste e dati in modo ordinato invece di copiarli manualmente.", keywords:["modulo","moduli","form","forms","questionario","iscrizioni","raccolta dati","risposte","richieste online","sito","formulario"], profile:{documents:54,automation:72,excel:64}, preferredToolId:"jotform" },
+    { id:"form-collection", label:"Raccolta dati con moduli", summary:"Raccogliere richieste e dati in modo ordinato invece di copiarli manualmente.", keywords:["modulo","moduli","form","forms","questionario","iscrizioni","raccolta dati","formulario"], profile:{documents:54,automation:72,excel:64}, preferredToolId:"jotform" },
     { id:"esignature", label:"Firma elettronica", summary:"Inviare, firmare e tracciare documenti senza passaggi cartacei.", keywords:["firmare","firma elettronica","firma digitale","firmare documenti","firme","sign"], profile:{documents:96,automation:58}, preferredToolId:"docusign" },
-    { id:"scheduling", label:"Prenotazioni e agenda", summary:"Lasciare che le persone prenotino in autonomia evitando il giro di messaggi.", keywords:["appuntamento","appuntamenti","prenotazione","prenotazioni","agenda","disponibilita","calendario","meeting"], profile:{appointments:98,automation:74,email:42}, preferredToolId:"calendly" },
-    { id:"email-management", label:"Gestione delle email", summary:"Ridurre il tempo perso a leggere, smistare e seguire le email.", keywords:["email","e-mail","mail","posta","inbox","casella","messaggi","rispondere","risposte","smistare"], profile:{email:94,automation:82,followup:58}, preferredToolId:"power-automate" },
-    { id:"repetitive-automation", label:"Automazione del lavoro ripetitivo", summary:"Eliminare passaggi manuali che vengono ripetuti spesso.", keywords:["ripetitivo","ripetitive","ripetutamente","manuale","manualmente","copia","incolla","copio","incollo","ogni giorno","ogni settimana","perdo tempo","perdo ore","sempre le stesse"], profile:{automation:98,ai:60}, preferredToolId:"power-automate" },
+    { id:"scheduling", label:"Prenotazioni e agenda", summary:"Lasciare che le persone prenotino in autonomia scegliendo gli orari disponibili.", keywords:["appuntamento online","appuntamenti online","prenotazione","prenotazioni","prenotare","prenota","agenda","disponibilita","calendario condiviso","booking","scheduling"], profile:{appointments:100,automation:70,email:35}, preferredToolId:"" },
+    { id:"email-management", label:"Gestione operativa delle email", summary:"Smistare, classificare e gestire le email in ingresso e automatizzare le risposte operative.", keywords:["email","e-mail","mail","posta","inbox","casella","molte email","email in ingresso","richieste via email","richieste email","smistare le email","smistare email","smistarle","filtrare le email","classificare le email","gestire le email","gestire email","rispondere alle email","posta elettronica","posta in arrivo","risposte automatiche","programmare le risposte"], profile:{emailOps:100,automation:82,email:35,followup:35}, preferredToolId:"" },
+    { id:"repetitive-automation", label:"Automazione del lavoro ripetitivo", summary:"Eliminare passaggi manuali che vengono ripetuti spesso.", keywords:["automatizzare","automazione","automazioni","automatizzare attivita","automatizzare le attivita","ripetitivo","ripetitive","ripetutamente","manuale","manualmente","copia","incolla","copio","incollo","ogni giorno","ogni settimana","perdo tempo","perdo ore","sempre le stesse"], profile:{automation:98,ai:60}, preferredToolId:"power-automate" },
     { id:"excel-data", label:"Lavoro con Excel e dati", summary:"Semplificare attività, dati, report e passaggi ripetitivi in Excel.", keywords:["excel","foglio","fogli","tabella","tabelle","celle","report","dashboard","dati","numeri","csv"], profile:{excel:96,automation:72,ai:42}, preferredToolId:"power-automate" },
-    { id:"clients-sales", label:"Gestione di clienti e vendite", summary:"Tenere sotto controllo clienti, lead, richieste e follow-up.", keywords:["cliente","clienti","contatto","contatti","lead","commerciale","vendite","vendita","pipeline","follow up","follow-up","richiamare","ricontattare"], profile:{crm:96,sales:88,followup:86,automation:62}, preferredToolId:"hubspot" },
+    { id:"clients-sales", label:"Gestione di clienti e vendite", summary:"Tenere sotto controllo clienti, lead, richieste e follow-up.", keywords:["contatto","contatti","contatti dei clienti","contatti commerciali","anagrafica clienti","gestire clienti","aumentare vendite","aumentare le vendite","lead","commerciale","vendite","vendita","trattative commerciali","pipeline","follow up","follow-up","richiamare","ricontattare"], profile:{crm:96,sales:88,followup:86,automation:62}, preferredToolId:"hubspot" },
     { id:"quotes", label:"Preventivi e offerte", summary:"Ridurre il lavoro necessario per creare e seguire preventivi e offerte.", keywords:["preventivo","preventivi","offerta","offerte","quotazione","quotazioni"], profile:{quotes:98,sales:72,automation:58}, preferredToolId:"hubspot" },
-    { id:"appointments", label:"Appuntamenti e prenotazioni", summary:"Semplificare la gestione di agenda, riunioni e prenotazioni.", keywords:["appuntamento","appuntamenti","prenotazione","prenotazioni","agenda","calendario","riunione","riunioni","meeting","booking"], profile:{appointments:98,automation:64,crm:52}, preferredToolId:"hubspot" },
-    { id:"projects", label:"Organizzazione di attività e progetti", summary:"Tenere sotto controllo attività, scadenze e lavori senza perdersi passaggi.", keywords:["progetto","progetti","task","attività","scadenza","scadenze","commessa","commesse","lavori","workflow","team"], profile:{projects:94,automation:60,documents:46}, preferredToolId:"monday" },
-    { id:"documents", label:"Gestione documenti", summary:"Centralizzare documenti, contratti e archivi e trovare tutto più facilmente.", keywords:["documenti","documento","contratti","contratto","firma","firme","archivio","archivi","pdf"], profile:{documents:94,automation:58}, preferredToolId:"microsoft-365" },
-    { id:"marketing", label:"Marketing e acquisizione clienti", summary:"Organizzare campagne, contatti e attività di marketing in modo più automatico.", keywords:["marketing","campagna","campagne","newsletter","social","seo","ads","advertising","contenuti","content"], profile:{marketing:96,email:78,automation:68}, preferredToolId:"getresponse" },
+    { id:"projects", label:"Organizzazione di attività e progetti", summary:"Tenere sotto controllo attività, scadenze e lavori senza perdersi passaggi.", keywords:["progetto","progetti","organizzare progetti","gestire progetti","task","commessa","commesse","lavori","workflow","team","scadenze progetto","scadenze dei progetti"], profile:{projects:94,automation:60,documents:46}, preferredToolId:"" },
+    { id:"documents", label:"Gestione documenti", summary:"Centralizzare documenti, contratti e archivi e trovare tutto più facilmente.", keywords:["documenti","documento","gestire documenti","archiviare documenti","contratti","contratto","firma","firme","archivio","archivi","pdf"], profile:{documents:94,automation:58}, preferredToolId:"microsoft-365" },
+    { id:"marketing", label:"Marketing e acquisizione clienti", summary:"Organizzare campagne, newsletter e attività di acquisizione clienti in modo più efficace.", keywords:["marketing","campagna","campagne","campagne pubblicitarie","newsletter","ads","advertising","acquisizione","acquisire clienti","acquisizione clienti","email marketing","brand","contenuti","content"], profile:{marketing:100,email:58,automation:45}, preferredToolId:"" },
+    { id:"seo", label:"SEO e posizionamento sui motori di ricerca", summary:"Migliorare la visibilità organica, analizzare parole chiave e monitorare i concorrenti.", keywords:["seo","posizionamento su google","parole chiave","keyword research","ottimizzazione seo","traffico organico","link building"], profile:{seo:100,marketing:42,excel:22}, preferredToolId:"" },
+    { id:"social-content", label:"Pianificazione di contenuti e social media", summary:"Creare, organizzare e programmare contenuti per i canali social.", keywords:["social","social media","gestire i social","pianificare post","programmare contenuti social","contenuti per i social","contenuti social","post social","programmare post"], profile:{social:100,marketing:48,documents:28}, preferredToolId:"" },
+    { id:"accounting", label:"Contabilità, fatture e pagamenti", summary:"Gestire fatturazione, contabilità, incassi e scadenze amministrative con meno lavoro manuale.", keywords:["fattura","fatture","fatturazione","contabilità","contabilita","contabile","pagamenti","incassi","sollecito pagamento","solleciti","prima nota","gestionale contabile","billing"], profile:{accounting:100,quotes:72,documents:68,excel:55,automation:45}, preferredToolId:"" },
+    { id:"support", label:"Assistenza e richieste dei clienti", summary:"Organizzare ticket, richieste di assistenza e risposte ai clienti senza perdere segnalazioni.", keywords:["assistenza","supporto","supporto clienti","assistenza clienti","ticket","help desk","helpdesk","customer support","richieste di supporto"], profile:{support:100,crm:64,email:56,followup:62,automation:50}, preferredToolId:"" },
+    { id:"website", label:"Creazione di siti web e landing page", summary:"Creare o migliorare un sito, una pagina web o una landing page per presentare un'attività e acquisire contatti.", keywords:["sito web","sito internet","creare un sito","creare siti","realizzare un sito","landing page","pagina web","website","web design"], profile:{website:100,marketing:62,ecommerce:38,documents:12}, preferredToolId:"" },
+    { id:"ecommerce", label:"Vendita online ed e-commerce", summary:"Aprire o migliorare un negozio online e gestire catalogo, ordini e pagamenti.", keywords:["e-commerce","ecommerce","negozio online","vendere online","shop online","negozio digitale","ordini online","catalogo prodotti","carrello","online store"], profile:{commercePlatform:100,ecommerce:100,sales:60,marketing:20,automation:35,email:10}, preferredToolId:"" },
     { id:"generic-productivity", label:"Produttività e semplificazione del lavoro", summary:"Ridurre passaggi inutili e trovare uno strumento più semplice per lavorare.", keywords:[], profile:{automation:52,documents:38,projects:30}, preferredToolId:"microsoft-365" }
   ];
 
@@ -382,32 +472,89 @@
   }
 
   function interpretNeed(value) {
-    const text=normalizeText(value);
-    if(!text) return {kind:"empty",label:"",summary:"",confidence:0,profile:{},preferredToolId:""};
-    if(isGreeting(text)) return {kind:"greeting",label:"Conversazione",summary:"Un saluto non contiene ancora un bisogno da risolvere.",confidence:100,profile:{},preferredToolId:""};
+    const text = normalizeText(value);
+    if (!text) {
+      return { kind:"empty", label:"", summary:"", confidence:0, profile:{}, matchedIntents:[], preferredToolId:"" };
+    }
+    if (isGreeting(text)) {
+      return { kind:"greeting", id:"greeting", label:"Conversazione", summary:"Un saluto non contiene ancora un bisogno da risolvere.", confidence:100, profile:{}, matchedIntents:[], preferredToolId:"" };
+    }
 
-    let best=NEED_INTENTS[NEED_INTENTS.length-1],bestMatches=0;
-    NEED_INTENTS.forEach(function(intent){
-      if(!intent.keywords.length) return;
-      const matches=intent.keywords.reduce(function(count,k){
-        return count+(text.indexOf(normalizeText(k))>=0?1:0);
-      },0);
-      if(matches>bestMatches){bestMatches=matches;best=intent;}
+    /*
+      Multi-intent diagnosis:
+      a real problem often touches more than one process. We combine
+      the needs expressed by the user instead of forcing one keyword
+      to select a predetermined brand.
+    */
+    const matches = [];
+    NEED_INTENTS.forEach(function(intent) {
+      if (!intent.keywords || !intent.keywords.length) return;
+      const matched = [];
+      let score = 0;
+      intent.keywords.forEach(function(keyword) {
+        const key = normalizeText(keyword);
+        if (!key || matched.indexOf(key) >= 0) return;
+        /* Match complete words/phrases, not accidental substrings. */
+        const paddedText = " " + text + " ";
+        if (paddedText.indexOf(" " + key + " ") < 0) return;
+        matched.push(key);
+        const phraseBonus = key.indexOf(" ") >= 0 ? 2 : 0;
+        score += (key.length >= 12 ? 3 : key.length >= 7 ? 2 : 1) + phraseBonus;
+      });
+      if (matched.length && score >= 2) {
+        matches.push({ intent:intent, score:score, matchedKeywords:matched });
+      }
     });
 
-    const confidence=bestMatches
-      ? Math.min(98,58+bestMatches*12+Math.min(20,Math.floor(text.length/40)*5))
-      : Math.min(72,44+Math.min(24,Math.floor(text.length/12)*4));
+    matches.sort(function(a,b) {
+      if (b.score !== a.score) return b.score-a.score;
+      return b.matchedKeywords.length-a.matchedKeywords.length;
+    });
 
+    /* Ignore weak incidental mentions (for example "contatti" in a website request).
+       Secondary needs must contain more than one broad keyword or a substantive phrase. */
+    const meaningfulMatches = matches.filter(function(match,index) {
+      const highSignal = match.matchedKeywords.some(function(keyword) {
+        return [
+          "preventivo","preventivi","offerta","offerte","quotazione","quotazioni",
+          "fattura","fatture","fatturazione","ticket","help desk","seo","parole chiave",
+          "landing page","sito web","social media","e-commerce","negozio online",
+          "prenotazioni","richieste via email"
+        ].includes(keyword);
+      });
+      return index === 0 || match.score >= 3 || match.matchedKeywords.length >= 2 || highSignal;
+    });
+
+    const profile = {};
+    meaningfulMatches.forEach(function(match,index) {
+      const weight = index===0 ? 1 : index===1 ? 0.55 : 0.35;
+      Object.keys(match.intent.profile || {}).forEach(function(need) {
+        const contribution = Number(match.intent.profile[need] || 0) * weight;
+        profile[need] = Math.max(Number(profile[need] || 0), contribution);
+      });
+    });
+
+    const best = meaningfulMatches[0] && meaningfulMatches[0].intent;
+    const bestScore = meaningfulMatches[0] ? meaningfulMatches[0].score : 0;
+    const secondScore = meaningfulMatches[1] ? meaningfulMatches[1].score : 0;
+    const lengthSignal = Math.min(12, Math.floor(text.length / 45) * 3);
+    const separationSignal = bestScore ? Math.min(10, Math.max(0, bestScore-secondScore) * 2) : 0;
+    const confidence = best
+      ? Math.min(96, 48 + Math.min(28, bestScore * 5) + lengthSignal + separationSignal)
+      : Math.min(48, 24 + Math.min(20, Math.floor(text.length / 35) * 4));
+
+    const fallback = NEED_INTENTS[NEED_INTENTS.length-1];
     return {
       kind:"need",
-      id:best.id,
-      label:best.label,
-      summary:best.summary,
+      id:best ? best.id : fallback.id,
+      label:best ? best.label : fallback.label,
+      summary:best ? best.summary : "Il problema è ancora ampio: serve capire quale processo vuoi cambiare prima di consigliare un marchio.",
       confidence:confidence,
-      matchedKeywords:bestMatches,
-      profile:Object.assign({},best.profile),
-      preferredToolId:best.preferredToolId||""
+      matchedKeywords:meaningfulMatches.reduce(function(sum,item){return sum+item.matchedKeywords.length;},0),
+      matchedIntents:meaningfulMatches.slice(0,5).map(function(item){return {id:item.intent.id,label:item.intent.label,score:item.score};}),
+      profile:profile,
+      /* Kept only for backwards compatibility. Never used to force a brand. */
+      preferredToolId:""
     };
   }
 
@@ -1435,26 +1582,6 @@
     }
 
 
-    if (
-      activity.includes(
-        "professionista"
-      )
-    ) {
-
-      profile.crm =
-        Math.max(
-          profile.crm,
-          45
-        );
-
-      profile.sales =
-        Math.max(
-          profile.sales,
-          45
-        );
-    }
-
-
     return profile;
   }
 
@@ -1577,448 +1704,126 @@
      8. USER CONSTRAINTS
      ========================================================= */
 
-  function normalizeAnswerTeam(
-    value
-  ) {
+  function normalizeTeamBucket(value) {
+    const t = normalizeText(value);
+    if (!t) return "";
 
-    const t =
-      normalizeText(
-        value
-      );
-
-
-    if (!t) {
-      return "";
+    if (t.includes("solo") || t.includes("freelance") || t.includes("one person")) {
+      return "solo";
+    }
+    if (t.includes("50+") || t.includes("51+") || t.includes("enterprise")) {
+      return "51+";
     }
 
-
-    if (
-      t.includes(
-        "solo"
-      )
-    ) {
-
-      return "Solo io";
+    const nums = t.match(/\d+/g) || [];
+    if (nums.length >= 2) {
+      const first = Number(nums[0]);
+      const second = Number(nums[1]);
+      if (first === 2 && second === 5) return "2–5";
+      if (first === 6 && second === 20) return "6–20";
+      if (first === 21 && second === 50) return "21–50";
     }
 
-
-    if (
-      t.includes(
-        "2 5"
-      ) ||
-      t.includes(
-        "2-5"
-      )
-    ) {
-
-      return "2–5";
-    }
-
-
-    if (
-      t.includes(
-        "6 20"
-      ) ||
-      t.includes(
-        "6-20"
-      )
-    ) {
-
-      return "6–20";
-    }
-
-
-    if (
-      t.includes(
-        "21 50"
-      ) ||
-      t.includes(
-        "21-50"
-      )
-    ) {
-
-      return "21–50";
-    }
-
-
-    if (
-      t.includes(
-        "50"
-      )
-    ) {
-
-      return "50+";
-    }
-
-
-    return String(
-      value
-    );
+    return t;
   }
 
 
-  function passesTeamFilter(
-    tool,
-    answers
-  ) {
+  function passesTeamFilter(tool, answers) {
+    const rawTeam = getAnswer(answers, ["team", "teamSize"], "");
+    if (!rawTeam || !tool.team.length) return true;
 
-    const rawTeam =
-      getAnswer(
-        answers,
-        [
-          "team",
-          "teamSize"
-        ],
-        ""
-      );
+    const wanted = normalizeTeamBucket(rawTeam);
+    const available = tool.team.map(normalizeTeamBucket).filter(Boolean);
+    if (!available.length) return true;
 
+    return available.includes(wanted);
+  }
 
-    if (
-      !rawTeam ||
-      !tool.team.length
-    ) {
+  function parseBudget(value) {
+    const raw = String(value == null ? "" : value).trim();
+    const text = normalizeText(raw).replace(/€/g, "").trim();
 
-      return true;
+    if (!text || text === "non definito" || text === "da valutare" || text === "non indicato") {
+      return { min: 0, max: Infinity, label: "" };
     }
 
+    const nums = (text.match(/\d+(?:[.,]\d+)?/g) || [])
+      .map(function(x) { return Number(x.replace(",", ".")); })
+      .filter(Number.isFinite);
 
-    const wanted =
-      normalizeText(
-        normalizeAnswerTeam(
-          rawTeam
-        )
-      );
-
-
-    const available =
-      tool.team
-        .map(
-          normalizeText
-        )
-        .filter(Boolean);
-
-
-    if (
-      !available.length
-    ) {
-
-      return true;
+    if (!nums.length) {
+      return { min: 0, max: Infinity, label: raw };
     }
 
-
-    if (
-      available.includes(
-        wanted
-      )
-    ) {
-
-      return true;
+    /* €0 means a strictly free option. It must not be confused with 10, 100 or 250. */
+    if (nums.length === 1 && nums[0] === 0 && !/[1-9]/.test(text)) {
+      return { min: 0, max: 0, label: raw };
     }
 
-
-    const wantedSolo =
-      wanted.includes(
-        "solo"
-      );
-
-
-    if (wantedSolo) {
-
-      return available.some(
-        function (x) {
-
-          return (
-            x.includes(
-              "solo"
-            ) ||
-            x.includes(
-              "freelance"
-            ) ||
-            x.includes(
-              "1"
-            )
-          );
-        }
-      );
+    if (text.includes("+")) {
+      return { min: nums[0], max: Infinity, label: raw };
     }
 
-
-    const wantedLarge =
-      wanted.includes(
-        "50"
-      );
-
-
-    if (
-      wantedLarge
-    ) {
-
-      return available.some(
-        function (x) {
-
-          return (
-            x.includes(
-              "50"
-            ) ||
-            x.includes(
-              "enterprise"
-            )
-          );
-        }
-      );
+    if (nums.length >= 2) {
+      return { min: nums[0], max: nums[1], label: raw };
     }
 
+    return { min: 0, max: nums[0], label: raw };
+  }
 
-    return false;
+  function getPriceEvidence(tool) {
+    const priceType = normalizeText(tool && tool.priceType);
+    const priceValue = normalizeText(tool && tool.price);
+    const explicitlyFree = !!(tool && tool.free === true) ||
+      ["free", "gratis", "gratuito", "gratuita", "piano gratuito"].includes(priceType) ||
+      ["free", "gratis", "gratuito", "gratuita", "piano gratuito"].includes(priceValue);
+
+    if (explicitlyFree) {
+      return { known: true, free: true, monthlyCost: 0, source: "explicit-free" };
+    }
+
+    const fields = ["monthlyPrice", "startingPrice", "monthlyCost", "cost", "price"];
+    const values = fields.map(function(key) { return tool && tool[key]; })
+      .filter(function(value) {
+        return (typeof value === "number" && Number.isFinite(value)) ||
+          (typeof value === "string" && value.trim() && !/^https?:\/\//i.test(value.trim()));
+      });
+
+    const source = values.join(" ");
+    const nums = (source.match(/\d+(?:[.,]\d+)?/g) || [])
+      .map(function(x) { return Number(x.replace(",", ".")); })
+      .filter(Number.isFinite);
+
+    if (!nums.length) {
+      return { known: false, free: false, monthlyCost: null, source: "" };
+    }
+
+    const cost = Math.min.apply(Math, nums);
+    return { known: true, free: cost === 0, monthlyCost: cost, source: source };
   }
 
 
-  function parseBudget(
-    value
-  ) {
-
-    const text =
-      normalizeText(
-        value
-      );
-
-
-    if (!text) {
-
-      return {
-        min: 0,
-        max: Infinity,
-        label: ""
-      };
-    }
-
-
-    if (
-      text.includes(
-        "0"
-      )
-    ) {
-
-      return {
-        min: 0,
-        max: 0,
-        label: "€0"
-      };
-    }
-
-
-    const nums =
-      text.match(
-        /\d+(?:[.,]\d+)?/g
-      ) || [];
-
-
-    const parsed =
-      nums
-        .map(
-          function (x) {
-
-            return Number(
-              x.replace(
-                ",",
-                "."
-              )
-            );
-          }
-        )
-        .filter(
-          Number.isFinite
-        );
-
-
-    if (
-      !parsed.length
-    ) {
-
-      return {
-        min: 0,
-        max: Infinity,
-        label: text
-      };
-    }
-
-
-    if (
-      parsed.length >= 2
-    ) {
-
-      return {
-        min:
-          parsed[0],
-
-        max:
-          parsed[1],
-
-        label:
-          text
-      };
-    }
-
-
-    if (
-      text.includes(
-        "500"
-      )
-    ) {
-
-      return {
-        min:
-          parsed[0],
-
-        max:
-          Infinity,
-
-        label:
-          text
-      };
-    }
-
-
-    return {
-      min: 0,
-      max: parsed[0],
-      label: text
-    };
+  function extractMonthlyCost(tool) {
+    const evidence = getPriceEvidence(tool);
+    return evidence.known ? evidence.monthlyCost : null;
   }
 
+  function passesBudgetFilter(tool, answers) {
+    const budget = parseBudget(getAnswer(answers, ["budget", "monthlyBudget"], ""));
+    if (!budget.label) return true;
 
-  function extractMonthlyCost(
-    tool
-  ) {
+    const evidence = getPriceEvidence(tool);
 
-    const source = [
-      tool.price,
-      tool.monthlyPrice,
-      tool.startingPrice,
-      tool.pricing,
-      tool.cost
-    ].join(" ");
-
-
-    const nums =
-      source.match(
-        /\d+(?:[.,]\d+)?/g
-      ) || [];
-
-
-    const values =
-      nums
-        .map(
-          function (x) {
-
-            return Number(
-              x.replace(
-                ",",
-                "."
-              )
-            );
-          }
-        )
-        .filter(
-          Number.isFinite
-        );
-
-
-    if (
-      !values.length
-    ) {
-
-      return 0;
+    /* A zero budget is a hard requirement: unknown pricing is not evidence of a free plan. */
+    if (budget.max === 0) {
+      return evidence.known && evidence.monthlyCost === 0;
     }
 
+    /* Unknown prices stay eligible for comparison, but receive a neutral score and a visible warning. */
+    if (!evidence.known) return true;
 
-    return Math.min.apply(
-      Math,
-      values
-    );
+    return evidence.monthlyCost <= budget.max;
   }
-
-
-  function passesBudgetFilter(
-    tool,
-    answers
-  ) {
-
-    const budget =
-      parseBudget(
-        getAnswer(
-          answers,
-          [
-            "budget",
-            "monthlyBudget"
-          ],
-          ""
-        )
-      );
-
-
-    if (
-      !budget.label
-    ) {
-
-      return true;
-    }
-
-
-    if (
-      budget.max === 0
-    ) {
-
-      if (
-        tool.free === true
-      ) {
-
-        return true;
-      }
-
-
-      if (
-        normalizeText(
-          tool.priceType
-        ).includes(
-          "free"
-        )
-      ) {
-
-        return true;
-      }
-
-
-      const cost =
-        extractMonthlyCost(
-          tool
-        );
-
-
-      return cost === 0;
-    }
-
-
-    const cost =
-      extractMonthlyCost(
-        tool
-      );
-
-
-    if (
-      !cost
-    ) {
-
-      return true;
-    }
-
-
-    return (
-      cost <=
-      budget.max
-    );
-  }
-
 
   function passesCountryLanguageFilter(
     tool,
@@ -2280,15 +2085,13 @@
     }
 
 
-    if (
-      !passesBudgetFilter(
-        tool,
-        answers
-      )
-    ) {
-
+    if (!passesBudgetFilter(tool, answers)) {
+      const budget = parseBudget(getAnswer(answers, ["budget", "monthlyBudget"], ""));
+      const evidence = getPriceEvidence(tool);
       reasons.push(
-        "Fuori dal budget indicato."
+        budget.max === 0 && !evidence.known
+          ? "Prezzo non verificato: non posso confermare che esista un piano gratuito adeguato."
+          : "Costo superiore al budget indicato."
       );
     }
 
@@ -2565,89 +2368,20 @@
   }
 
 
-  function budgetScore(
-    tool,
-    answers
-  ) {
+  function budgetScore(tool, answers) {
+    const budget = parseBudget(getAnswer(answers, ["budget", "monthlyBudget"], ""));
+    if (!budget.label) return 75;
 
-    const budget =
-      parseBudget(
-        getAnswer(
-          answers,
-          [
-            "budget",
-            "monthlyBudget"
-          ],
-          ""
-        )
-      );
+    const evidence = getPriceEvidence(tool);
+    if (!evidence.known) return budget.max === 0 ? 0 : 55;
+    if (budget.max === 0) return evidence.monthlyCost === 0 ? 100 : 0;
 
-
-    if (
-      !budget.label
-    ) {
-
-      return 75;
-    }
-
-
-    if (
-      budget.max === 0
-    ) {
-
-      return passesBudgetFilter(
-        tool,
-        answers
-      )
-        ? 100
-        : 0;
-    }
-
-
-    const cost =
-      extractMonthlyCost(
-        tool
-      );
-
-
-    if (
-      !cost
-    ) {
-
-      return 85;
-    }
-
-
-    if (
-      cost <=
-      budget.max * 0.5
-    ) {
-
-      return 100;
-    }
-
-
-    if (
-      cost <=
-      budget.max
-    ) {
-
-      return 92;
-    }
-
-
-    if (
-      cost <=
-      budget.max * 1.25
-    ) {
-
-      return 45;
-    }
-
-
+    const cost = evidence.monthlyCost;
+    if (cost <= budget.max * 0.5) return 100;
+    if (cost <= budget.max) return 92;
+    if (cost <= budget.max * 1.25) return 45;
     return 10;
   }
-
 
   function integrationMatchScore(
     tool,
@@ -2765,9 +2499,21 @@
       );
 
 
-    let score =
-      75;
+    let score = 75;
 
+    /* With no declared skill level, prefer products a non-specialist can start using. */
+    if (!tech) {
+      const supported = (tool.tech || []).map(normalizeText);
+      const hasBase = supported.some(function(value) {
+        return value.includes("base") || value.includes("beginner");
+      });
+      const advancedOnly = supported.length > 0 && !hasBase &&
+        supported.every(function(value) {
+          return value.includes("avanzato") || value.includes("advanced");
+        });
+      if (hasBase) score += 8;
+      else if (advancedOnly) score -= 10;
+    }
 
     if (
       tech.includes(
@@ -2811,31 +2557,12 @@
     }
 
 
-    if (
-      automation.includes(
-        "semplice"
-      )
-    ) {
-
-      score +=
-        scoreByLabels(
-          tool.automation,
-          "Semplice"
-        ) - 70;
-    }
-
-
-    if (
-      automation.includes(
-        "avanzato"
-      )
-    ) {
-
-      score +=
-        scoreByLabels(
-          tool.automation,
-          "Avanzato"
-        ) - 70;
+    if (automation.includes("semplice")) {
+      score += scoreByLabels(tool.automation, "Semplice") - 70;
+    } else if (automation.includes("smart")) {
+      score += scoreByLabels(tool.automation, "Smart") - 70;
+    } else if (automation.includes("ai")) {
+      score += scoreByLabels(tool.automation, "AI Mode") - 70;
     }
 
 
@@ -2886,59 +2613,16 @@
   }
 
 
-  function scalabilityScore(
-    tool,
-    answers
-  ) {
-
-    const team =
-      normalizeText(
-        getAnswer(
-          answers,
-          [
-            "team",
-            "teamSize"
-          ],
-          ""
-        )
-      );
-
-
-    if (!team) {
-
-      return 75;
+  function scalabilityScore(tool, answers) {
+    const team = getAnswer(answers, ["team", "teamSize"], "");
+    const bucket = normalizeTeamBucket(team);
+    if (!bucket) return 75;
+    if (bucket === "51+") {
+      return passesTeamFilter(tool, { team: team }) ? 100 : 35;
     }
-
-
-    if (
-      team.includes(
-        "50"
-      )
-    ) {
-
-      return scoreByLabels(
-        tool.team,
-        "50+"
-      );
-    }
-
-
-    if (
-      team.includes(
-        "21"
-      )
-    ) {
-
-      return scoreByLabels(
-        tool.team,
-        "21–50"
-      );
-    }
-
-
+    if (bucket === "21–50") return scoreByLabels(tool.team, "21–50");
     return 75;
   }
-
 
   function automationScore(
     tool,
@@ -2960,30 +2644,10 @@
     }
 
 
-    if (
-      value.includes(
-        "semplice"
-      )
-    ) {
-
-      return scoreByLabels(
-        tool.automation,
-        "Semplice"
-      );
-    }
-
-
-    if (
-      value.includes(
-        "avanzato"
-      )
-    ) {
-
-      return scoreByLabels(
-        tool.automation,
-        "Avanzato"
-      );
-    }
+    if (value.includes("semplice")) return scoreByLabels(tool.automation, "Semplice");
+    if (value.includes("smart")) return scoreByLabels(tool.automation, "Smart");
+    if (value.includes("ai")) return scoreByLabels(tool.automation, "AI Mode");
+    if (value.includes("avanzato")) return scoreByLabels(tool.automation, "AI Mode");
 
 
     return 75;
@@ -3320,6 +2984,28 @@
         : 50;
 
 
+    /* A specialist workflow should beat a general suite with many unrelated features. */
+    const category = normalizeText(tool.category || "");
+
+    if (role.key === "automation") {
+      const isSpecialist = /automation|automazione|workflow|integration/.test(category);
+      const isBroadBusinessSuite = /crm|enterprise|marketing/.test(category);
+      if (isSpecialist) fit += 14;
+      else if (isBroadBusinessSuite) fit -= 14;
+    } else if (role.key === "quotes") {
+      if (/documents|documenti|quotes|preventivi|signature|signatures/.test(category)) fit += 16;
+      else if (/crm|enterprise/.test(category)) fit -= 8;
+    } else if (role.key === "documents") {
+      if (/documents|documenti|storage|productivity|workspace|pdf/.test(category)) fit += 12;
+      else if (/automation/.test(category)) fit -= 10;
+    } else if (role.key === "seo") {
+      if (/seo/.test(category)) fit += 16;
+      else if (/email marketing|crm|e-commerce/.test(category)) fit -= 8;
+    } else if (role.key === "social") {
+      if (/design|social|content|creator/.test(category)) fit += 14;
+      else if (/email marketing|crm|seo/.test(category)) fit -= 10;
+    }
+
     if (
       tool.roles &&
       typeof tool.roles ===
@@ -3370,9 +3056,36 @@
   }
 
 
+  function strategicRoleFit(tool, role, answers) {
+    let fit = calculatePrimaryRoleFit(tool, role);
+    const category = normalizeText(tool && tool.category || "");
+    const team = getAnswer(answers, ["team", "teamSize"], "");
+
+    /* Enterprise suites are strong when the organisation asks for them.
+       When team size is unknown, avoid making them the default for a small operator. */
+    if (role && role.key === "crmSales") {
+      const supportedTeams = (tool.team || []).map(normalizeTeamBucket);
+      if (!team && !supportedTeams.includes("solo")) {
+        /* Do not assume a two-person sales team when the user has not told us. */
+        fit -= 7;
+      }
+      if (!team && category.includes("enterprise")) {
+        fit -= 16;
+      } else if (category.includes("enterprise") && normalizeTeamBucket(team) === "6–20") {
+        fit -= 18;
+      } else if (category.includes("enterprise") && normalizeTeamBucket(team) === "21–50") {
+        fit -= 6;
+      }
+    }
+
+    return clamp(fit, 0, 100);
+  }
+
+
   function choosePrimary(
     rankedTools,
-    dominantRole
+    dominantRole,
+    answers
   ) {
 
     if (
@@ -3395,15 +3108,8 @@
       function (tool) {
 
         const selectionScore =
-          Number(
-            tool.compatibility ||
-            0
-          ) * 0.40 +
-
-          calculatePrimaryRoleFit(
-            tool,
-            dominantRole
-          ) * 0.60;
+          Number(tool.compatibility || 0) * 0.70 +
+          strategicRoleFit(tool, dominantRole, answers) * 0.30;
 
 
         if (
@@ -3479,11 +3185,13 @@
 
 
           const roleFit =
-            calculatePrimaryRoleFit(
+            strategicRoleFit(
               tool,
-              dominantRole
+              dominantRole,
+              answers
             );
 
+          const priceEvidence = getPriceEvidence(tool);
 
           const item =
             Object.assign(
@@ -3498,10 +3206,9 @@
                   ),
 
                 businessScore:
-                  round(
-                    business.total,
-                    1
-                  ),
+                  business.total == null
+                    ? null
+                    : round(business.total, 1),
 
                 business:
                   business,
@@ -3573,7 +3280,16 @@
                   calculatePreserveBonus(
                     tool,
                     answers
-                  )
+                  ),
+
+                budgetPriceVerified:
+                  priceEvidence.known,
+
+                budgetPriceMonthly:
+                  priceEvidence.monthlyCost,
+
+                budgetFreeVerified:
+                  priceEvidence.known && priceEvidence.monthlyCost === 0
               }
             );
 
@@ -3583,12 +3299,12 @@
               Number(
                 item.compatibility ||
                 0
-              ) * 0.82 +
+              ) * 0.70 +
 
               Number(
                 item.primaryRoleFit ||
                 0
-              ) * 0.18,
+              ) * 0.30,
 
               1
             );
@@ -4056,7 +3772,8 @@
     const primary =
       choosePrimary(
         candidates,
-        dominantRole
+        dominantRole,
+        answers
       );
 
 
@@ -4719,146 +4436,139 @@
   }
 
 
-  function calculateBusinessScore(
-    tool
-  ) {
-
-    const raw = {
-
-      commission:
-        normalizeScore(
-          valueFromTool(
-            tool,
-            [
-              "commission",
-              "affiliateCommission",
-              "commissionScore"
-            ],
-            60
-          ),
-          60
-        ),
-
-      recurring:
-        normalizeScore(
-          valueFromTool(
-            tool,
-            [
-              "recurring",
-              "recurringScore",
-              "recurringCommission"
-            ],
-            60
-          ),
-          60
-        ),
-
-      conversion:
-        normalizeScore(
-          valueFromTool(
-            tool,
-            [
-              "conversion",
-              "conversionScore"
-            ],
-            65
-          ),
-          65
-        ),
-
-      productPrice:
-        normalizeScore(
-          valueFromTool(
-            tool,
-            [
-              "productPrice",
-              "productPriceScore"
-            ],
-            60
-          ),
-          60
-        ),
-
-      attribution:
-        normalizeScore(
-          valueFromTool(
-            tool,
-            [
-              "attribution",
-              "attributionScore"
-            ],
-            65
-          ),
-          65
-        ),
-
-      marketSize:
-        normalizeScore(
-          valueFromTool(
-            tool,
-            [
-              "marketSize",
-              "marketSizeScore"
-            ],
-            70
-          ),
-          70
-        ),
-
-      reliability:
-        normalizeScore(
-          valueFromTool(
-            tool,
-            [
-              "reliability",
-              "reliabilityScore"
-            ],
-            75
-          ),
-          75
-        )
+  function calculateBusinessScore(tool) {
+    /*
+      Internal partner economics are evaluated separately from customer fit.
+      Registry facts are used only where published; unknown conversion, price,
+      market and product-reliability data remain unknown.
+    */
+    const registry = typeof window !== "undefined"
+      ? (window.ProjectXAffiliateRegistry || {})
+      : {};
+    const program = registry[String(tool && tool.id || "")] || null;
+    const aliases = {
+      commission:["commission","affiliateCommission","commissionScore"],
+      recurring:["recurring","recurringScore","recurringCommission"],
+      conversion:["conversion","conversionScore"],
+      productPrice:["productPrice","productPriceScore"],
+      attribution:["attribution","attributionScore"],
+      marketSize:["marketSize","marketSizeScore"],
+      reliability:["reliability","reliabilityScore"]
     };
+    const weights = CONFIG.BUSINESS_WEIGHTS;
+    const components = {};
+    const missing = [];
+    let observedWeight = 0;
+    let weightedTotal = 0;
+    let totalWeight = 0;
 
-
-    const W =
-      CONFIG.BUSINESS_WEIGHTS;
-
-
-    let totalWeight =
-      0;
-
-
-    let total =
-      0;
-
-
-    Object.keys(
-      W
-    ).forEach(
-      function (key) {
-
-        totalWeight +=
-          W[key];
-
-
-        total +=
-          raw[key] *
-          W[key];
+    function explicitValue(key) {
+      return valueFromTool(tool, aliases[key], null);
+    }
+    function publishedCommissionScore() {
+      if (!program || !program.commissionLabel) return null;
+      const label = String(program.commissionLabel);
+      /* An "up to" headline is not a base rate; do not score it optimistically. */
+      if (/fino\\s+a/i.test(label) && !/base/i.test(label)) return null;
+      const match = label.match(/\d+(?:[.,]\d+)?\s*%/);
+      if (!match) return null;
+      const value = Number(match[0].replace("%","").replace(",","."));
+      return Number.isFinite(value) && value >= 0 ? Math.min(100, value) : null;
+    }
+    function registryValue(key) {
+      if (!program) return null;
+      if (key === "commission") return publishedCommissionScore();
+      if (key === "recurring" && typeof program.recurring === "boolean") {
+        return program.recurring ? 100 : 35;
       }
-    );
+      if (key === "attribution" && Number.isFinite(Number(program.cookieDays)) && program.cookieDays !== null) {
+        return Math.min(100, Math.max(0, Number(program.cookieDays) / 180 * 100));
+      }
+      return null;
+    }
 
+    Object.keys(weights).forEach(function(key) {
+      totalWeight += weights[key];
+      const direct = explicitValue(key);
+      const value = direct === null || direct === undefined || direct === ""
+        ? registryValue(key)
+        : direct;
+      if (value === null || value === undefined || value === "") {
+        missing.push(key);
+        return;
+      }
+      const score = normalizeScore(value, 0);
+      components[key] = score;
+      observedWeight += weights[key];
+      weightedTotal += score * weights[key];
+    });
 
+    const coverage = totalWeight ? Math.round((observedWeight / totalWeight) * 100) : 0;
+    const dataReady = observedWeight === totalWeight;
     return {
-
-      total:
-        totalWeight
-          ? total /
-            totalWeight
-          : 0,
-
-      components:
-        raw
+      /* Do not publish a numeric score while any weighted input is missing. */
+      total: dataReady ? weightedTotal / totalWeight : null,
+      components: components,
+      evaluatedComponents: Object.keys(components),
+      missingComponents: missing,
+      dataCoverage: coverage,
+      dataReady: dataReady,
+      status: observedWeight === 0 ? "not_evaluated" : dataReady ? "complete" : "partial",
+      partnerProgram: program ? {
+        verified: Boolean(program.verified),
+        commissionLabel: program.commissionLabel || "",
+        recurring: typeof program.recurring === "boolean" ? program.recurring : null,
+        durationLabel: program.durationLabel || "",
+        cookieDays: Number.isFinite(Number(program.cookieDays)) && program.cookieDays !== null ? Number(program.cookieDays) : null,
+        officialProgramUrl: program.officialProgramUrl || "",
+        sourceUrl: program.sourceUrl || ""
+      } : null,
+      note: dataReady
+        ? "Punteggio commerciale calcolato sui sette indicatori del modello. Il modello privilegia la ricorrenza come scelta strategica; i tassi percentuali usano la prima condizione base pubblicata, non il tier massimo."
+        : "Punteggio commerciale non calcolato: i dati disponibili sono parziali. La copertura misura la completezza, non la redditività. I tassi percentuali usano la prima condizione base pubblicata; importi fissi e massimali non vengono convertiti in percentuali."
     };
+  }
+
+  function getCommercialOpportunityCatalog() {
+    const registry = typeof window !== "undefined"
+      ? (window.ProjectXAffiliateRegistry || {})
+      : {};
+    const database = getDatabase();
+    const rows = [];
+
+    database.forEach(function(tool) {
+      const program = registry[String(tool.id || "")];
+      if (!program) return;
+      const assessment = calculateBusinessScore(tool);
+      if (!assessment) return;
+
+      rows.push({
+        id:tool.id,
+        name:tool.name,
+        category:tool.category || "",
+        score:assessment.total === null ? null : round(assessment.total, 1),
+        dataCoverage:assessment.dataCoverage,
+        status:assessment.status,
+        verifiedProgram:Boolean(program.verified),
+        commissionLabel:program.commissionLabel || "",
+        recurring:typeof program.recurring === "boolean" ? program.recurring : null,
+        durationLabel:program.durationLabel || "",
+        cookieDays:program.cookieDays == null ? null : Number(program.cookieDays),
+        officialProgramUrl:program.officialProgramUrl || "",
+        sourceUrl:program.sourceUrl || "",
+        productUrl:program.productUrl || "",
+        envKey:program.envKey || "",
+        evaluatedComponents:assessment.evaluatedComponents,
+        missingComponents:assessment.missingComponents,
+        assessmentNote:assessment.note
+      });
+    });
+
+    return rows.sort(function(a,b) {
+      if (b.dataCoverage !== a.dataCoverage) return b.dataCoverage-a.dataCoverage;
+      if (b.score !== a.score) return b.score-a.score;
+      return a.name.localeCompare(b.name, "it");
+    });
   }
 
 
@@ -4884,14 +4594,12 @@
       di essere utilizzato.
     */
 
-    const needInterpretation =
-      interpretNeed(
-        getAnswer(
-          answers,
-          ["painPoint","pain","problem","problems"],
-          ""
-        )
-      );
+    const needInput = [
+      getAnswer(answers, ["painPoint","pain","problem","problems"], ""),
+      getAnswer(answers, ["goals","goal","objective","objectives"], "")
+    ].join(" ");
+
+    const needInterpretation = interpretNeed(needInput);
 
     const mergedAiProfile =
       Object.assign(
@@ -4948,26 +4656,6 @@
     }
 
 
-    if (
-      needInterpretation.preferredToolId &&
-      Array.isArray(rankedTools) &&
-      rankedTools.length
-    ) {
-      rankedTools.forEach(function(tool) {
-        if (String(tool.id || "") === String(needInterpretation.preferredToolId)) {
-          tool.rankingScore = round(Number(tool.rankingScore || 0) + 18, 1);
-          tool.solutionPreferred = true;
-        }
-      });
-
-      rankedTools.sort(function(a,b){
-        if (b.rankingScore !== a.rankingScore) return b.rankingScore-a.rankingScore;
-        return Number(b.compatibility||0)-Number(a.compatibility||0);
-      });
-    }
-
-
-
     let stack =
       buildStack(
         rankedTools,
@@ -4976,72 +4664,42 @@
         dominantRole
       );
 
-    const preferredSolution =
-      needInterpretation.preferredToolId
-        ? rankedTools.find(function(tool){
-            return String(tool.id || "") === String(needInterpretation.preferredToolId);
-          })
-        : null;
+    /*
+      The primary recommendation is the highest user-fit result.
+      Stack building may add complementary tools, but cannot replace
+      the best-ranked primary with a preselected or commercial choice.
+    */
+    const primaryCandidate =
+      rankedTools[0] ||
+      choosePrimary(rankedTools, dominantRole, answers) ||
+      null;
 
-    if (preferredSolution) {
-      stack = stack.filter(function(tool){
-        return String(tool.id || "") !== String(preferredSolution.id || "");
+    const diagnosisReady =
+      needInterpretation.kind === "need" &&
+      Boolean(needInterpretation.id) &&
+      needInterpretation.id !== "generic-productivity" &&
+      Number(needInterpretation.confidence || 0) >= 55;
+
+    const selectedBudget = parseBudget(getAnswer(answers, ["budget", "monthlyBudget"], ""));
+    const hasHardFilterMatch = rankedTools.some(function(tool) { return tool.filterPassed; });
+    const noVerifiedFreeOption = !!(selectedBudget.label && selectedBudget.max === 0 && !hasHardFilterMatch);
+    const noHardMatch = rankedTools.length > 0 && !hasHardFilterMatch;
+
+    /* Never present a product that violates a declared hard constraint as the winning decision. */
+    const primaryTool = diagnosisReady && !noHardMatch ? primaryCandidate : null;
+
+    if (primaryTool) {
+      stack = stack.filter(function(tool) {
+        return String(tool.id || "") !== String(primaryTool.id || "");
       });
-      stack.unshift(preferredSolution);
-
+      stack.unshift(primaryTool);
       if (stack.length > CONFIG.MAX_STACK_TOOLS) {
         stack.length = CONFIG.MAX_STACK_TOOLS;
       }
+    } else {
+      /* A vague problem is not a license to invent a recommendation. */
+      stack = [];
     }
-
-
-    const primaryTool =
-      (preferredSolution || stack[0]) ||
-
-      choosePrimary(
-        rankedTools,
-        dominantRole
-      ) ||
-
-      rankedTools[0] ||
-
-      null;
-
-
-    /*
-      Se buildStack
-      non ha inserito il Primary,
-      lo aggiungiamo comunque.
-    */
-
-    if (
-      primaryTool &&
-      !stack.some(
-        function (x) {
-
-          return (
-            x.id ===
-            primaryTool.id
-          );
-        }
-      )
-    ) {
-
-      stack.unshift(
-        primaryTool
-      );
-
-
-      if (
-        stack.length >
-        CONFIG.MAX_STACK_TOOLS
-      ) {
-
-        stack.length =
-          CONFIG.MAX_STACK_TOOLS;
-      }
-    }
-
 
     stack.forEach(
       function (
@@ -5213,6 +4871,12 @@
             }
           ),
 
+        noVerifiedFreeOption:
+          noVerifiedFreeOption,
+
+        noHardMatch:
+          noHardMatch,
+
         team:
           getAnswer(
             answers,
@@ -5238,25 +4902,28 @@
 
         primaryBusinessScore:
           primaryTool
-            ? calculateBusinessScore(
-                primaryTool
-              )
+            ? calculateBusinessScore(primaryTool)
             : null,
 
+        /* Customer-fit order and commercial opportunity order are different. */
+        /* Customer fit order is intentionally separated from partnership readiness. */
+        customerFitOrder:
+          finalRanking.map(function(tool) {
+            return {
+              id:tool.id,
+              name:tool.name,
+              compatibility:tool.compatibility
+            };
+          }),
+
         ranked:
-          finalRanking.map(
-            function (tool) {
+          getCommercialOpportunityCatalog(),
 
-              return {
+        commercialOpportunities:
+          getCommercialOpportunityCatalog(),
 
-                name:
-                  tool.name,
-
-                score:
-                  tool.businessScore
-              };
-            }
-          )
+        commercialRule:
+          "Le partnership sono ordinate per completezza dei dati disponibili. Nessun punteggio di redditività viene mostrato finché i sette indicatori non sono disponibili; la copertura non è una previsione di ricavi."
       }
     };
   }
@@ -5376,6 +5043,9 @@
 
     calculateBusinessScore:
       calculateBusinessScore,
+
+    getCommercialOpportunityCatalog:
+      getCommercialOpportunityCatalog,
 
     toolCompatibility:
       toolCompatibility,
