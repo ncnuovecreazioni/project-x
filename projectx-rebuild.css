@@ -37,3 +37,18 @@ body.px-rebuild{margin:0;background:var(--px-bg);color:var(--px-ink);font-family
 .px-rebuild .px-legacy-inputs textarea,.px-rebuild .px-legacy-inputs input{width:100%;padding:12px;border:1px solid #dfe4e1;border-radius:8px;background:#fff}
 .px-rebuild .px-legacy-inputs button{margin:5px;padding:9px 12px;border:1px solid #dfe4e1;border-radius:8px;background:#fff;color:#344047;font-size:12px}
 .px-rebuild .px-legacy-inputs button:focus-visible{outline:2px solid var(--px-blue)}
+
+/* Readability patch: comparison rows and data tables must wrap, never collide. */
+.px-rebuild .detail-grid,.px-rebuild .detail-card,.px-rebuild .advanced-body,.px-rebuild .weight-list,.px-rebuild .detail-list{min-width:0;max-width:100%}
+.px-rebuild .detail-row,.px-rebuild .tool-row{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,auto)!important;align-items:start!important;gap:12px!important;min-width:0;padding:12px 0!important}
+.px-rebuild .detail-row b,.px-rebuild .detail-row span,.px-rebuild .tool-row-main,.px-rebuild .tool-row-main b,.px-rebuild .tool-row-main small{min-width:0;max-width:100%;white-space:normal!important;overflow-wrap:anywhere;word-break:normal;line-height:1.55}
+.px-rebuild .detail-row span{text-align:right}
+.px-rebuild .tool-row-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;min-width:0}
+.px-rebuild .weight-row{min-width:0}
+.px-rebuild .weight-row-head{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:start!important;gap:12px!important}
+.px-rebuild .weight-row-head b{min-width:0;white-space:normal!important;overflow-wrap:anywhere;line-height:1.45}
+.px-rebuild .weight-row-head strong{white-space:nowrap}
+.px-rebuild table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed}
+.px-rebuild th,.px-rebuild td{min-width:0;white-space:normal!important;overflow-wrap:anywhere;word-break:normal;line-height:1.5;vertical-align:top}
+.px-rebuild .table-wrap,.px-rebuild .table-responsive,.px-rebuild .comparison-table-wrap,.px-rebuild .compare-table-wrap{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+@media(max-width:640px){.px-rebuild .detail-row,.px-rebuild .tool-row{grid-template-columns:minmax(0,1fr)!important;gap:5px!important}.px-rebuild .detail-row span{text-align:left}.px-rebuild .tool-row-actions{justify-content:flex-start}.px-rebuild table{min-width:620px;table-layout:auto}.px-rebuild th,.px-rebuild td{min-width:110px}}
