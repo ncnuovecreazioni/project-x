@@ -284,7 +284,7 @@ Restituisci esclusivamente il JSON richiesto dallo schema.
   const requestBody = {
 
     model:
-      "gpt-5.6-luna",
+      "gpt-6-luna",
 
     reasoning: {
       effort: "low"
