@@ -58,9 +58,11 @@
     return map[goal] || goal;
   }
 
-  function choose(selector, value) {
+  function choose(selector, attribute, value) {
     if (!value) return;
-    var button = document.querySelector(selector + '="' + String(value).replace(/"/g, "\\\"") + '"]');
+    var button = Array.prototype.find.call(document.querySelectorAll(selector), function (item) {
+      return item.getAttribute(attribute) === String(value);
+    });
     if (button && !button.classList.contains("is-selected")) button.click();
   }
 
@@ -72,11 +74,11 @@
       field.value = problem.slice(0, 1000);
       field.dispatchEvent(new Event("input", { bubbles: true }));
     }
-    choose("[data-business]", a.businessType);
-    choose("[data-team]", a.teamSize);
-    choose("[data-budget]", a.budget);
+    choose("[data-business]", "data-business", a.businessType);
+    choose("[data-team]", "data-team", a.teamSize);
+    choose("[data-budget]", "data-budget", a.budget);
     (Array.isArray(a.goals) ? a.goals : []).map(normalizeGoal).forEach(function (goal) {
-      choose("[data-goal]", goal);
+      choose("[data-goal]", "data-goal", goal);
     });
     if (workbench) workbench.classList.remove("px-chat-mode");
     var analyze = document.getElementById("analyzeNow");
