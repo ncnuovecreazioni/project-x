@@ -1,41 +1,157 @@
 <!doctype html>
-<html lang="it"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f5f0">
-<meta name="description" content="Descrivi cosa vuoi migliorare nel tuo lavoro. PROJECT-X ti aiuta a capire il problema, valutare gli strumenti e scegliere il prossimo passo.">
-<link rel="canonical" href="https://project-x-phi-steel.vercel.app/"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<title>PROJECT-X — Trova il modo migliore per lavorare</title>
-<link rel="stylesheet" href="/projectx-2026.css?v=5"><link rel="stylesheet" href="/projectx-experience.css?v=5"><link rel="stylesheet" href="/projectx-rebuild.css?v=2">
-<script src="/database.js?v=20261206e" defer></script><script src="/affiliate-registry.js?v=20261206e" defer></script><script src="/engine.js?v=20261206j" defer></script><script src="/projectx-app.js?v=20261206k" defer></script><script src="/affiliate-ui.js?v=20261211a" defer></script>
-</head><body class="px-rebuild">
-<header class="px-header"><a class="px-wordmark" href="/">PROJECT<span>—</span>X</a><nav><a href="/catalogo.html">Esplora gli strumenti</a><a href="#come-funziona">Come funziona</a><a class="px-header-cta" href="#inizia">Inizia gratis <span>↗</span></a></nav></header>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f3f2eb">
+<meta name="description" content="PROJECT-X ti aiuta a capire quale processo migliorare, confrontare gli strumenti e scegliere il prossimo passo.">
+<link rel="canonical" href="https://project-x-phi-steel.vercel.app/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>PROJECT-X — Il lavoro, fatto meglio.</title>
+<link rel="stylesheet" href="/projectx-2026.css?v=5">
+<link rel="stylesheet" href="/projectx-experience.css?v=5">
+<link rel="stylesheet" href="/projectx-rebuild.css?v=3">
+<script src="/database.js?v=20261206e" defer></script>
+<script src="/affiliate-registry.js?v=20261206e" defer></script>
+<script src="/engine.js?v=20261206j" defer></script>
+<script src="/projectx-app.js?v=20261206k" defer></script>
+<script src="/affiliate-ui.js?v=20261211a" defer></script>
+</head>
+<body class="px-rebuild">
+<header class="px-header">
+  <a class="px-wordmark" href="/" aria-label="PROJECT-X home">PROJECT<span>—</span>X</a>
+  <nav aria-label="Navigazione principale">
+    <a href="/catalogo.html">Catalogo software</a>
+    <a href="#metodo">Il metodo</a>
+    <a class="px-header-cta" href="#inizia">Inizia gratis <span>↗</span></a>
+  </nav>
+</header>
+
 <main id="homeView">
 <section class="px-hero" id="inizia">
-<div class="px-hero-copy"><div class="px-overline"><span></span> IL TUO LAVORO, PRIMA DEL SOFTWARE</div><h1>Il lavoro può<br>funzionare <em>meglio.</em></h1>
-<p class="px-lead">Raccontaci cosa ti sta facendo perdere tempo, clienti o lucidità. Ti aiutiamo a capire cosa cambiare, quali strumenti possono servire e da dove iniziare.</p>
-<div class="px-proof"><span><b>01</b> Parti dal problema reale</span><span><b>02</b> Valuta solo ciò che serve</span><span><b>03</b> Esci con un prossimo passo</span></div></div>
-<section class="workbench px-workbench px-form-mode" id="workbench" aria-label="Modulo di analisi"><div class="px-legacy-inputs">
-<div class="stepper"><div class="stepper-item is-active" data-step-indicator="1"><b>01</b><span>Problema</span></div><div class="stepper-line"></div><div class="stepper-item" data-step-indicator="2"><b>02</b><span>Contesto</span></div><div class="stepper-line"></div><div class="stepper-item" data-step-indicator="3"><b>03</b><span>Strumenti</span></div></div>
-<div id="step1"><textarea id="quickProblem" maxlength="1000"></textarea><span id="problemHint"></span><span id="charCount"></span>
-<div id="goalChoices"><button type="button" data-goal="Risparmiare tempo">Tempo</button><button type="button" data-goal="Automatizzare attività">Automazioni</button><button type="button" data-goal="Gestire clienti">Clienti</button><button type="button" data-goal="Aumentare vendite">Vendite</button><button type="button" data-goal="Organizzare progetti">Progetti</button><button type="button" data-goal="Gestire documenti">Documenti</button><button type="button" data-goal="Lavorare con dati ed Excel">Dati</button><button type="button" data-goal="Scegliere il software giusto">Software</button></div>
-<button type="button" id="analyzeNow">Analizza</button><button type="button" id="toStep2">Contesto</button></div>
-<div id="step2" hidden><div id="businessChoices"><button type="button" data-business="Professionista">Professionista</button><button type="button" data-business="Impresa di servizi">Impresa di servizi</button><button type="button" data-business="E-commerce">E-commerce</button><button type="button" data-business="Agenzia">Agenzia</button><button type="button" data-business="Ristorante / attività locale">Attività locale</button><button type="button" data-business="Startup">Startup</button><button type="button" data-business="Azienda">Azienda</button><button type="button" data-business="Altro">Altro</button></div>
-<div id="teamChoices"><button type="button" data-team="Solo io">Solo io</button><button type="button" data-team="2–5">2–5</button><button type="button" data-team="6–20">6–20</button><button type="button" data-team="21–50">21–50</button><button type="button" data-team="51+">51+</button></div>
-<div id="budgetChoices"><button type="button" data-budget="€0">€0</button><button type="button" data-budget="€1–30">€1–30</button><button type="button" data-budget="€31–50">€31–50</button><button type="button" data-budget="€51–100">€51–100</button><button type="button" data-budget="€101–250">€101–250</button><button type="button" data-budget="€251+">€251+</button></div>
-<button type="button" id="backTo1">Indietro</button><button type="button" id="analyzeFrom2">Analizza</button><button type="button" id="toStep3">Strumenti</button></div>
-<div id="step3" hidden><input id="toolSearch"><div id="toolResults"></div><div id="selectedTools"></div>
-<div id="automationChoices"><button type="button" data-automation="Semplice">Semplice</button><button type="button" data-automation="Smart">Smart</button><button type="button" data-automation="AI Mode 🤖">AI</button></div>
-<div id="techChoices"><button type="button" data-tech="Base">Base</button><button type="button" data-tech="Medio">Medio</button><button type="button" data-tech="Avanzato">Avanzato</button></div>
-<button type="button" id="backTo2">Indietro</button><button type="button" id="analyzeFrom3">Analizza</button></div><div id="formMessage"></div></div></section></section>
-<section class="px-quiet-band"><div><strong>Non sai quale software ti serve?</strong><span>È proprio per questo che si parte dal tuo lavoro, non da un elenco di marchi.</span></div><a href="/catalogo.html">Puoi anche esplorare il catalogo <b>↗</b></a></section>
-<section class="px-how" id="come-funziona"><div class="px-section-label">UN METODO, SENZA COMPLICAZIONI</div><h2>Capire. Scegliere.<br><em>Fare un passo avanti.</em></h2>
-<div class="px-how-grid"><article><span>01</span><h3>Mettiamo a fuoco</h3><p>Partiamo da quello che succede davvero: attività, ostacoli, persone coinvolte e risultato che vuoi ottenere.</p></article><article><span>02</span><h3>Valutiamo le possibilità</h3><p>Confrontiamo strumenti e alternative, compresa la possibilità di non comprare niente e migliorare ciò che usi già.</p></article><article><span>03</span><h3>Ti aiutiamo a partire</h3><p>Ricevi una direzione motivata e indicazioni pratiche. Ricevi una direzione motivata e indicazioni pratiche per iniziare.</p></article></div></section>
-<section class="px-bottom-cta"><p>Non devi sapere già qual è la soluzione.</p><a href="#inizia">Raccontaci il problema <span>↑</span></a></section></main>
-<section id="loadingView" class="loading-view" hidden aria-live="polite"><div class="loading-mark">X</div><span class="overline">PROJECT-X / ANALISI IN CORSO</span><h1>Prima i fatti.<br>Poi la decisione.</h1><p id="loadingText">Sto leggendo il problema e i vincoli che hai indicato.</p><div class="loading-track"><span></span></div></section>
-<section id="resultsView" class="results-view" hidden><div class="results-shell"><div class="results-toolbar"><a class="brand brand-dark" href="/"><span>PROJECT-<b>X</b></span><small>PROJECT-X</small></a><div class="toolbar-actions"><button type="button" class="text-button" id="editCase">Modifica analisi</button><button type="button" class="text-button" id="newCase">Nuova analisi</button></div></div>
-<div class="results-heading"><span class="overline">LA TUA DECISIONE</span><h1>Una direzione chiara.<br><em>Un primo passo concreto.</em></h1><p id="resultSummary">La proposta è costruita a partire dal problema e dai vincoli che hai indicato.</p></div><div id="clarifyMount"></div><div id="decisionMount"></div><div id="executionMount"></div>
+  <div class="px-hero-copy">
+    <div class="px-overline"><span></span> MENO CONFUSIONE. PIÙ LAVORO CHE FUNZIONA.</div>
+    <h1>Il tuo lavoro.<br><em>Con meno attrito.</em></h1>
+    <p class="px-lead">Non partire da un software. Parti da ciò che oggi ti fa perdere tempo. PROJECT-X ti aiuta a mettere a fuoco il problema, valutare le alternative e capire qual è il passo giusto.</p>
+    <div class="px-proof">
+      <div><b>01</b><span>Prima capiamo il problema</span></div>
+      <div><b>02</b><span>Poi confrontiamo le soluzioni</span></div>
+      <div><b>03</b><span>Infine sai da dove iniziare</span></div>
+    </div>
+    <div class="px-hero-note"><span class="px-note-icon">↳</span> Nessun abbonamento. Nessun obbligo di acquistare un software.</div>
+  </div>
 
-<div id="detailMount"></div><div class="results-actions" id="resultsActions" hidden><button type="button" class="button button-primary" id="implementationBtn">Apri la guida facoltativa <span>→</span></button><a class="button button-outline" id="reportProLink" href="/affiliate-disclosure.html">Trasparenza affiliazioni <span>→</span></a><button type="button" class="button button-outline" id="copyDecision">Copia la decisione</button></div><p class="results-footnote" id="resultsFootnote" hidden>La percentuale indica l’aderenza stimata allo specifico bisogno descritto, non una garanzia di risultato. Verifica funzionalità, prezzi e condizioni aggiornate sul sito del fornitore.</p></div></section>
-<footer class="px-footer"><a class="px-wordmark" href="/">PROJECT<span>—</span>X</a><span>Una scelta migliore comincia da una domanda migliore.</span><div><a href="/privacy.html">Privacy</a><a href="/terms.html">Condizioni</a><a href="/affiliate-disclosure.html">Trasparenza</a></div></footer>
+  <section class="workbench px-workbench px-form-mode" id="workbench" aria-label="Analisi guidata">
+    <div class="px-form-head">
+      <div><span class="px-form-kicker">IL TUO PUNTO DI PARTENZA</span><h2>Facciamo ordine.</h2><p>Tre passaggi semplici. Bastano poche informazioni per iniziare.</p></div>
+      <div class="px-form-stamp">PX<span> / </span>01</div>
+    </div>
+    <div class="px-form-progress" aria-label="Passaggi dell'analisi">
+      <div class="stepper">
+        <div class="stepper-item is-active" data-step-indicator="1"><b>01</b><span>Problema</span></div><div class="stepper-line"></div>
+        <div class="stepper-item" data-step-indicator="2"><b>02</b><span>Contesto</span></div><div class="stepper-line"></div>
+        <div class="stepper-item" data-step-indicator="3"><b>03</b><span>Strumenti</span></div>
+      </div>
+    </div>
+
+    <div class="px-form-body">
+      <div id="step1">
+        <div class="px-step-eyebrow">01 / IL PROBLEMA</div>
+        <label class="field-label px-question" for="quickProblem">Quale parte del tuo lavoro vorresti migliorare?</label>
+        <p class="field-help">Descrivi cosa succede oggi, anche con parole semplici. Per esempio: quali attività fai a mano, dove perdi tempo o cosa rischi di dimenticare.</p>
+        <textarea id="quickProblem" maxlength="1000" placeholder="Es. Ricevo richieste da email e WhatsApp, le copio in Excel e poi faccio fatica a ricordare chi devo ricontattare..."></textarea>
+        <div class="px-charline"><span id="problemHint">Un esempio concreto ci aiuta a capire meglio.</span><span id="charCount">0 / 1000</span></div>
+        <div class="prompt-examples"><span>SE VUOI, PARTI DA QUI</span>
+          <button type="button" data-example="Perdo tempo a copiare dati tra email, fogli Excel e altri programmi. Vorrei ridurre i passaggi manuali.">Attività manuali</button>
+          <button type="button" data-example="Ricevo richieste da clienti su più canali e rischio di dimenticare risposte e ricontatti.">Gestione clienti</button>
+          <button type="button" data-example="Faccio fatica a tenere sotto controllo attività, responsabili e scadenze del team.">Organizzazione</button>
+        </div>
+        <div class="goal-block">
+          <div class="goal-heading"><span>QUAL È IL RISULTATO PIÙ IMPORTANTE?</span><small>Puoi scegliere fino a 3</small></div>
+          <div class="choice-grid goal-grid" id="goalChoices">
+            <button type="button" class="choice" data-goal="Risparmiare tempo">Risparmiare tempo</button>
+            <button type="button" class="choice" data-goal="Automatizzare attività">Automatizzare</button>
+            <button type="button" class="choice" data-goal="Gestire clienti">Gestire clienti</button>
+            <button type="button" class="choice" data-goal="Aumentare vendite">Aumentare vendite</button>
+            <button type="button" class="choice" data-goal="Organizzare progetti">Organizzare progetti</button>
+            <button type="button" class="choice" data-goal="Gestire documenti">Gestire documenti</button>
+            <button type="button" class="choice" data-goal="Lavorare con dati ed Excel">Lavorare con i dati</button>
+            <button type="button" class="choice" data-goal="Scegliere il software giusto">Scegliere un software</button>
+          </div>
+        </div>
+        <div class="wizard-actions wizard-actions-split">
+          <button type="button" class="button button-primary" id="analyzeNow">Analizza il mio caso <span>↗</span></button>
+          <button type="button" class="button button-quiet" id="toStep2">Aggiungi dettagli <span>→</span></button>
+        </div>
+      </div>
+
+      <div id="step2" hidden>
+        <div class="px-step-eyebrow">02 / IL CONTESTO</div>
+        <h3 class="px-step-title">Qual è la tua realtà?</h3>
+        <p class="field-help">Queste informazioni servono a escludere soluzioni troppo grandi, costose o complicate.</p>
+        <div class="form-group"><div class="field-label">Che tipo di attività svolgi?</div>
+          <div class="choice-grid compact-grid" id="businessChoices">
+            <button type="button" class="choice" data-business="Professionista">Professionista</button><button type="button" class="choice" data-business="Impresa di servizi">Servizi</button><button type="button" class="choice" data-business="E-commerce">E-commerce</button><button type="button" class="choice" data-business="Agenzia">Agenzia</button><button type="button" class="choice" data-business="Ristorante / attività locale">Attività locale</button><button type="button" class="choice" data-business="Startup">Startup</button><button type="button" class="choice" data-business="Azienda">Azienda</button><button type="button" class="choice" data-business="Altro">Altro</button>
+          </div>
+        </div>
+        <div class="form-group"><div class="field-label">Quante persone lo useranno?</div>
+          <div class="choice-grid compact-grid" id="teamChoices">
+            <button type="button" class="choice" data-team="Solo io">Solo io</button><button type="button" class="choice" data-team="2–5">2–5</button><button type="button" class="choice" data-team="6–20">6–20</button><button type="button" class="choice" data-team="21–50">21–50</button><button type="button" class="choice" data-team="51+">51+</button>
+          </div>
+        </div>
+        <div class="form-group"><div class="field-label">Qual è il budget mensile indicativo?</div>
+          <div class="choice-grid compact-grid" id="budgetChoices">
+            <button type="button" class="choice" data-budget="€0">Preferisco gratis</button><button type="button" class="choice" data-budget="€1–30">Fino a 30 €</button><button type="button" class="choice" data-budget="€31–50">31–50 €</button><button type="button" class="choice" data-budget="€51–100">51–100 €</button><button type="button" class="choice" data-budget="€101–250">101–250 €</button><button type="button" class="choice" data-budget="€251+">Oltre 250 €</button>
+          </div>
+        </div>
+        <div class="wizard-actions wizard-actions-split"><button type="button" class="button button-quiet" id="backTo1">← Indietro</button><button type="button" class="button button-primary" id="analyzeFrom2">Confronta le soluzioni <span>↗</span></button></div>
+        <button type="button" class="px-text-next" id="toStep3">Aggiungi gli strumenti che usi già <span>→</span></button>
+      </div>
+
+      <div id="step3" hidden>
+        <div class="px-step-eyebrow">03 / GLI STRUMENTI</div>
+        <h3 class="px-step-title">Cosa utilizzi già?</h3>
+        <p class="field-help">Seleziona gli strumenti che vuoi mantenere o integrare. È facoltativo: puoi saltare questo passaggio.</p>
+        <label class="field-label" for="toolSearch">Cerca nel catalogo</label>
+        <input id="toolSearch" class="text-field px-tool-search" placeholder="Es. Excel, HubSpot, Shopify...">
+        <div id="toolResults" class="tool-results px-tool-results"></div>
+        <div id="selectedTools" class="px-selected-tools"></div>
+        <div class="form-group"><div class="field-label">Che livello di automazione cerchi?</div><div class="choice-grid compact-grid" id="automationChoices"><button type="button" class="choice" data-automation="Semplice">Semplice</button><button type="button" class="choice" data-automation="Smart">Intermedio</button><button type="button" class="choice" data-automation="AI Mode 🤖">Avanzato</button></div></div>
+        <div class="form-group"><div class="field-label">Quanto ti senti pratico con la tecnologia?</div><div class="choice-grid compact-grid" id="techChoices"><button type="button" class="choice" data-tech="Base">Base</button><button type="button" class="choice" data-tech="Medio">Intermedio</button><button type="button" class="choice" data-tech="Avanzato">Avanzato</button></div></div>
+        <div class="wizard-actions wizard-actions-split"><button type="button" class="button button-quiet" id="backTo2">← Indietro</button><button type="button" class="button button-primary" id="analyzeFrom3">Crea la mia analisi <span>↗</span></button></div>
+      </div>
+      <div id="formMessage" class="form-message px-form-message" role="status" aria-live="polite"></div>
+    </div>
+    <div class="px-form-foot"><span>✓ Gratuito e senza registrazione</span><span>I tuoi dati restano nel browser</span></div>
+  </section>
+</section>
+
+<section class="px-trust-strip"><div><span class="px-strip-mark">PX</span><p><b>Non vendiamo classifiche.</b><br>Il software consigliato dipende dal tuo caso, non dalle commissioni.</p></div><a href="/affiliate-disclosure.html">Come funziona la trasparenza <span>↗</span></a></section>
+
+<section class="px-method" id="metodo">
+  <div class="px-method-intro"><span class="px-overline">UN METODO CONCRETO</span><h2>Prima capire.<br><em>Poi scegliere.</em></h2><p>La tecnologia è utile solo quando risolve un problema reale. Per questo il percorso parte dal tuo modo di lavorare.</p></div>
+  <div class="px-method-grid">
+    <article><span class="px-method-number">01</span><div class="px-method-icon">⌕</div><h3>Mettiamo a fuoco</h3><p>Descrivi il lavoro che oggi non scorre. Distinguiamo il problema dai sintomi e dai desideri.</p><small>IL PROBLEMA, NON LA MODA</small></article>
+    <article><span class="px-method-number">02</span><div class="px-method-icon">↗</div><h3>Valutiamo le opzioni</h3><p>Confrontiamo strumenti, funzioni, budget e complessità. Anche non comprare nulla può essere la scelta giusta.</p><small>NESSUNA CLASSIFICA SPONSORIZZATA</small></article>
+    <article><span class="px-method-number">03</span><div class="px-method-icon">✓</div><h3>Definiamo il primo passo</h3><p>Ricevi una proposta motivata e indicazioni operative per iniziare senza stravolgere tutto.</p><small>DAL CONFRONTO ALL'AZIONE</small></article>
+  </div>
+</section>
+
+<section class="px-catalog-callout"><div><span>VUOI ESPLORARE IN AUTONOMIA?</span><h2>Guarda gli strumenti.<br>Confrontali con criterio.</h2></div><a href="/catalogo.html">Esplora il catalogo <b>↗</b></a></section>
+</main>
+
+<section id="loadingView" class="loading-view" hidden aria-live="polite"><div class="loading-mark">X</div><span class="overline">PROJECT-X / ANALISI IN CORSO</span><h1>Prima i fatti.<br>Poi la decisione.</h1><p id="loadingText">Sto leggendo il problema e i vincoli che hai indicato.</p><div class="loading-track"><span></span></div></section>
+
+<section id="resultsView" class="results-view" hidden><div class="results-shell">
+  <div class="results-toolbar"><a class="brand brand-dark" href="/"><span>PROJECT-<b>X</b></span><small>PROJECT-X</small></a><div class="toolbar-actions"><button type="button" class="text-button" id="editCase">Modifica analisi</button><button type="button" class="text-button" id="newCase">Nuova analisi</button></div></div>
+  <div class="results-heading"><span class="overline">LA TUA DECISIONE</span><h1>Una direzione chiara.<br><em>Un primo passo concreto.</em></h1><p id="resultSummary">La proposta è costruita a partire dal problema e dai vincoli che hai indicato.</p></div>
+  <div id="clarifyMount"></div><div id="decisionMount"></div><div id="executionMount"></div><div id="detailMount"></div>
+  <div class="results-actions" id="resultsActions" hidden><button type="button" class="button button-primary" id="implementationBtn">Apri la guida facoltativa <span>→</span></button><a class="button button-outline" id="reportProLink" href="/affiliate-disclosure.html">Trasparenza affiliazioni <span>→</span></a><button type="button" class="button button-outline" id="copyDecision">Copia la decisione</button></div>
+  <p class="results-footnote" id="resultsFootnote" hidden>La percentuale indica l’aderenza stimata allo specifico bisogno descritto, non una garanzia di risultato. Verifica funzionalità, prezzi e condizioni aggiornate sul sito del fornitore.</p>
+</div></section>
+
+<footer class="px-footer"><a class="px-wordmark" href="/">PROJECT<span>—</span>X</a><span>Il lavoro, fatto meglio. Una decisione alla volta.</span><div><a href="/privacy.html">Privacy</a><a href="/terms.html">Condizioni</a><a href="/affiliate-disclosure.html">Trasparenza</a></div></footer>
+
 <div class="modal-backdrop" id="leadModal" hidden><form class="lead-modal" id="leadForm"><button type="button" class="modal-close" id="closeLead" aria-label="Chiudi">×</button><span class="overline">RICHIESTA DI SUPPORTO</span><h2>Parliamo del prossimo passo.</h2><p>Lascia un recapito solo se desideri essere ricontattato in merito a questa analisi.</p><label for="leadName">Nome</label><input class="text-field" id="leadName" name="name" maxlength="120" required><label for="leadEmail">Email</label><input class="text-field" id="leadEmail" name="email" type="email" maxlength="160" required><label class="consent-row"><input id="leadConsent" type="checkbox" required><span>Acconsento a essere ricontattato per questa richiesta. Ho letto l'<a href="/privacy.html" target="_blank" rel="noopener">informativa privacy</a>.</span></label><div class="modal-actions"><button type="button" class="button button-quiet" id="cancelLead">Annulla</button><button type="submit" class="button button-primary" id="sendLead">Invia richiesta</button></div><div class="form-message" id="leadMessage" role="status"></div></form></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body></html>
