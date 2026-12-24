@@ -157,6 +157,7 @@
     </section>
     <nav id="catalogCategories" class="catalog-categories" aria-label="Categorie software"></nav>
     <div class="catalog-meta"><span id="catalogCount"><strong>—</strong> strumenti</span><span>Ordine alfabetico · nessun ranking commerciale</span></div>
+    <p class="catalog-note"><strong>Trasparenza:</strong> alcuni collegamenti possono essere affiliati. Se acquisti tramite questi link, PROJECT-X può ricevere una commissione senza costi aggiuntivi per te. La commissione non influenza l’ordine né il confronto. <a href="/affiliate-disclosure.html">Dettagli</a>.</p>
     <section id="catalogGrid" class="catalog-grid" aria-live="polite">
       <div class="catalog-empty">Caricamento del catalogo…</div>
     </section>
@@ -164,6 +165,7 @@
   </main>
   <footer class="px-footer"><a class="px-wordmark" href="/">PROJECT<span>—</span>X</a><span>Il lavoro, fatto meglio. Una decisione alla volta.</span><div><a href="/privacy.html">Privacy</a><a href="/terms.html">Condizioni</a><a href="/affiliate-disclosure.html">Trasparenza</a></div></footer>
   <script src="/database.js?v=20261206h"></script>
+  <script src="/affiliate-registry.js?v=20261206e"></script>
   <script>
   (function(){
     "use strict";
@@ -220,6 +222,9 @@
       var integrations=(tool.integrations||[]).slice(0,4);
       var other=Math.max(0,(tool.integrations||[]).length-integrations.length);
       var pricing=safeHttps(tool.pricingUrl);
+      var registry=window.ProjectXAffiliateRegistry||{};
+      var hasAffiliate=!!registry[String(tool.id||"").toLowerCase()];
+      var outbound=hasAffiliate?("/api/affiliate?tool="+encodeURIComponent(tool.id)+"&source=catalog"):pricing;
       var compare="/compare.html?a="+encodeURIComponent(tool.id||"");
       var initials=String(tool.name||"PX").trim().split(/\s+/).slice(0,2).map(function(x){return x[0]||""}).join("").toUpperCase();
       return '<article class="software-card">'+
@@ -232,7 +237,7 @@
           '<div class="software-spec"><span>Categoria</span><b>'+esc(tool.category||"Software")+'</b></div>'+
         '</div>'+
         '<div class="software-integrations">'+integrations.map(function(x){return '<span>'+esc(x)+'</span>'}).join("")+(other?'<span class="more">+'+other+' altre</span>':"")+'</div>'+
-        '<div class="software-actions"><a class="primary" href="'+esc(compare)+'">Confronta</a>'+(pricing?'<a href="'+esc(pricing)+'" target="_blank" rel="noopener noreferrer">Prezzi ufficiali ↗</a>':'<a href="'+esc(compare)+'">Dettagli ↗</a>')+'</div>'+
+        '<div class="software-actions"><a class="primary" href="'+esc(compare)+'">Confronta</a>'+(outbound?'<a href="'+esc(outbound)+'" target="_blank" rel="noopener noreferrer">'+(hasAffiliate?'Visita il sito ↗':'Prezzi ufficiali ↗')+'</a>':'<a href="'+esc(compare)+'">Dettagli ↗</a>')+'</div>'+
       '</article>';
     }
     function render(){
