@@ -1,8 +1,11 @@
 User-agent: *
 Allow: /
+Disallow: /api/
 Disallow: /dashboard.html
 Disallow: /pro-success.html
 Disallow: /pro-delivery.html
 Disallow: /workspace.html
+Disallow: /coach-result.html
+Disallow: /success.html
 
 Sitemap: https://project-x-phi-steel.vercel.app/sitemap.xml

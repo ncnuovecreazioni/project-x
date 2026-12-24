@@ -206,12 +206,15 @@
   }
 
   function addProButton(){
+    /* PROJECT-X monetization policy: no paid reports, subscriptions or services.
+       The entire customer experience stays free; revenue comes only from
+       disclosed software affiliate referrals. */
     var mount=document.getElementById('primaryMount');
-    if(!mount || mount.dataset.pxProWired==='1') return;
-    mount.dataset.pxProWired='1';
+    if(!mount || mount.querySelector('.px-free-model-note')) return;
     var box=document.createElement('div');
-    box.style.cssText='margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border:1px solid rgba(255,209,102,.18);border-radius:14px;background:rgba(255,209,102,.045);font-size:11px;line-height:1.4;color:#98a5bc;flex-wrap:wrap;';
-    box.innerHTML='<span><strong style="color:#fff">Report PRO</strong> · roadmap, automazioni, KPI e blueprint operativa.</span><a href="/report-pro.html" style="display:inline-flex;align-items:center;justify-content:center;padding:9px 12px;border-radius:10px;text-decoration:none;color:#fff;font-weight:900;background:linear-gradient(135deg,#7c5cff,#5b8cff)">Vedi Report PRO →</a>';
+    box.className='px-free-model-note';
+    box.style.cssText='margin-top:12px;padding:12px 14px;border:1px solid rgba(54,217,157,.2);border-radius:14px;background:rgba(54,217,157,.045);font-size:11px;line-height:1.55;color:#aab8c5;';
+    box.innerHTML='<strong style="color:#fff">PROJECT-X è gratuito.</strong> Analisi, confronti e guide non si pagano. Se scegli un software tramite un link affiliato, potremmo ricevere una commissione: non cambia il punteggio di compatibilità.';
     mount.appendChild(box);
   }
 
