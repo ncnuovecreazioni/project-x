@@ -278,10 +278,6 @@
   function officialPricing(tool){
     return safeLink(tool && tool.pricingUrl);
   }
-  function guideUrl(tool){
-    var id=String(tool && tool.id || "").trim();
-    return id ? "/tutorial.html?tool="+encodeURIComponent(id) : "";
-  }
   function compareUrl(tool,other){
     if(!tool || !other || !tool.id || !other.id) return "";
     return "/compare.html?a="+encodeURIComponent(tool.id)+"&b="+encodeURIComponent(other.id);
@@ -318,7 +314,6 @@
   }
   function renderDecision(result,tool,answers){
     var link=outboundUrl(tool);
-    var guide=guideUrl(tool);
     var pricing=officialPricing(tool);
     var score=scoreOf(tool);
     var reasons=reasonsFor(tool,answers);
@@ -333,7 +328,6 @@
     var explanationText=explanation && explanation.why ? '<p class="decision-explanation">'+escapeHtml(explanation.why)+'</p>' : "";
     var actionLinks="";
     if(link.url) actionLinks+='<a class="button button-primary" href="'+escapeHtml(link.url)+'" target="_blank" rel="noopener noreferrer">Vai al sito dello strumento <span>↗</span></a>';
-    if(guide) actionLinks+='<a class="button button-outline" href="'+escapeHtml(guide)+'">Apri la guida pratica <span>→</span></a>';
     if(pricing) actionLinks+='<a class="small-link" href="'+escapeHtml(pricing)+'" target="_blank" rel="noopener noreferrer">Controlla prezzi e piani</a>';
     var caution="";
     var needId=result.needInterpretation && result.needInterpretation.id || "";
@@ -552,11 +546,6 @@
     }
   }
 
-  function openImplementationGuide(){
-    var tool=primaryOf(state.result);
-    if(!tool){ showToast("Completa prima l’analisi per aprire la guida."); return; }
-    window.location.href=guideUrl(tool);
-  }
 
   function openLead(){
     $("leadModal").hidden=false;
@@ -681,7 +670,6 @@
     $("editCase").addEventListener("click",editCase);
     $("newCase").addEventListener("click",startOver);
     $("copyDecision").addEventListener("click",copyDecision);
-    $("implementationBtn").addEventListener("click",openImplementationGuide);
     $("closeLead").addEventListener("click",closeLead);
     $("cancelLead").addEventListener("click",closeLead);
     $("leadModal").addEventListener("click",function(event){if(event.target===$("leadModal"))closeLead();});
