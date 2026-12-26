@@ -238,7 +238,7 @@
         '</div>'+
         '<div class="software-integrations">'+integrations.map(function(x){return '<span>'+esc(x)+'</span>'}).join("")+(other?'<span class="more">+'+other+' altre</span>':"")+'</div>'+
         '<div class="software-actions"><a class="primary" href="'+esc(compare)+'">Confronta</a>'+(outbound?'<a href="'+esc(outbound)+'" target="_blank" rel="noopener noreferrer">'+(hasAffiliate?'Visita il sito ↗':'Prezzi ufficiali ↗')+'</a>':'<a href="'+esc(compare)+'">Dettagli ↗</a>')+'</div>'+
-        (hasAffiliate?'<p class="affiliate-link-note">Collegamento partner: potremmo ricevere una commissione, senza costi aggiuntivi. <a href="/affiliate-disclosure.html">Trasparenza</a>.</p>':'')+
+        (hasAffiliate?'<p class="affiliate-link-note">Link affiliato: potremmo ricevere una commissione, senza costi aggiuntivi. <a href="/affiliate-disclosure.html">Trasparenza</a>.</p>':'')+
       '</article>';
     }
     function render(){
