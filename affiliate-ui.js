@@ -214,7 +214,7 @@
     var box=document.createElement('div');
     box.className='px-free-model-note';
     box.style.cssText='margin-top:12px;padding:12px 14px;border:1px solid rgba(54,217,157,.2);border-radius:14px;background:rgba(54,217,157,.045);font-size:11px;line-height:1.55;color:#aab8c5;';
-    box.innerHTML='<strong style="color:#fff">PROJECT-X è gratuito.</strong> Analisi, confronti e guide non si pagano. Se scegli un software tramite un link affiliato, potremmo ricevere una commissione: non cambia il punteggio di compatibilità.';
+    box.innerHTML='<strong style="color:#fff">PROJECT-X è gratuito.</strong> Alcuni collegamenti ai fornitori possono essere link affiliati: se acquisti o attivi un servizio tramite questi link, potremmo ricevere una commissione senza costi aggiuntivi per te. Questo non influenza la compatibilità, i punteggi o l’ordine dei risultati. <a href="/affiliate-disclosure.html" style="color:#fff;text-decoration:underline;text-underline-offset:3px">Dettagli sulla trasparenza</a>.';
     mount.appendChild(box);
   }
 
